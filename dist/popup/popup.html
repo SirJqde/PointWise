@@ -7,8 +7,8 @@
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/ai-planner-BozH5HlU.js"></script>
   <script type="module" crossorigin src="/assets/session-graph-k4RBgznn.js"></script>
-  <script type="module" crossorigin src="/assets/popup-DkBPs5q_.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/popup-S0oRZ8x-.css">
+  <script type="module" crossorigin src="/assets/popup-Dn8qkcTe.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/popup-mvBrjgBv.css">
 </head>
 <body>
   <header class="header">
@@ -23,14 +23,16 @@
   </header>
   <main>
     <section id="off-panel" class="off-panel">
-      <h2>PointWise is off</h2>
-      <p class="muted">Turn it on to get guidance on the page you’re visiting.</p>
+      <span class="off-badge">● OFF</span><span class="compass" aria-hidden="true">◈</span><h2>PointWise is paused</h2>
+      <p class="muted">Turn it on for step-by-step guidance on any page.</p>
+      <button id="enable-btn" type="button" class="primary-button">Turn on PointWise</button>
+      <p class="footnote">You’re always in control.</p>
     </section>
 
     <section id="task-panel" hidden>
       <div class="modes" role="group" aria-label="How to start">
-        <button id="page-mode" type="button" aria-pressed="true">Current page</button>
-        <button id="search-mode" type="button" aria-pressed="false">Find a website</button>
+        <button id="page-mode" type="button" aria-pressed="true"><strong>Current page</strong><small>Guide this tab</small></button>
+        <button id="search-mode" type="button" aria-pressed="false"><strong>Find a website</strong><small>Search the web</small></button>
       </div>
       <form id="task-form" class="task-form">
         <label class="task-heading" for="task-input">What can I help you do?</label>
@@ -43,6 +45,7 @@
           </div>
         </div>
       </form>
+      <p class="footnote" id="guide-note">Guidance begins when you ask.</p>
     </section>
 
     <form id="context-panel" class="panel-form" hidden>
@@ -72,8 +75,10 @@
       <button id="status-action" class="text-button" type="button" hidden></button>
     </div>
     <section id="results-section" class="results" aria-label="Website results" hidden>
-      <h2 id="results-heading"></h2>
+      <div class="results-bar"><h2>Search results</h2><span id="results-heading"></span><label>Sort: <select id="result-sort"><option value="match">Relevance</option><option value="name">Name</option></select></label></div>
       <ul id="results-list"></ul>
+      <button id="more-results" aria-controls="results-list" aria-expanded="false" hidden></button>
+      <p class="footnote">Check the URL before sharing personal information.</p>
     </section>
   </main>
 </body>
