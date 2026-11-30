@@ -72,8 +72,11 @@ function render(): void {
   const site = pageSite();
   element("page-context").textContent = mode === "search"
     ? "Search the web for a site that fits your task."
-    : site ? `Guiding on ${site}` : "Open a website in this tab to start guidance.";
-  task.placeholder = mode === "search" ? "e.g. Find the official site to renew my licence"
+    : site ? `Ready to guide on ${site}` : "Open a website in this tab to start guidance.";
+  element("guide-note").hidden = mode !== "page";
+  element("page-context").classList.toggle("ready", mode === "page" && Boolean(site));
+  element<HTMLButtonElement>("enable-btn").disabled = busy || power.disabled;
+  task.placeholder = mode === "search" ? "e.g. Help me find a website for bus pass"
     : "e.g. Find the search box and look up Bengaluru";
   start.textContent = busy
     ? mode === "search" ? "Searching…" : "Starting…"
@@ -154,6 +157,7 @@ function taskNotice(origin: Mode, notice?: Notice): void {
   render();
 }
 
+element("enable-btn").addEventListener("click", () => power.click());
 power.addEventListener("click", async () => {
   if (busy) return;
   power.disabled = true;
@@ -184,6 +188,7 @@ power.addEventListener("click", async () => {
     else render();
   } finally {
     power.disabled = false;
+    render();
   }
 });
 
@@ -243,31 +248,55 @@ async function findWebsites(taskGoal: string): Promise<void> {
   }
 }
 
+const sort = element<HTMLSelectElement>("result-sort");
+const more = element<HTMLButtonElement>("more-results");
+let resultItems: SearchResultItem[] = [];
+let resultTask = "";
+let expanded = false;
+
+sort.addEventListener("change", drawResults);
+more.addEventListener("click", () => {
+  expanded = !expanded;
+  drawResults();
+});
+
 function renderResults(items: SearchResultItem[], taskGoal: string): void {
+  resultItems = items;
+  resultTask = taskGoal;
+  expanded = false;
+  drawResults();
+}
+
+function drawResults(): void {
+  const items = [...resultItems].sort((a, b) => sort.value === "name"
+    ? (a.title || a.domain).localeCompare(b.title || b.domain)
+    : b.keywordScore - a.keywordScore);
+  more.hidden = items.length <= 3;
+  more.setAttribute("aria-expanded", String(expanded));
+  const remaining = items.length - 3;
+  more.textContent = expanded ? "Show fewer websites ⌃" :
+    `Show ${remaining} more ${remaining === 1 ? "website" : "websites"} ﹀`;
   resultsList.replaceChildren();
   resultCount = items.length;
   element("results-heading").textContent = resultCount === 1 ? "1 website" : `${resultCount} websites`;
 
-  for (const item of items) {
+  for (const item of expanded ? items : items.slice(0, 3)) {
     const row = document.createElement("li");
     const link = document.createElement("button");
     link.type = "button";
     link.className = "result-link";
     link.title = item.url;
     link.addEventListener("click", () => void startGuidance({
-      type: "TOGGLE_ON", taskGoal: taskGoal || "Complete my task on this site", targetUrl: item.url,
+      type: "TOGGLE_ON", taskGoal: resultTask || "Complete my task on this site", targetUrl: item.url,
     }, "search"));
 
-    const verification = item.warnings?.[0] ??
-      (item.validityScore >= 70 ? "Strong verification signals"
-        : item.validityScore >= 45 ? "Mixed verification signals" : "Limited verification signals");
     const details = [
       ["result-name", item.title || item.domain || item.url],
-      ["result-domain", item.title !== item.domain ? item.domain : ""],
+      ["result-domain", item.domain],
+      ["result-relevance", `${item.keywordScore}% match`],
       ["result-description", item.snippet?.trim() ||
         (item.matchedKeywords?.length ? `Matches ${item.matchedKeywords.slice(0, 3).join(", ")}.` : "")],
-      ["result-relevance", `${item.keywordScore}% relevance`],
-      ["result-verification", verification],
+
     ];
     for (const [className, value] of details) {
       if (!className || !value) continue;
