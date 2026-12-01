@@ -109,13 +109,20 @@ function getLabel(el: HTMLElement): string {
     ? document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(id)}"]`)?.textContent
     : undefined;
 
+  // Only submit/button/reset inputs use their value as a label.
+  // Typed text in a normal box is never used.
+  const buttonValue =
+    el instanceof HTMLInputElement && ["submit", "button", "reset"].includes(el.type)
+      ? el.value.trim()
+      : "";
+
   return (
-    el.getAttribute("aria-label") ??
-    el.getAttribute("placeholder") ??
-    associatedLabel?.trim() ??
-    el.getAttribute("title") ??
-    (el as HTMLInputElement).value?.trim?.() ??
-    el.textContent?.replace(/\s+/g, " ").trim().slice(0, 80) ??
+    el.getAttribute("aria-label") ||
+    el.getAttribute("placeholder") ||
+    associatedLabel?.trim() ||
+    el.getAttribute("title") ||
+    buttonValue ||
+    el.textContent?.replace(/\s+/g, " ").trim().slice(0, 80) ||
     ""
   );
 }
@@ -180,4 +187,68 @@ function buildPathSelector(el: HTMLElement): string {
   }
 
   return parts.join(" > ");
+}
+
+// ---------- findElement: find an element again from what the AI said ----------
+
+export interface FindTarget {
+  selector?: string;
+  label?: string;
+  tagName?: string;
+}
+
+const INTERACTIVE =
+  'a[href], button, input, select, textarea, [role="button"], [role="link"], ' +
+  '[role="textbox"], [role="combobox"], [role="searchbox"], [role="menuitem"], ' +
+  '[role="tab"], [tabindex]';
+
+function normalize(s: string): string {
+  return s.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+// Same rules buildSnapshot uses: skip our own overlay, hidden, tiny and private elements.
+function usable(el: HTMLElement): boolean {
+  if (el.closest('#pointwise-host')) return false;
+  if (!isVisible(el)) return false;
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  if (el instanceof HTMLInputElement && (el.type === 'password' || el.type === 'hidden')) return false;
+  if (isSensitiveField(getLabel(el), el.getAttribute('name') ?? '')) return false;
+  return true;
+}
+
+export function findElement(target: FindTarget): HTMLElement | null {
+  // 1. Try the selector. Accept it only if it matches exactly one usable element.
+  if (target.selector) {
+    try {
+      const hits = document.querySelectorAll<HTMLElement>(target.selector);
+      const only = hits.length === 1 ? hits[0] : undefined;
+      if (only && usable(only)) return only;
+    } catch {
+      // bad selector: fall through to the label search
+    }
+  }
+
+  // 2. Search by label. Without a label there is nothing more to try.
+  const wanted = target.label ? normalize(target.label) : '';
+  if (!wanted) return null;
+
+  const wantedTag = target.tagName?.toLowerCase();
+  const pool = Array.from(document.querySelectorAll<HTMLElement>(INTERACTIVE))
+    .filter(usable)
+    .filter((el) => !wantedTag || el.tagName.toLowerCase() === wantedTag);
+
+  // 2a. Exact label match.
+  const exact = pool.filter((el) => normalize(getLabel(el)) === wanted);
+  if (exact.length === 1) return exact[0] ?? null;
+
+  // 2b. Close match: one label contains the other.
+  const close = pool.filter((el) => {
+    const l = normalize(getLabel(el));
+    return l.length > 2 && (l.includes(wanted) || wanted.includes(l));
+  });
+  if (close.length === 1) return close[0] ?? null;
+
+  // Zero or several matches: never guess.
+  return null;
 }
