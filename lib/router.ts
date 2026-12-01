@@ -16,6 +16,7 @@ import {
   verifyWebsite,
   type DetailedVerificationResult,
 } from "./verifier.js";
+import { postGeminiGenerateContent } from "./gemini-client.js";
 import type { SearchResultItem, WebSearchResponse } from "./types.js";
 
 export type { DetailedVerificationResult, SearchResultItem, WebSearchResponse };
@@ -438,21 +439,10 @@ async function fetchDDGInstantResults(query: string): Promise<RawSearchCandidate
 }
 
 async function fetchGeminiGroundedResults(query: string): Promise<RawSearchCandidate[]> {
-  if (typeof chrome === "undefined" || !chrome.storage?.local) return [];
-  const apiKey = await new Promise<string>((resolve) => {
-    chrome.storage.local.get("gc_api_key", (r) => {
-      resolve(((r["gc_api_key"] as string) ?? "").trim());
-    });
-  });
-  if (!apiKey) return [];
-
   try {
-    const endpoint =
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
-    const res = await fetch(`${endpoint}?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const res = await postGeminiGenerateContent({
+      model: "gemini-2.5-flash",
+      payload: {
         contents: [
           {
             parts: [
@@ -463,7 +453,7 @@ async function fetchGeminiGroundedResults(query: string): Promise<RawSearchCandi
           },
         ],
         tools: [{ google_search: {} }],
-      }),
+      },
       signal: AbortSignal.timeout(7000),
     });
     if (!res.ok) return [];

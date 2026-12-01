@@ -6,6 +6,7 @@
 
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { normalizeAndGroundSteps, runAiPlanner } from "../lib/ai-planner.js";
+import { GEMINI_PROXY_URL } from "../lib/gemini-client.js";
 import type { ScrubbedSnapshot } from "../lib/types.js";
 
 const SAMPLE_SNAPSHOT: ScrubbedSnapshot = {
@@ -66,18 +67,100 @@ describe("normalizeAndGroundSteps", () => {
 });
 
 describe("runAiPlanner — AI-only guidePage & grounding", () => {
-  it("does not hallucinate local steps or call guidePage when API key is missing", async () => {
+  it("routes requests through the backend proxy without needing a stored API key", async () => {
     const guidePageSpy = vi.fn(async () => SAMPLE_SNAPSHOT);
+    let callCount = 0;
+
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => {
+      callCount++;
+      if (callCount === 1) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      functionCall: {
+                        name: "guide_page",
+                        args: { reason: "Inspect page elements" },
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      sufficient: true,
+                      steps: [
+                        {
+                          targetSelector: "#apply-btn",
+                          action: "click",
+                          hint: "Click Apply Online.",
+                          sensitivityClass: "normal",
+                        },
+                      ],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const plan = await runAiPlanner({
+      taskGoal: "apply for a student bmtc bus pass",
+      pageUrl: SAMPLE_SNAPSHOT.url,
+      guidePage: guidePageSpy,
+    });
+
+    expect(fetchMock).toHaveBeenCalled();
+    const firstCall = fetchMock.mock.calls[0];
+    expect(firstCall?.[0]).toBe(GEMINI_PROXY_URL);
+    const body = JSON.parse(String(firstCall?.[1]?.body)) as { model: string; payload: unknown };
+    expect(body.model).toBe("gemini-2.5-flash");
+    expect(body.payload).toBeTruthy();
+    expect(plan.steps).toHaveLength(1);
+    expect(plan.steps[0]?.targetSelector).toBe("#apply-btn");
+  });
+
+  it("does not hallucinate local steps or call guidePage when the proxy fails", async () => {
+    const guidePageSpy = vi.fn(async () => SAMPLE_SNAPSHOT);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 500,
+        text: async () => "Server misconfigured: missing GEMINI_API_KEY",
+      }))
+    );
 
     const plan = await runAiPlanner({
       taskGoal: "apply for a bmtc bus pass",
-      apiKeyOverride: "",
       guidePage: guidePageSpy,
     });
 
     expect(guidePageSpy).not.toHaveBeenCalled();
     expect(plan.steps).toHaveLength(0);
-    expect(plan.error).toContain("API key");
+    expect(plan.error).toContain("500");
     expect(JSON.stringify(plan)).not.toContain("Local match");
   });
 

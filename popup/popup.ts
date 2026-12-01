@@ -33,10 +33,6 @@ const activePanel      = q("active-panel");
 const taskInput        = q("task-input") as HTMLTextAreaElement;
 const searchBtn        = q("search-btn") as HTMLButtonElement;
 const resultsContainer = q("results-container");
-const keyBtn           = q("key-btn") as HTMLButtonElement;
-const keyRow           = q("key-row");
-const apiKeyInput      = q("api-key") as HTMLInputElement;
-const saveKeyBtn       = q("save-key") as HTMLButtonElement;
 
 function q(id: string): HTMLElement {
   return document.getElementById(id) as HTMLElement;
@@ -45,11 +41,7 @@ function q(id: string): HTMLElement {
 // ── State ─────────────────────────────────────────────────────
 let isOn = false;
 
-// ── Init — restore API key + persistent power session ────────
-chrome.storage.local.get("gc_api_key", (r) => {
-  if (r["gc_api_key"]) apiKeyInput.value = r["gc_api_key"] as string;
-});
-
+// ── Init — restore persistent power session ───────────────────
 void restoreSession();
 
 async function restoreSession(): Promise<void> {
@@ -328,19 +320,6 @@ async function setActionIcon(state: "green" | "blue"): Promise<void> {
     })
     .catch(() => {});
 }
-
-// ── API key settings ──────────────────────────────────────────
-keyBtn.addEventListener("click", () => keyRow.classList.toggle("hidden"));
-
-saveKeyBtn.addEventListener("click", async () => {
-  const key = apiKeyInput.value.trim();
-  if (!key) {
-    await chrome.storage.local.remove("gc_api_key");
-  } else {
-    await chrome.storage.local.set({ gc_api_key: key });
-  }
-  keyRow.classList.add("hidden");
-});
 
 function escapeHtml(s: string): string {
   return s

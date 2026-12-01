@@ -35,11 +35,8 @@ npm run build        # outputs to dist/
 2. Enable **Developer mode**
 3. Click **Load unpacked** → select the `dist/` folder
 
-### Add your Gemini API key
-In Chrome DevTools console (on any page):
-```js
-chrome.storage.local.set({ gc_api_key: "YOUR_KEY_HERE" })
-```
+### Backend Proxy
+Gemini requests are routed through the Cloudflare Worker proxy in `pointwise-proxy/` (`https://pointwise-proxy.pointwise-api.workers.dev`), where `GEMINI_API_KEY` is stored as a Worker secret rather than in the extension bundle.
 
 ### Run tests
 ```bash
