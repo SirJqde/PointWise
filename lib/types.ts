@@ -1,3 +1,5 @@
+import type { GuidanceIntent, GuidanceLanguage } from "./contracts.js";
+
 // ============================================================
 // PointWise — Types shared across all modules
 // ============================================================
@@ -20,6 +22,8 @@ export interface Step {
 export interface Plan {
   taskGoal: string;
   steps: Step[];
+  confidence?: "high" | "medium" | "low";
+  reason?: string;
   needsContext?: boolean;
   clarifyingQuestion?: string;
   error?: string;
@@ -80,6 +84,7 @@ export interface GuidanceRequest {
 }
 
 export interface SessionGraph {
+  language?: GuidanceLanguage;
   id: string;
   on: boolean;
   guiding: boolean;
@@ -123,7 +128,8 @@ export type ExtMessage =
   | { type: "SAVE_SEARCH_RESULTS"; query: string; results: SearchResultItem[] }
   | { type: "TOGGLE_ON"; taskGoal: string; targetUrl?: string }
   | { type: "TOGGLE_OFF" }
-  | { type: "GUIDANCE_START"; requestId: string; pageUrl: string }
+  | { type: "GUIDANCE_START"; requestId: string; pageUrl: string; language?: GuidanceLanguage }
+  | { type: "GUIDANCE_INTENT"; requestId: string; intent: GuidanceIntent }
   | { type: "COLLECT_SNAPSHOT"; requestId: string }
   | { type: "RESCAN"; requestId: string }
   | { type: "CONTEXT_REQUIRED"; requestId: string; question: string; popupOpened: boolean }

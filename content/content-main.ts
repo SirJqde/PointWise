@@ -1,3 +1,4 @@
+import type { GuidanceIntent, GuidanceLanguage } from "../lib/contracts.js";
 // ============================================================
 // PointWise — Content Script
 // Responds to AI `COLLECT_SNAPSHOT` calls (via guide_page),
@@ -7,7 +8,7 @@
 
 import { buildSnapshot } from "../lib/snapshot.js";
 import { detectSensitivity } from "../lib/sensitivity.js";
-import { CursorOverlay, type DialogueOptions } from "./overlay.js";
+import { CursorOverlay } from "./overlay.js";
 import { hookFileInputs, ValidationConstraints } from "./file-validator.js";
 import type { ExtMessage, Plan, ScrubbedSnapshot, Step } from "../lib/types.js";
 
@@ -23,6 +24,7 @@ function initPointWiseContent(): void {
   let currentPlan: Plan | null = null;
   let currentStepIndex = 0;
   let requestId: string | undefined;
+  let language: GuidanceLanguage = "en";
   let pageUrl: string | undefined;
 
   function isCurrent(id = requestId): boolean {
@@ -44,6 +46,7 @@ function initPointWiseContent(): void {
         teardown();
         requestId = msg.requestId;
         pageUrl = msg.pageUrl;
+        language = msg.language ?? "en";
         whenDomReady(() => {
           if (isCurrent(msg.requestId)) activateCursorOverlay();
         });
@@ -127,6 +130,9 @@ function initPointWiseContent(): void {
           .catch(() => {});
       });
 
+      overlay.onLost(() => sendGuidanceIntent({ kind: "lost" }));
+      overlay.onLanguage((next) => sendGuidanceIntent({ kind: "language", language: next }));
+      overlay.onGoal((goal) => sendGuidanceIntent({ kind: "goal", goal }));
       overlay.onNext(() => advanceOrRescan());
       overlay.onRescan(() => requestAiRescan());
       overlay.onDismiss(() => {
@@ -169,6 +175,19 @@ function initPointWiseContent(): void {
         }, 550);
       });
     });
+  }
+
+  async function sendGuidanceIntent(intent: GuidanceIntent): Promise<boolean> {
+    const id = requestId;
+    if (!id || !isCurrent(id)) return false;
+    try {
+      const response = await chrome.runtime.sendMessage({
+        type: "GUIDANCE_INTENT", requestId: id, intent,
+      } satisfies ExtMessage);
+      return response?.ok === true;
+    } catch {
+      return false;
+    }
   }
 
   function requestAiRescan(): void {
@@ -267,17 +286,15 @@ function initPointWiseContent(): void {
       return;
     }
 
-    const dialogueOpts: DialogueOptions = {
-      hint: step.hint,
+    overlay.show({ ...currentPlan, steps: [step] }, {
+      target,
+      language,
       stepIndex: index,
       totalSteps: currentPlan.steps.length,
-      action: step.action,
-    };
-    if (step.errorRecovery !== undefined) {
-      dialogueOpts.error = step.errorRecovery;
-    }
-
-    void overlay.pointAtElement(target, dialogueOpts);
+      ...(currentPlan.confidence ? { confidence: currentPlan.confidence } : {}),
+      ...(currentPlan.reason && index === 0 ? { reason: currentPlan.reason } : {}),
+    });
+    if (currentPlan.confidence === "low") return;
     attachTargetCompletionWatcher(target, step, index);
   }
 

@@ -1,3 +1,4 @@
+import { guidanceLanguages, type GuidanceLanguage } from "./contracts.js";
 // ============================================================
 // PointWise — AI Agent & Grounded Plan Generator
 // Runs exclusively in the service worker (or test suite).
@@ -12,6 +13,9 @@ const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"] as const;
 
 export interface AgentRunOptions {
   taskGoal: string;
+  language?: GuidanceLanguage;
+  lost?: boolean;
+  visitedPages?: string[];
   pageUrl?: string;
   contextProvided?: boolean;
   apiKeyOverride?: string;
@@ -81,7 +85,11 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
     options.taskGoal,
     options.pageUrl ?? "",
     contextProvided
-  );
+  ) + (options.language ? "\nWrite all user-facing strings in " + guidanceLanguages[options.language] + "." : "") +
+    (options.lost ? "\nThe user is lost. Use the live snapshot and these recent page origins to identify their current position and next safe step: " +
+      JSON.stringify(options.visitedPages ?? []) : "") +
+    '\nInclude a top-level "confidence" of high, medium or low and a concise "reason" explaining the next step. Use low if the next step is uncertain.';
+
 
   const contents: GeminiContent[] = [
     { role: "user", parts: [{ text: initialPrompt }] },
@@ -244,7 +252,12 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
         );
 
         if (groundedSteps.length > 0) {
-          return { taskGoal: options.taskGoal, steps: groundedSteps };
+          return {
+            taskGoal: options.taskGoal, steps: groundedSteps,
+            ...(["high", "medium", "low"].includes(parsed.confidence ?? "") && parsed.confidence
+              ? { confidence: parsed.confidence } : {}),
+            ...(typeof parsed.reason === "string" && parsed.reason.trim() ? { reason: parsed.reason.trim().slice(0, 500) } : {}),
+          };
         }
 
         return {
@@ -271,6 +284,8 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
 }
 
 function parseAiJson(raw: string): {
+  confidence?: Plan["confidence"];
+  reason?: string;
   sufficient?: boolean;
   clarifyingQuestion?: string;
   steps?: Step[];
@@ -286,7 +301,9 @@ function parseAiJson(raw: string): {
       ? stripped.slice(firstBrace, lastBrace + 1)
       : stripped;
   return JSON.parse(jsonSlice) as {
-    sufficient?: boolean;
+    confidence?: Plan["confidence"];
+  reason?: string;
+  sufficient?: boolean;
     clarifyingQuestion?: string;
     steps?: Step[];
   };

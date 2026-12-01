@@ -141,6 +141,31 @@ describe("guidance session", () => {
     expect(browser.session?.guidanceFailure).toBeUndefined();
   });
 
+  it("routes overlay controls to the planner and rejects stale requests", async () => {
+    const browser = mockChrome();
+    await import("../background/service-worker.js");
+    await start(browser);
+    const sender = { tab: { id: 1 } as chrome.tabs.Tab, frameId: 0, url: firstUrl };
+    const original = browser.session!.request!.id;
+    await browser.send({ type: "GUIDANCE_INTENT", requestId: original,
+      intent: { kind: "language", language: "kn" } }, sender);
+    await vi.waitFor(() => expect(planner).toHaveBeenLastCalledWith(expect.objectContaining({ language: "kn" })));
+    expect(await browser.send({ type: "GUIDANCE_INTENT", requestId: original,
+      intent: { kind: "goal", goal: "Stale goal" } }, sender)).toEqual({ skipped: true });
+
+    await browser.send({ type: "GUIDANCE_INTENT", requestId: browser.session!.request!.id,
+      intent: { kind: "goal", goal: "New goal" } }, sender);
+    await vi.waitFor(() => expect(planner).toHaveBeenLastCalledWith(expect.objectContaining({
+      taskGoal: "New goal", language: "kn",
+    })));
+
+    await browser.send({ type: "GUIDANCE_INTENT", requestId: browser.session!.request!.id,
+      intent: { kind: "lost" } }, sender);
+    await vi.waitFor(() => expect(planner).toHaveBeenLastCalledWith(expect.objectContaining({
+      taskGoal: "New goal", language: "kn", lost: true, visitedPages: [new URL(firstUrl).origin],
+    })));
+  });
+
   it("ignores navigation in an unrelated tab", async () => {
     const browser = mockChrome();
     await import("../background/service-worker.js");

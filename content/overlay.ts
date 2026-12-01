@@ -11,6 +11,7 @@
 // ============================================================
 
 import type { Plan } from "../lib/types.js";
+import { createGuidancePreview, type GuidanceLanguage, type GuidanceViewOptions } from "./guidance-view.js";
 
 type OverlayState =
   | "idle"
@@ -53,6 +54,10 @@ export class CursorOverlay {
   private rescanHandlers: (() => void)[] = [];
   private dismissHandlers: (() => void)[] = [];
   private contextHandlers: ((answer: string) => void)[] = [];
+  private lostHandlers: (() => Promise<boolean>)[] = [];
+  private languageHandlers: ((language: GuidanceLanguage) => Promise<boolean>)[] = [];
+  private goalHandlers: ((goal: string) => Promise<boolean>)[] = [];
+  private disposePreview: (() => void) | undefined;
 
   private boundSyncPosition: () => void;
   private boundMouseTrack: (e: MouseEvent) => void;
@@ -149,6 +154,34 @@ export class CursorOverlay {
   onRescan(cb: () => void): void { this.rescanHandlers.push(cb); }
   onDismiss(cb: () => void): void { this.dismissHandlers.push(cb); }
   onContextSubmit(cb: (answer: string) => void): void { this.contextHandlers.push(cb); }
+  onLost(cb: () => Promise<boolean>): void { this.lostHandlers.push(cb); }
+  onLanguage(cb: (language: GuidanceLanguage) => Promise<boolean>): void { this.languageHandlers.push(cb); }
+  onGoal(cb: (goal: string) => Promise<boolean>): void { this.goalHandlers.push(cb); }
+
+  show(plan: Plan, options: GuidanceViewOptions): void {
+    this.withdraw();
+    const step = plan.steps[0];
+    const target = options.target;
+    if (target?.isConnected && step?.sensitivityClass === "normal" &&
+        step.action !== "pause" && options.confidence !== "low" && !options.pauseReason) {
+      void this.pointAtElement(target, {
+        hint: step.hint,
+        action: step.action,
+        ...(options.stepIndex !== undefined ? { stepIndex: options.stepIndex } : {}),
+        ...(options.totalSteps !== undefined ? { totalSteps: options.totalSteps } : {}),
+      });
+      this.cursorDialogue.style.display = "none";
+    }
+    const preview = createGuidancePreview(plan, options, {
+      onLost: () => this.lostHandlers[0]?.() ?? Promise.resolve(false),
+      onLanguage: (language) => this.languageHandlers[0]?.(language) ?? Promise.resolve(false),
+      onGoal: (goal) => this.goalHandlers[0]?.(goal) ?? Promise.resolve(false),
+    });
+    this.disposePreview = preview.dispose;
+    this.card.replaceChildren(preview.panel);
+    this.card.style.display = "block";
+    this.positionCardAtCursor();
+  }
 
   // ── State 1: Scanning ───────────────────────────────────────
 
@@ -338,6 +371,7 @@ export class CursorOverlay {
   }
 
   destroy(): void {
+    this.disposePreview?.();
     if (this.scrollRafId !== null) cancelAnimationFrame(this.scrollRafId);
     this.resizeObserver.disconnect();
     window.removeEventListener("scroll", this.boundSyncPosition, { capture: true });
@@ -350,6 +384,8 @@ export class CursorOverlay {
   // ── Visual positioning internals ──────────────────────────
 
   private clearTargetVisuals(): void {
+    this.disposePreview?.();
+    this.disposePreview = undefined;
     if (this.currentTarget) {
       this.resizeObserver.unobserve(this.currentTarget);
       this.currentTarget = null;
@@ -482,7 +518,10 @@ export class CursorOverlay {
 
   private syncPosition(): void {
     if (this.state !== "active" || !this.currentTarget) return;
-    if (!document.contains(this.currentTarget)) return;
+    if (!this.currentTarget.isConnected) {
+      this.clearTargetVisuals();
+      return;
+    }
     this.renderTargetVisuals(this.currentTarget);
   }
 
@@ -831,6 +870,20 @@ const SHADOW_TEMPLATE = `
     text-transform: uppercase;
     margin-bottom: 4px;
   }
+  #pw-card:has(.pw-guidance-preview) {
+    box-sizing: border-box;
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+  }
+  .pw-guidance-preview { overflow-wrap: anywhere; }
+  .pw-guidance-preview h2 { margin: 0 0 6px; font-size: 15px; }
+  .pw-guidance-preview summary { cursor: pointer; color: #1d4ed8; }
+  .pw-guidance-preview .pw-actions, .pw-goal-form { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pw-guidance-preview select { max-width: 100%; color: #0f172a; background: white; }
+  .pw-guidance-preview :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  .pw-guidance-confidence { color: #334155; background: #e2e8f0; border-radius: 6px; padding: 2px 6px; }
+  .pw-guidance-confidence[data-confidence="high"] { color: #065f46; background: #d1fae5; }
+  .pw-guidance-confidence[data-confidence="low"] { color: #854d0e; background: #fef3c7; }
 </style>
 
 <!-- Ghost cursor SVG (Blue pointer, tip at 5,3) -->
