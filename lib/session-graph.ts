@@ -1,3 +1,4 @@
+import type { GuidanceIntent } from "./contracts.js";
 // ============================================================
 // PointWise — Session Graph & Power State
 // Persisted in chrome.storage.session (memory-only, survives
@@ -120,6 +121,7 @@ export async function createSession(
   };
   if (existing?.lastQuery !== undefined) graph.lastQuery = existing.lastQuery;
   if (existing?.lastResults !== undefined) graph.lastResults = existing.lastResults;
+  if (existing?.language !== undefined) graph.language = existing.language;
   await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: graph });
   return graph;
 }
@@ -152,4 +154,18 @@ export async function advanceStep(stepIndex: number): Promise<void> {
 
 export async function clearSession(): Promise<void> {
   await chrome.storage.session.remove(SESSION_STORAGE_KEY);
+}
+
+export async function applyGuidanceIntent(intent: GuidanceIntent): Promise<SessionGraph | null> {
+  const session = await loadSession();
+  if (!session) return null;
+  if (intent.kind === "goal") {
+    const goal = intent.goal.trim();
+    if (!goal) return null;
+    session.taskGoal = goal;
+    delete session.contextProvided;
+  }
+  if (intent.kind === "language") session.language = intent.language;
+  await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: session });
+  return session;
 }

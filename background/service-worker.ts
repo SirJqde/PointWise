@@ -1,6 +1,8 @@
+import { guidanceLanguages } from "../lib/contracts.js";
 import {
   advanceStep,
   applyContextAnswer,
+  applyGuidanceIntent,
   clearSession,
   createSession,
   loadSession,
@@ -97,6 +99,7 @@ async function handleMessage(msg: ExtMessage, sender: chrome.runtime.MessageSend
       return { ok: true };
 
     case "RESCAN":
+    case "GUIDANCE_INTENT":
     case "STEP_COMPLETE":
     case "CONTEXT_SUBMITTED": {
       const request = activeRequest;
@@ -108,6 +111,15 @@ async function handleMessage(msg: ExtMessage, sender: chrome.runtime.MessageSend
       }
       if (msg.type === "STEP_COMPLETE") {
         if (sender.tab) await advanceStep(msg.stepIndex + 1);
+      } else if (msg.type === "GUIDANCE_INTENT") {
+        if (!sender.tab) return { skipped: true };
+        if (msg.intent.kind === "language" && !Object.hasOwn(guidanceLanguages, msg.intent.language)) {
+          return { skipped: true };
+        }
+        const updated = await applyGuidanceIntent(msg.intent);
+        if (!updated || activeRequest !== request) return { skipped: true };
+        await startGuidance(request.tabId, request.pageUrl, updated.taskGoal,
+          Boolean(updated.contextProvided), msg.intent.kind === "lost");
       } else if (msg.type === "RESCAN") {
         if (!sender.tab) {
           const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -133,12 +145,12 @@ async function handleMessage(msg: ExtMessage, sender: chrome.runtime.MessageSend
   }
 }
 
-async function startGuidance(tabId: number, pageUrl: string, taskGoal: string, contextProvided: boolean) {
+async function startGuidance(tabId: number, pageUrl: string, taskGoal: string, contextProvided: boolean, lost = false) {
   const request = { id: crypto.randomUUID(), tabId, pageUrl };
   activeRequest = request;
   await saveGuidanceRequest(request);
   if (activeRequest !== request) return;
-  void runGuidance(request, taskGoal, contextProvided).catch((error) => {
+  void runGuidance(request, taskGoal, contextProvided, lost).catch((error) => {
     console.error("[PointWise guidance]", error);
     return enqueue(() => publishFailure(request, {
       message: "PointWise couldn’t start guidance on this page. Reload the page and try again.",
@@ -163,7 +175,8 @@ async function publishFailure(request: GuidanceRequest, failure: GuidanceFailure
 async function runGuidance(
   request: GuidanceRequest,
   taskGoal: string,
-  contextProvided: boolean
+  contextProvided: boolean,
+  lost: boolean
 ): Promise<void> {
   const { id: requestId, tabId, pageUrl } = request;
   const target = { frameId: 0 };
@@ -175,8 +188,11 @@ async function runGuidance(
   }
   if (activeRequest !== request) return;
 
+  const session = await loadSession();
+  if (activeRequest !== request) return;
+  const language = session?.language ?? "en";
   const activated = await chrome.tabs.sendMessage(tabId, {
-    type: "GUIDANCE_START", requestId, pageUrl,
+    type: "GUIDANCE_START", requestId, pageUrl, language,
   } satisfies ExtMessage, target);
   if (activeRequest !== request) return;
   if (!activated?.ok) throw new Error("The page did not activate the guidance overlay.");
@@ -185,6 +201,8 @@ async function runGuidance(
     taskGoal,
     pageUrl,
     contextProvided,
+    language,
+    ...(lost ? { lost: true, visitedPages: session?.nodes.slice(-5).map(node => node.origin) ?? [] } : {}),
     guidePage: async () => {
       if (activeRequest !== request) return null;
       const reply = await chrome.tabs.sendMessage(tabId, {
