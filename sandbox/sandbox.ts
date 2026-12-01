@@ -5,10 +5,8 @@
 // ============================================================
 
 import { buildAgentSystemPrompt } from "../lib/ai-planner.js";
+import { postGeminiGenerateContent } from "../lib/gemini-client.js";
 import type { ScrubbedSnapshot, Plan, Step } from "../lib/types.js";
-
-const GEMINI_ENDPOINT =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
 window.addEventListener("message", async (event) => {
   if (event.data?.type !== "SNAPSHOT_READY") return;
@@ -36,19 +34,17 @@ async function callGeminiFromSandbox(
   taskGoal: string,
   apiKey: string
 ): Promise<Plan> {
-  if (!apiKey) throw new Error("No API key provided");
-
   const prompt = `${buildAgentSystemPrompt(taskGoal, snapshot.url, true)}\n\nPage Elements:\n${JSON.stringify(snapshot.elements)}`;
-  const res = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  const res = await postGeminiGenerateContent({
+    model: "gemini-2.5-flash",
+    payload: {
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
         responseMimeType: "application/json",
         maxOutputTokens: 1024,
       },
-    }),
+    },
+    ...(apiKey ? { apiKeyOverride: apiKey } : {}),
   });
 
   if (!res.ok) throw new Error(`Gemini API error ${res.status}`);

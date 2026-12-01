@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PointWise</title>
+  <title>PointWise</title>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/ai-planner-BozH5HlU.js"></script>
-  <script type="module" crossorigin src="/assets/session-graph-k4RBgznn.js"></script>
-  <script type="module" crossorigin src="/assets/popup-Dn8qkcTe.js"></script>
+  <script type="module" crossorigin src="/assets/gemini-client-DK6J5Z0V.js"></script>
+  <script type="module" crossorigin src="/assets/session-graph-BPGhlVIF.js"></script>
+  <script type="module" crossorigin src="/assets/popup-Bk534bc7.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/popup-mvBrjgBv.css">
 </head>
 <body>
@@ -17,7 +17,6 @@
       <h1>PointWise</h1>
     </div>
     <div class="header-actions">
-      <button id="settings-btn" class="settings-trigger" type="button" aria-controls="settings-panel" aria-expanded="false">Settings</button>
       <button id="power-switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="PointWise"></button>
     </div>
   </header>
@@ -57,19 +56,6 @@
       </div>
     </form>
 
-    <section id="settings-panel" hidden>
-      <div class="section-heading">
-        <h2>Settings</h2>
-        <button id="settings-back" class="text-button" type="button">Back</button>
-      </div>
-      <form id="key-form" class="panel-form">
-        <label for="api-key">Gemini API key</label>
-        <p id="key-help" class="muted">Used for AI guidance and saved in this browser.</p>
-        <input type="password" id="api-key" aria-describedby="key-help" autocomplete="off">
-        <button class="primary-button" type="submit">Save key</button>
-      </form>
-    </section>
-
     <div id="status-row" class="status-row" hidden>
       <p id="status-message" role="status" aria-live="polite"></p>
       <button id="status-action" class="text-button" type="button" hidden></button>
@@ -80,6 +66,6 @@
       <button id="more-results" aria-controls="results-list" aria-expanded="false" hidden></button>
       <p class="footnote">Check the URL before sharing personal information.</p>
     </section>
-  </main>
+  </main>
 </body>
 </html>

@@ -8,6 +8,7 @@ import { guidanceLanguages, type GuidanceLanguage } from "./contracts.js";
 // ============================================================
 
 import type { GuidanceFailure, Plan, ScrubbedSnapshot, SnapshotElement, Step } from "./types.js";
+import { postGeminiGenerateContent } from "./gemini-client.js";
 
 const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"] as const;
 
@@ -32,15 +33,6 @@ interface GeminiPart {
 interface GeminiContent {
   role: "user" | "model" | "function";
   parts: GeminiPart[];
-}
-
-export async function getStoredApiKey(): Promise<string> {
-  if (typeof chrome === "undefined" || !chrome.storage?.local) return "";
-  return new Promise((resolve) => {
-    chrome.storage.local.get("gc_api_key", (r) => {
-      resolve(((r["gc_api_key"] as string) ?? "").trim());
-    });
-  });
 }
 
 const GUIDE_PAGE_TOOL = {
@@ -68,16 +60,6 @@ const GUIDE_PAGE_TOOL = {
  * AI requests page context via the `guide_page` tool call.
  */
 export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
-  const apiKey = options.apiKeyOverride ?? (await getStoredApiKey());
-  if (!apiKey) {
-    return {
-      taskGoal: options.taskGoal,
-      steps: [],
-      error: "Gemini API key is required for AI page guidance. Add it in ⚙ API Key.",
-      recovery: "api-key",
-    };
-  }
-
   const contextProvided = Boolean(options.contextProvided);
   let latestSnapshot: ScrubbedSnapshot | null = null;
 
@@ -101,23 +83,22 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
   };
 
   for (const model of GEMINI_MODELS) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     let modelUnavailable = false;
 
     // Allow up to 3 turns (e.g., Turn 1: AI calls guide_page -> Turn 2: AI decides/plans)
     for (let turn = 0; turn < 3; turn++) {
       try {
-        const res = await fetch(`${endpoint}?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+        const res = await postGeminiGenerateContent({
+          model,
+          payload: {
             contents,
             tools: [GUIDE_PAGE_TOOL],
             generationConfig: {
               temperature: 0.15,
               maxOutputTokens: 1024,
             },
-          }),
+          },
+          ...(options.apiKeyOverride ? { apiKeyOverride: options.apiKeyOverride } : {}),
           signal: AbortSignal.timeout(14_000),
         });
 
@@ -129,10 +110,15 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
         if (!res.ok) {
           const body = res.status === 400 ? await res.text().catch(() => "") : "";
           if (res.status === 401 || res.status === 403 || /API_KEY_INVALID|API key not valid/i.test(body)) {
-            failure = {
-              message: "Gemini rejected the API key or its permissions. Update it in the PointWise popup, then try again.",
-              recovery: "api-key",
-            };
+            failure = options.apiKeyOverride
+              ? {
+                  message: "Gemini rejected the API key or its permissions. Update it in the PointWise popup, then try again.",
+                  recovery: "api-key",
+                }
+              : {
+                  message: "Gemini proxy request was rejected. Try again in a moment.",
+                  recovery: "retry",
+                };
           } else if (res.status === 429) {
             failure.message = "Gemini’s request limit was reached. Wait a moment, then try again.";
           }

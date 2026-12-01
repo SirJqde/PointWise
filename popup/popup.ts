@@ -1,4 +1,3 @@
-import { getStoredApiKey } from "../lib/ai-planner.js";
 import { searchWebIntent, type SearchResultItem } from "../lib/router.js";
 import { loadSession } from "../lib/session-graph.js";
 import type { ExtMessage, GuidanceFailure } from "../lib/types.js";
@@ -8,8 +7,6 @@ function element<T extends HTMLElement = HTMLElement>(id: string): T {
 }
 
 const power = element<HTMLButtonElement>("power-switch");
-const settings = element<HTMLButtonElement>("settings-btn");
-const settingsBack = element<HTMLButtonElement>("settings-back");
 const taskPanel = element("task-panel");
 const contextPanel = element<HTMLFormElement>("context-panel");
 const contextQuestion = element("context-question");
@@ -22,7 +19,6 @@ const resultsSection = element("results-section");
 const resultsList = element("results-list");
 const statusRow = element("status-row");
 const statusAction = element<HTMLButtonElement>("status-action");
-const key = element<HTMLInputElement>("api-key");
 
 type Mode = "page" | "search";
 type Notice = { message: string; error?: boolean; action?: { label: string; run: () => void } };
@@ -31,16 +27,13 @@ type StartMessage = Extract<ExtMessage, { type: "TOGGLE_ON" | "RESCAN" }>;
 let mode: Mode = "page";
 let on = false;
 let busy = false;
-let settingsOpen = false;
 let contextRequestId: string | undefined;
 let activeTab: chrome.tabs.Tab | undefined;
 let pageNotice: Notice | undefined;
 let searchNotice: Notice | undefined;
-let settingsNotice: Notice | undefined;
 let contextNotice: Notice | undefined;
 let powerNotice: Notice | undefined;
 let resultCount = 0;
-let retryAfterKey: StartMessage | undefined;
 
 function pageSite(): string {
   const url = activeTab?.url;
@@ -60,11 +53,9 @@ function showNotice(notice?: Notice): void {
 function render(): void {
   const asking = on && Boolean(contextRequestId);
   power.setAttribute("aria-checked", String(on));
-  settings.setAttribute("aria-expanded", String(settingsOpen));
-  element("off-panel").hidden = on || settingsOpen;
-  element("settings-panel").hidden = !settingsOpen;
-  taskPanel.hidden = !on || asking || settingsOpen;
-  contextPanel.hidden = !asking || settingsOpen;
+  element("off-panel").hidden = on;
+  taskPanel.hidden = !on || asking;
+  contextPanel.hidden = !asking;
   resultsSection.hidden = taskPanel.hidden || mode !== "search" || resultCount === 0;
   pageMode.setAttribute("aria-pressed", String(mode === "page"));
   searchMode.setAttribute("aria-pressed", String(mode === "search"));
@@ -81,7 +72,7 @@ function render(): void {
   start.textContent = busy
     ? mode === "search" ? "Searching…" : "Starting…"
     : mode === "search" ? "Find websites" : "Guide this page";
-  showNotice(settingsOpen ? settingsNotice : !on ? powerNotice : asking ? contextNotice
+  showNotice(!on ? powerNotice : asking ? contextNotice
     : mode === "page" ? pageNotice : searchNotice);
 }
 
@@ -92,40 +83,23 @@ function selectMode(next: Mode): void {
   render();
 }
 
-function openSettings(): void {
-  settingsOpen = true;
-  settingsNotice = undefined;
-  render();
-  key.focus();
-}
-
-function closeSettings(): void {
-  settingsOpen = false;
-  render();
-  settings.focus();
-}
-
 function recoveryNotice(failure: GuidanceFailure, requestId: string): Notice {
   return {
     message: failure.message,
     error: true,
-    action: failure.recovery === "api-key"
-      ? { label: "Open settings", run: openSettings }
-      : {
-        label: failure.recovery === "rescan" ? "Re-scan" : "Try again",
-        run: () => void startGuidance({ type: "RESCAN", requestId }, "page"),
-      },
+    action: {
+      label: failure.recovery === "rescan" ? "Re-scan" : "Try again",
+      run: () => void startGuidance({ type: "RESCAN", requestId }, "page"),
+    },
   };
 }
 
 async function initialize(): Promise<void> {
-  const [session, tabs, savedKey] = await Promise.all([
+  const [session, tabs] = await Promise.all([
     loadSession(),
     chrome.tabs.query({ active: true, currentWindow: true }),
-    getStoredApiKey(),
   ]);
   activeTab = tabs[0];
-  key.value = savedKey;
   if (!session?.on) return;
   on = true;
   task.value = session.taskGoal || session.lastQuery || "";
@@ -133,9 +107,6 @@ async function initialize(): Promise<void> {
   if (session.tabId === activeTab?.id && session.request?.pageUrl === activeTab?.url) {
     if (session.guidanceFailure && session.request) {
       pageNotice = recoveryNotice(session.guidanceFailure, session.request.id);
-      if (session.guidanceFailure.recovery === "api-key") {
-        retryAfterKey = { type: "RESCAN", requestId: session.request.id };
-      }
     }
     if (session.contextQuestion && session.contextRequestId) {
       contextRequestId = session.contextRequestId;
@@ -146,7 +117,7 @@ async function initialize(): Promise<void> {
 
 function setBusy(value: boolean): void {
   busy = value;
-  for (const button of [power, settings, pageMode, searchMode, start, statusAction]) button.disabled = value;
+  for (const button of [power, pageMode, searchMode, start, statusAction]) button.disabled = value;
   task.readOnly = value;
   render();
 }
@@ -174,16 +145,14 @@ power.addEventListener("click", async () => {
       resultsList.replaceChildren();
       pageNotice = undefined;
       searchNotice = undefined;
-      retryAfterKey = undefined;
       mode = "page";
     }
     render();
-    if (on && !settingsOpen) task.focus();
+    if (on) task.focus();
   } catch {
     const notice = { message: "Could not change PointWise power. Try again.", error: true };
     powerNotice = notice;
     if (contextRequestId) contextNotice = notice;
-    if (settingsOpen) settingsNotice = notice;
     if (on) taskNotice(mode, notice);
     else render();
   } finally {
@@ -194,8 +163,6 @@ power.addEventListener("click", async () => {
 
 pageMode.addEventListener("click", () => selectMode("page"));
 searchMode.addEventListener("click", () => selectMode("search"));
-settings.addEventListener("click", () => settingsOpen ? closeSettings() : openSettings());
-settingsBack.addEventListener("click", closeSettings);
 
 element("task-form").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -314,13 +281,6 @@ async function startGuidance(message: StartMessage, origin: Mode): Promise<void>
   if (!on || busy) return;
   setBusy(true);
   try {
-    if (!(await getStoredApiKey())) {
-      taskNotice(origin, {
-        message: "Add a Gemini API key to start guidance.",
-        action: { label: "Open settings", run: openSettings },
-      });
-      return;
-    }
     const response = await chrome.runtime.sendMessage(message);
     if (response?.ok) window.close();
     else throw new Error(response?.error ?? "The page changed. Start guidance again.");
@@ -371,30 +331,6 @@ async function submitContext(skip: boolean): Promise<void> {
     setBusy(false);
   }
 }
-
-element("key-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const value = key.value.trim();
-  try {
-    if (value) await chrome.storage.local.set({ gc_api_key: value });
-    else await chrome.storage.local.remove("gc_api_key");
-    settingsNotice = { message: value ? "API key saved." : "API key removed." };
-    if (value) {
-      if (pageNotice?.action?.run === openSettings) pageNotice = undefined;
-      if (searchNotice?.action?.run === openSettings) searchNotice = undefined;
-      if (retryAfterKey) {
-        const message = retryAfterKey;
-        retryAfterKey = undefined;
-        pageNotice = { message: "API key updated.", action: {
-          label: "Try again", run: () => void startGuidance(message, "page"),
-        } };
-      }
-    }
-  } catch {
-    settingsNotice = { message: "Could not save the API key. Try again.", error: true };
-  }
-  render();
-});
 
 power.disabled = true;
 void initialize().catch(() => {
