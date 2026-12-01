@@ -1,0 +1,131 @@
+{
+  "id": "pw_015",
+  "source_name": "fixture_train_booking",
+  "url": "about:blank",
+  "title": "National Rail Ticket Booking",
+  "elements": [
+    {
+      "selector": "#from-station",
+      "role": "input",
+      "label": "Origin city or station code",
+      "tagName": "input",
+      "rect": {
+        "x": 96,
+        "y": 106,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#to-station",
+      "role": "input",
+      "label": "Destination city or station code",
+      "tagName": "input",
+      "rect": {
+        "x": 347,
+        "y": 106,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#travel-date",
+      "role": "input",
+      "label": "Journey Date",
+      "tagName": "input",
+      "rect": {
+        "x": 617,
+        "y": 106,
+        "width": 116,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "date"
+    },
+    {
+      "selector": "#quota",
+      "role": "select",
+      "label": "Quota",
+      "tagName": "select",
+      "rect": {
+        "x": 780,
+        "y": 107,
+        "width": 70,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#search-trains",
+      "role": "button",
+      "label": "Search Trains",
+      "tagName": "button",
+      "rect": {
+        "x": 854,
+        "y": 106,
+        "width": 98,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > nav > a:nth-of-type(1)",
+      "role": "a",
+      "label": "PNR Status",
+      "tagName": "a",
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 74,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > nav > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Train Schedule",
+      "tagName": "a",
+      "rect": {
+        "x": 86,
+        "y": 8,
+        "width": 97,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > nav > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Cancel Ticket",
+      "tagName": "a",
+      "rect": {
+        "x": 187,
+        "y": 8,
+        "width": 88,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    }
+  ]
+}

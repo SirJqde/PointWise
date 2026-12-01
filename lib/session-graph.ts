@@ -8,6 +8,7 @@ import type { GuidanceIntent } from "./contracts.js";
 import type {
   GuidanceFailure,
   GuidanceRequest,
+  Plan,
   SearchResultItem,
   SessionGraph,
   SessionNode,
@@ -55,13 +56,27 @@ export async function saveGuidanceRequest(request?: GuidanceRequest): Promise<vo
   if (!graph?.on) return;
   if (request) {
     graph.request = request;
+    graph.planningStatus = "scanning";
+    graph.currentStepIndex = 0;
     const node = graph.nodes.at(-1);
     if (node) node.stepIndex = 0;
   } else {
     delete graph.request;
+    delete graph.planningStatus;
   }
+  delete graph.currentPlan;
   delete graph.contextQuestion;
   delete graph.contextRequestId;
+  delete graph.guidanceFailure;
+  await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: graph });
+}
+
+export async function saveGuidancePlan(plan: Plan, stepIndex = 0): Promise<void> {
+  const graph = await loadSession();
+  if (!graph?.on) return;
+  graph.currentPlan = plan;
+  graph.currentStepIndex = stepIndex;
+  graph.planningStatus = "ready";
   delete graph.guidanceFailure;
   await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: graph });
 }
@@ -70,6 +85,7 @@ export async function saveGuidanceFailure(failure: GuidanceFailure): Promise<voi
   const graph = await loadSession();
   if (!graph?.on) return;
   graph.guidanceFailure = failure;
+  graph.planningStatus = "error";
   await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: graph });
 }
 
@@ -133,6 +149,11 @@ export async function pushNavigation(
   const graph = await loadSession();
   if (!graph?.on || graph.tabId !== tabId) return null;
 
+  const last = graph.nodes.at(-1);
+  if (last && last.tabId === tabId && last.origin === origin && graph.nodes.length === 1 && !graph.request) {
+    return graph;
+  }
+
   const node: SessionNode = {
     tabId,
     origin,
@@ -147,8 +168,23 @@ export async function pushNavigation(
 export async function advanceStep(stepIndex: number): Promise<void> {
   const graph = await loadSession();
   if (!graph || !graph.on) return;
+  graph.currentStepIndex = stepIndex;
   const last = graph.nodes.at(-1);
   if (last) last.stepIndex = Math.max(last.stepIndex, stepIndex);
+  await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: graph });
+}
+
+export async function stopActiveGuidance(): Promise<void> {
+  const graph = await loadSession();
+  if (!graph?.on) return;
+  graph.guiding = false;
+  delete graph.request;
+  delete graph.currentPlan;
+  delete graph.currentStepIndex;
+  delete graph.planningStatus;
+  delete graph.contextQuestion;
+  delete graph.contextRequestId;
+  delete graph.guidanceFailure;
   await chrome.storage.session.set({ [SESSION_STORAGE_KEY]: graph });
 }
 

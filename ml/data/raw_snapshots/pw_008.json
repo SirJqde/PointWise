@@ -1,0 +1,99 @@
+{
+  "id": "pw_008",
+  "source_name": "the_internet_login",
+  "url": "https://the-internet.herokuapp.com/login",
+  "title": "The Internet",
+  "elements": [
+    {
+      "selector": "#username",
+      "role": "input",
+      "label": "Username",
+      "tagName": "input",
+      "rect": {
+        "x": 156,
+        "y": 334,
+        "width": 469,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#login > button",
+      "role": "button",
+      "label": "Login",
+      "tagName": "button",
+      "rect": {
+        "x": 156,
+        "y": 443,
+        "width": 164,
+        "height": 59
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"The Internet: home\"]",
+      "role": "a",
+      "label": "The Internet: home",
+      "tagName": "a",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 196,
+        "height": 70
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#page-footer > div > div > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Elemental Selenium",
+      "tagName": "a",
+      "rect": {
+        "x": 565,
+        "y": 590,
+        "width": 123,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#page-footer > div > div > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Sauce Labs",
+      "tagName": "a",
+      "rect": {
+        "x": 719,
+        "y": 590,
+        "width": 71,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Skip to content",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": -160,
+        "width": 146,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

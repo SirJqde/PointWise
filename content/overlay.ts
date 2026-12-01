@@ -27,6 +27,7 @@ export interface DialogueOptions {
   stepIndex?: number;
   totalSteps?: number;
   action?: string;
+  confidence?: "high" | "medium" | "low";
   error?: string;
 }
 
@@ -51,6 +52,7 @@ export class CursorOverlay {
   private confirmHandlers: (() => void)[] = [];
   private cancelHandlers: (() => void)[] = [];
   private nextHandlers: (() => void)[] = [];
+  private planHandlers: (() => void)[] = [];
   private rescanHandlers: (() => void)[] = [];
   private dismissHandlers: (() => void)[] = [];
   private contextHandlers: ((answer: string) => void)[] = [];
@@ -138,6 +140,7 @@ export class CursorOverlay {
       e.stopPropagation();
       const action = btn.dataset["pwAction"];
       if (action === "next") this.nextHandlers.forEach((fn) => fn());
+      if (action === "plan") this.planHandlers.forEach((fn) => fn());
       if (action === "rescan") this.rescanHandlers.forEach((fn) => fn());
       if (action === "dismiss") {
         this.withdraw();
@@ -151,6 +154,7 @@ export class CursorOverlay {
   onConfirm(cb: () => void): void { this.confirmHandlers.push(cb); }
   onCancel(cb: () => void): void { this.cancelHandlers.push(cb); }
   onNext(cb: () => void): void { this.nextHandlers.push(cb); }
+  onPlan(cb: () => void): void { this.planHandlers.push(cb); }
   onRescan(cb: () => void): void { this.rescanHandlers.push(cb); }
   onDismiss(cb: () => void): void { this.dismissHandlers.push(cb); }
   onContextSubmit(cb: (answer: string) => void): void { this.contextHandlers.push(cb); }
@@ -163,10 +167,11 @@ export class CursorOverlay {
     const step = plan.steps[0];
     const target = options.target;
     if (target?.isConnected && step?.sensitivityClass === "normal" &&
-        step.action !== "pause" && options.confidence !== "low" && !options.pauseReason) {
+        step.action !== "pause" && !options.pauseReason) {
       void this.pointAtElement(target, {
         hint: step.hint,
         action: step.action,
+        ...(options.confidence ? { confidence: options.confidence } : {}),
         ...(options.stepIndex !== undefined ? { stepIndex: options.stepIndex } : {}),
         ...(options.totalSteps !== undefined ? { totalSteps: options.totalSteps } : {}),
       });
@@ -249,38 +254,52 @@ export class CursorOverlay {
 
   // ── State 3: Plan of Action Confirmation ────────────────────
 
-  showPlanConfirmation(plan: Plan): void {
-    this.clearTargetVisuals();
+  showPlanConfirmation(plan: Plan, opts?: { preserveTarget?: boolean }): void {
+    if (!opts?.preserveTarget) {
+      this.clearTargetVisuals();
+      this.miniDock.style.display = "none";
+    }
     this.cursorDialogue.style.display = "none";
-    this.miniDock.style.display = "none";
-    this.state = "confirm";
+    this.state = opts?.preserveTarget ? "active" : "confirm";
 
     const stepsHtml = plan.steps
       .map(
         (s, i) => `
         <li class="pw-plan-item">
           <span class="pw-plan-num">${i + 1}</span>
-          <span class="pw-plan-text">${escapeHtml(s.hint)}</span>
+          <span class="pw-plan-text">${escapeHtml(s.hint)} <span class="pw-subnote">[${escapeHtml(formatActionLabel(s.action))}]</span></span>
         </li>`
       )
       .join("");
 
+    const confLabel = plan.confidence ? `${plan.confidence.toUpperCase()} CONFIDENCE` : "PLAN OF ACTION";
+    const sourceLabel = plan.plannerSource === "gemini-fallback" ? "Proxy Gemini Fallback" : "Local SLM";
+    const reasonHtml = plan.reason
+      ? `<div class="pw-subnote">${escapeHtml(plan.reason)}</div>`
+      : "";
+
     this.card.innerHTML = `
       <div class="pw-head">
         <span class="pw-brand">⬡ POINTWISE</span>
-        <span class="pw-pill">PLAN OF ACTION</span>
+        <span class="pw-pill">${escapeHtml(confLabel)} · ${escapeHtml(sourceLabel)}</span>
       </div>
       <div class="pw-plan-goal">${escapeHtml(plan.taskGoal || "Task Guidance")}</div>
+      ${reasonHtml}
       <ol class="pw-plan-list">${stepsHtml}</ol>
-      <div class="pw-confirm-ask">Confirm to highlight Step 1 and begin?</div>
+      <div class="pw-confirm-ask">${opts?.preserveTarget ? "Step is highlighted on the page." : `Confirm to highlight Step 1${plan.steps.length > 1 ? ` of ${plan.steps.length}` : ""} and begin?`}</div>
       <div class="pw-actions">
-        <button class="pw-btn pw-btn-primary" data-pw-action="confirm">Confirm &amp; Continue ▶</button>
-        <button class="pw-btn" data-pw-action="cancel">Cancel</button>
+        <button class="pw-btn pw-btn-primary" data-pw-action="confirm">${opts?.preserveTarget ? "Resume Highlight ▶" : "Confirm &amp; Continue ▶"}</button>
+        <button class="pw-btn" data-pw-action="cancel">Hide</button>
       </div>
     `;
 
     this.card.style.display = "block";
-    this.positionCardAtCursor();
+    if (opts?.preserveTarget) {
+      this.card.style.left = "16px";
+      this.card.style.top = "16px";
+    } else {
+      this.positionCardAtCursor();
+    }
   }
 
   // ── State 4: Confirmed Guidance (Element Highlight + Cursor Dialogue) ─
@@ -449,11 +468,12 @@ export class CursorOverlay {
     const stepNum = (options.stepIndex ?? 0) + 1;
     const total = options.totalSteps ?? 1;
     const actionLabel = formatActionLabel(options.action);
+    const guessTag = options.confidence === "low" ? " · BEST GUESS" : "";
 
     this.cursorDialogue.innerHTML = `
       <div class="pw-cd-head">
         <span class="pw-brand">⬡ POINTWISE</span>
-        <span class="pw-pill">STEP ${stepNum}/${total} · ${actionLabel}</span>
+        <span class="pw-pill">STEP ${stepNum}/${total} · ${actionLabel}${guessTag}</span>
       </div>
       <div class="pw-cd-hint">${escapeHtml(options.hint)}</div>
       <div class="pw-cd-sub">Act on the highlighted element to continue</div>
@@ -470,6 +490,7 @@ export class CursorOverlay {
     this.miniDock.innerHTML = `
       <span class="pw-dock-label">Step ${stepNum}/${total}</span>
       <button class="pw-btn pw-btn-primary pw-btn-sm" data-pw-action="next">${isLast ? "Done ↻" : "Next →"}</button>
+      <button class="pw-btn pw-btn-sm" data-pw-action="plan">Plan</button>
       <button class="pw-btn pw-btn-sm" data-pw-action="rescan">Re-scan</button>
       <button class="pw-btn pw-btn-sm" data-pw-action="dismiss">Hide</button>
     `;
@@ -574,9 +595,14 @@ const SHADOW_TEMPLATE = `
     z-index: 2147483644;
     border-radius: 8px;
     display: none;
-    border: 2px solid #1d4ed8;
-    background: rgba(29, 78, 216, 0.08);
-    box-shadow: 0 0 0 2px white, 0 0 0 4px rgba(29, 78, 216, .2);
+    border: 2.5px solid #1d4ed8;
+    background: rgba(29, 78, 216, 0.12);
+    box-shadow: 0 0 0 2px white, 0 0 0 5px rgba(29, 78, 216, .28);
+    animation: pw-ring-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pw-ring-pulse {
+    0%, 100% { box-shadow: 0 0 0 2px white, 0 0 0 5px rgba(29, 78, 216, .28); }
+    50%      { box-shadow: 0 0 0 2px white, 0 0 0 9px rgba(29, 78, 216, .12); }
   }
 
   /* ── Floating Step Tag over Target Element ────────────────── */

@@ -5,7 +5,13 @@
 // ============================================================
 
 import { buildAgentSystemPrompt } from "../lib/ai-planner.js";
-import { postGeminiGenerateContent } from "../lib/gemini-client.js";
+import {
+  DEFAULT_AI_MODEL,
+  extractMessageText,
+  parseJsonObject,
+  postChatCompletion,
+  type ChatCompletionResponse,
+} from "../lib/gemini-client.js";
 import type { ScrubbedSnapshot, Plan, Step } from "../lib/types.js";
 
 window.addEventListener("message", async (event) => {
@@ -35,22 +41,18 @@ async function callGeminiFromSandbox(
   apiKey: string
 ): Promise<Plan> {
   const prompt = `${buildAgentSystemPrompt(taskGoal, snapshot.url, true)}\n\nPage Elements:\n${JSON.stringify(snapshot.elements)}`;
-  const res = await postGeminiGenerateContent({
-    model: "gemini-2.5-flash",
+  const res = await postChatCompletion({
+    model: DEFAULT_AI_MODEL,
     payload: {
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        maxOutputTokens: 1024,
-      },
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 2048,
     },
     ...(apiKey ? { apiKeyOverride: apiKey } : {}),
   });
 
-  if (!res.ok) throw new Error(`Gemini API error ${res.status}`);
-  const json = await res.json();
-  const raw: string = json?.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}";
-  const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
-  const parsed = JSON.parse(cleaned) as { steps?: Step[] };
+  if (!res.ok) throw new Error(`AI API error ${res.status}`);
+  const json = (await res.json()) as ChatCompletionResponse;
+  const raw = extractMessageText(json.choices?.[0]?.message) || "{}";
+  const parsed = parseJsonObject<{ steps?: Step[] }>(raw);
   return { taskGoal, steps: parsed.steps ?? [] };
 }

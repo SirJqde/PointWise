@@ -36,7 +36,7 @@ npm run build        # outputs to dist/
 3. Click **Load unpacked** → select the `dist/` folder
 
 ### Backend Proxy
-Gemini requests are routed through the Cloudflare Worker proxy in `pointwise-proxy/` (`https://pointwise-proxy.pointwise-api.workers.dev`), where `GEMINI_API_KEY` is stored as a Worker secret rather than in the extension bundle.
+AI requests are routed through the Cloudflare Worker proxy in `pointwise-proxy/` (`https://pointwise-proxy.pointwise-api.workers.dev`), which forwards Chat Completions to OpenRouter using the `OPENROUTER_API_KEY` Worker secret rather than storing keys in the extension bundle.
 
 ### Run tests
 ```bash

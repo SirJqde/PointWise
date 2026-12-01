@@ -9,8 +9,13 @@
     "storage",
     "declarativeNetRequest",
     "webNavigation",
-    "offscreen"
+    "offscreen",
+    "alarms",
+    "sidePanel"
   ],
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
   "host_permissions": [
     "http://*/*",
     "https://*/*"
@@ -35,7 +40,7 @@
     ]
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'",
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'",
     "sandbox": "sandbox allow-scripts; script-src 'self'; object-src 'none'"
   },
   "web_accessible_resources": [
@@ -45,7 +50,9 @@
       ],
       "resources": [
         "sandbox/sandbox.html",
-        "assets/cursor.svg"
+        "assets/cursor.svg",
+        "models/*",
+        "ort/*"
       ],
       "use_dynamic_url": false
     }

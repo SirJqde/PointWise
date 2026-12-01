@@ -1,0 +1,129 @@
+{
+  "id": "pw_017",
+  "source_name": "fixture_ecommerce_product",
+  "url": "about:blank",
+  "title": "ShopLite — Wireless Mouse",
+  "elements": [
+    {
+      "selector": "#site-search",
+      "role": "input",
+      "label": "Search products, brands and more",
+      "tagName": "input",
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "search"
+    },
+    {
+      "selector": "#search-go",
+      "role": "button",
+      "label": "Search",
+      "tagName": "button",
+      "rect": {
+        "x": 189,
+        "y": 8,
+        "width": 58,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#color-select",
+      "role": "select",
+      "label": "Color",
+      "tagName": "select",
+      "rect": {
+        "x": 48,
+        "y": 110,
+        "width": 92,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#add-to-cart",
+      "role": "button",
+      "label": "Add to Cart",
+      "tagName": "button",
+      "rect": {
+        "x": 144,
+        "y": 109,
+        "width": 83,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#buy-now",
+      "role": "button",
+      "label": "Buy Now",
+      "tagName": "button",
+      "rect": {
+        "x": 232,
+        "y": 109,
+        "width": 69,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#wishlist",
+      "role": "button",
+      "label": "Save to Wishlist",
+      "tagName": "button",
+      "rect": {
+        "x": 305,
+        "y": 109,
+        "width": 111,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#cart-link",
+      "role": "a",
+      "label": "View Cart (1)",
+      "tagName": "a",
+      "rect": {
+        "x": 251,
+        "y": 9,
+        "width": 88,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > header > a:nth-of-type(2)",
+      "role": "a",
+      "label": "My Orders",
+      "tagName": "a",
+      "rect": {
+        "x": 343,
+        "y": 9,
+        "width": 70,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    }
+  ]
+}

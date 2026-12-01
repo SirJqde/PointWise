@@ -16,7 +16,13 @@ import {
   verifyWebsite,
   type DetailedVerificationResult,
 } from "./verifier.js";
-import { postGeminiGenerateContent } from "./gemini-client.js";
+import {
+  DEFAULT_AI_MODEL,
+  extractMessageText,
+  parseJsonObject,
+  postChatCompletion,
+  type ChatCompletionResponse,
+} from "./gemini-client.js";
 import type { SearchResultItem, WebSearchResponse } from "./types.js";
 
 export type { DetailedVerificationResult, SearchResultItem, WebSearchResponse };
@@ -440,40 +446,38 @@ async function fetchDDGInstantResults(query: string): Promise<RawSearchCandidate
 
 async function fetchGeminiGroundedResults(query: string): Promise<RawSearchCandidate[]> {
   try {
-    const res = await postGeminiGenerateContent({
-      model: "gemini-2.5-flash",
+    const res = await postChatCompletion({
+      model: DEFAULT_AI_MODEL,
       payload: {
-        contents: [
+        messages: [
           {
-            parts: [
-              {
-                text: `Find the official websites for: "${query}". List the top official portals and helpful pages.`,
-              },
-            ],
+            role: "user",
+            content:
+              `Find the official websites for: "${query}". ` +
+              `Return strictly valid JSON: {"results":[{"title":"...","url":"https://...","snippet":"..."}]}`,
           },
         ],
-        tools: [{ google_search: {} }],
+        temperature: 0.1,
+        max_tokens: 512,
       },
       signal: AbortSignal.timeout(7000),
     });
     if (!res.ok) return [];
-    const json = (await res.json()) as {
-      candidates?: {
-        groundingMetadata?: {
-          groundingChunks?: { web?: { uri?: string; title?: string } }[];
-        };
-      }[];
-    };
-    const chunks = json.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+    const json = (await res.json()) as ChatCompletionResponse;
+    const rawText = extractMessageText(json.choices?.[0]?.message);
+    if (!rawText) return [];
+    const parsed = parseJsonObject<{
+      results?: { title?: string; url?: string; snippet?: string }[];
+    }>(rawText);
     const out: RawSearchCandidate[] = [];
-    for (const c of chunks) {
-      const uri = c.web?.uri;
-      const title = c.web?.title;
+    for (const item of parsed.results ?? []) {
+      const uri = item.url?.trim();
+      const title = item.title?.trim();
       if (uri && isValidResultUrl(uri)) {
         out.push({
           title: title || new URL(uri).hostname,
           url: uri,
-          snippet: "Found via Google Search grounding",
+          snippet: item.snippet?.trim() || "Suggested via OpenRouter",
         });
       }
     }

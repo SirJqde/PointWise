@@ -74,6 +74,8 @@ export function buildSnapshot(): ScrubbedSnapshot {
         disabled: (el as HTMLInputElement).disabled ?? false,
         _priority: priority,
       };
+      const context = getContainerContext(el);
+      if (context) item.context = scrubText(context);
       if (tag === "input" && inputType) item.inputType = inputType;
       if (inputType === "file") item.hasFileInput = true;
       rawElements.push(item);
@@ -110,14 +112,25 @@ function getLabel(el: HTMLElement): string {
     : undefined;
 
   return (
-    el.getAttribute("aria-label") ??
-    el.getAttribute("placeholder") ??
-    associatedLabel?.trim() ??
-    el.getAttribute("title") ??
-    (el as HTMLInputElement).value?.trim?.() ??
-    el.textContent?.replace(/\s+/g, " ").trim().slice(0, 80) ??
+    el.getAttribute("aria-label")?.trim() ||
+    el.getAttribute("placeholder")?.trim() ||
+    associatedLabel?.trim() ||
+    el.getAttribute("title")?.trim() ||
+    (el as HTMLInputElement).value?.trim?.() ||
+    el.textContent?.replace(/\s+/g, " ").trim().slice(0, 80) ||
     ""
   );
+}
+
+function getContainerContext(el: HTMLElement): string {
+  const container = el.closest<HTMLElement>(
+    'form, section, dialog, nav, aside, fieldset, [role="dialog"], [role="region"], [role="form"]'
+  );
+  if (!container) return "";
+  const ariaLabel = container.getAttribute("aria-label")?.trim();
+  if (ariaLabel) return ariaLabel.slice(0, 60);
+  const heading = container.querySelector<HTMLElement>("h1, h2, h3, h4, legend");
+  return heading?.textContent?.replace(/\s+/g, " ").trim().slice(0, 60) ?? "";
 }
 
 function isUniqueSelector(sel: string): boolean {

@@ -1,0 +1,1509 @@
+{
+  "id": "pw_002",
+  "source_name": "python_org",
+  "url": "https://www.python.org/",
+  "title": "Welcome to Python.org",
+  "elements": [
+    {
+      "selector": "#id-search-field",
+      "role": "input",
+      "label": "Search",
+      "tagName": "input",
+      "rect": {
+        "x": 842,
+        "y": 90,
+        "width": 224,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "search"
+    },
+    {
+      "selector": "#submit",
+      "role": "button",
+      "label": "Submit this Search",
+      "tagName": "button",
+      "rect": {
+        "x": 1077,
+        "y": 87,
+        "width": 46,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > div > a",
+      "role": "a",
+      "label": "Skip to content",
+      "tagName": "a",
+      "rect": {
+        "x": 39,
+        "y": -1,
+        "width": 24,
+        "height": 98
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "The Python Programming Language",
+      "tagName": "a",
+      "rect": {
+        "x": 41,
+        "y": 3,
+        "width": 198,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "The Python Software Foundation",
+      "tagName": "a",
+      "rect": {
+        "x": 241,
+        "y": 3,
+        "width": 198,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Python Documentation",
+      "tagName": "a",
+      "rect": {
+        "x": 441,
+        "y": 3,
+        "width": 198,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Python Package Index",
+      "tagName": "a",
+      "rect": {
+        "x": 641,
+        "y": 3,
+        "width": 198,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Python Job Board",
+      "tagName": "a",
+      "rect": {
+        "x": 841,
+        "y": 3,
+        "width": 198,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#top > nav > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Community",
+      "tagName": "a",
+      "rect": {
+        "x": 1041,
+        "y": 3,
+        "width": 198,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#touchnav-wrapper > header > div > div:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Donate",
+      "tagName": "a",
+      "rect": {
+        "x": 706,
+        "y": 94,
+        "width": 75,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#touchnav-wrapper > header > div > div:nth-of-type(2) > div > div:nth-of-type(2) > ul > li > a",
+      "role": "a",
+      "label": "Socialize",
+      "tagName": "a",
+      "rect": {
+        "x": 1132,
+        "y": 87,
+        "width": 91,
+        "height": 46
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#about > a",
+      "role": "a",
+      "label": "About",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 162,
+        "width": 91,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#downloads > a",
+      "role": "a",
+      "label": "Downloads",
+      "tagName": "a",
+      "rect": {
+        "x": 298,
+        "y": 162,
+        "width": 131,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#documentation > a",
+      "role": "a",
+      "label": "Documentation",
+      "tagName": "a",
+      "rect": {
+        "x": 430,
+        "y": 162,
+        "width": 165,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#community > a",
+      "role": "a",
+      "label": "Community",
+      "tagName": "a",
+      "rect": {
+        "x": 595,
+        "y": 162,
+        "width": 135,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#success-stories > a",
+      "role": "a",
+      "label": "success-stories",
+      "tagName": "a",
+      "rect": {
+        "x": 731,
+        "y": 162,
+        "width": 163,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#news > a",
+      "role": "a",
+      "label": "News from around the Python world",
+      "tagName": "a",
+      "rect": {
+        "x": 894,
+        "y": 162,
+        "width": 87,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#events > a",
+      "role": "a",
+      "label": "Events",
+      "tagName": "a",
+      "rect": {
+        "x": 982,
+        "y": 162,
+        "width": 96,
+        "height": 53
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#start-shell",
+      "role": "a",
+      "label": ">_ Launch Interactive Shell",
+      "tagName": "a",
+      "rect": {
+        "x": 568,
+        "y": 237,
+        "width": 45,
+        "height": 45
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#dive-into-python > ul:nth-of-type(2) > li:nth-of-type(1) > div:nth-of-type(2) > p > a",
+      "role": "a",
+      "label": "More about defining functions",
+      "tagName": "a",
+      "rect": {
+        "x": 672,
+        "y": 323,
+        "width": 386,
+        "height": 45
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#touchnav-wrapper > header > div > div:nth-of-type(4) > p > a",
+      "role": "a",
+      "label": "Learn More",
+      "tagName": "a",
+      "rect": {
+        "x": 766,
+        "y": 555,
+        "width": 143,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(1) > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "GET 30% OFF PYCHARM",
+      "tagName": "a",
+      "rect": {
+        "x": 973,
+        "y": 666,
+        "width": 183,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Start with our Beginner’s Guide",
+      "tagName": "a",
+      "rect": {
+        "x": 84,
+        "y": 902,
+        "width": 194,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Python 3.15.2",
+      "tagName": "a",
+      "rect": {
+        "x": 424,
+        "y": 878,
+        "width": 85,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(2) > div:nth-of-type(3) > p:nth-of-type(2) > a",
+      "role": "a",
+      "label": "docs.python.org",
+      "tagName": "a",
+      "rect": {
+        "x": 672,
+        "y": 878,
+        "width": 103,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(2) > a",
+      "role": "a",
+      "label": "jobs.python.org",
+      "tagName": "a",
+      "rect": {
+        "x": 966,
+        "y": 926,
+        "width": 99,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(1) > div > p > a",
+      "role": "a",
+      "label": "More news",
+      "tagName": "a",
+      "rect": {
+        "x": 517,
+        "y": 1017,
+        "width": 87,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(1) > div > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "PSF Grants Program Funding Round: May 1 - September 30, 2027",
+      "tagName": "a",
+      "rect": {
+        "x": 189,
+        "y": 1049,
+        "width": 401,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(1) > div > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Python is for Everyone: Grab PyCharm Pro for 30% off!",
+      "tagName": "a",
+      "rect": {
+        "x": 189,
+        "y": 1087,
+        "width": 338,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(1) > div > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Announcing the PSF Security Roadmap for Python and PyPI",
+      "tagName": "a",
+      "rect": {
+        "x": 189,
+        "y": 1126,
+        "width": 371,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(1) > div > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Reopening the PSF Grants Program with Twice-Yearly Funding Rounds",
+      "tagName": "a",
+      "rect": {
+        "x": 189,
+        "y": 1164,
+        "width": 419,
+        "height": 49
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(1) > div > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "De-fanging dangerous triggers in GitHub Actions across an organization",
+      "tagName": "a",
+      "rect": {
+        "x": 189,
+        "y": 1227,
+        "width": 419,
+        "height": 49
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(2) > div > p > a",
+      "role": "a",
+      "label": "More Events",
+      "tagName": "a",
+      "rect": {
+        "x": 1141,
+        "y": 1017,
+        "width": 51,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Python Camp Workshop",
+      "tagName": "a",
+      "rect": {
+        "x": 777,
+        "y": 1049,
+        "width": 151,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "PyCon Tajikistan 2026",
+      "tagName": "a",
+      "rect": {
+        "x": 777,
+        "y": 1087,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "PyCon mini Tokyo 2026",
+      "tagName": "a",
+      "rect": {
+        "x": 777,
+        "y": 1126,
+        "width": 145,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(2) > div > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "SciPy India 2026",
+      "tagName": "a",
+      "rect": {
+        "x": 777,
+        "y": 1164,
+        "width": 102,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(3) > div:nth-of-type(2) > div > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "PyCon CI 2027",
+      "tagName": "a",
+      "rect": {
+        "x": 777,
+        "y": 1203,
+        "width": 89,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(1) > div > p > a",
+      "role": "a",
+      "label": "More Success Stories",
+      "tagName": "a",
+      "rect": {
+        "x": 553,
+        "y": 1352,
+        "width": 51,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#success-story-1102 > blockquote > a",
+      "role": "a",
+      "label": "\"Some of the things [SonarCloud] spots are impressive (probably driven by some i",
+      "tagName": "a",
+      "rect": {
+        "x": 109,
+        "y": 1402,
+        "width": 465,
+        "height": 147
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#success-story-1102 > table > tbody > tr > td > p > a",
+      "role": "a",
+      "label": "Deliver Clean and Safe Code for Your Python Applications",
+      "tagName": "a",
+      "rect": {
+        "x": 92,
+        "y": 1600,
+        "width": 332,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > p > a",
+      "role": "a",
+      "label": "More Applications",
+      "tagName": "a",
+      "rect": {
+        "x": 1141,
+        "y": 1352,
+        "width": 51,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Django",
+      "tagName": "a",
+      "rect": {
+        "x": 791,
+        "y": 1386,
+        "width": 49,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Pyramid",
+      "tagName": "a",
+      "rect": {
+        "x": 847,
+        "y": 1386,
+        "width": 56,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Bottle",
+      "tagName": "a",
+      "rect": {
+        "x": 910,
+        "y": 1386,
+        "width": 44,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Tornado",
+      "tagName": "a",
+      "rect": {
+        "x": 961,
+        "y": 1386,
+        "width": 57,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(5)",
+      "role": "a",
+      "label": "Flask",
+      "tagName": "a",
+      "rect": {
+        "x": 1024,
+        "y": 1386,
+        "width": 39,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(6)",
+      "role": "a",
+      "label": "Litestar",
+      "tagName": "a",
+      "rect": {
+        "x": 1070,
+        "y": 1386,
+        "width": 52,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > span > a:nth-of-type(7)",
+      "role": "a",
+      "label": "FastAPI",
+      "tagName": "a",
+      "rect": {
+        "x": 1129,
+        "y": 1386,
+        "width": 51,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "tkInter",
+      "tagName": "a",
+      "rect": {
+        "x": 787,
+        "y": 1425,
+        "width": 47,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "PyGObject",
+      "tagName": "a",
+      "rect": {
+        "x": 841,
+        "y": 1425,
+        "width": 68,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "PyQt",
+      "tagName": "a",
+      "rect": {
+        "x": 916,
+        "y": 1425,
+        "width": 37,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(4)",
+      "role": "a",
+      "label": "PySide",
+      "tagName": "a",
+      "rect": {
+        "x": 960,
+        "y": 1425,
+        "width": 48,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(5)",
+      "role": "a",
+      "label": "Kivy",
+      "tagName": "a",
+      "rect": {
+        "x": 1015,
+        "y": 1425,
+        "width": 34,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(6)",
+      "role": "a",
+      "label": "wxPython",
+      "tagName": "a",
+      "rect": {
+        "x": 1055,
+        "y": 1425,
+        "width": 65,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a:nth-of-type(7)",
+      "role": "a",
+      "label": "DearPyGui",
+      "tagName": "a",
+      "rect": {
+        "x": 1127,
+        "y": 1425,
+        "width": 68,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "PyTorch",
+      "tagName": "a",
+      "rect": {
+        "x": 832,
+        "y": 1464,
+        "width": 54,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "TensorFlow",
+      "tagName": "a",
+      "rect": {
+        "x": 894,
+        "y": 1464,
+        "width": 74,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "scikit-learn",
+      "tagName": "a",
+      "rect": {
+        "x": 974,
+        "y": 1464,
+        "width": 71,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Transformers",
+      "tagName": "a",
+      "rect": {
+        "x": 1052,
+        "y": 1464,
+        "width": 83,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a:nth-of-type(5)",
+      "role": "a",
+      "label": "Anthropic",
+      "tagName": "a",
+      "rect": {
+        "x": 664,
+        "y": 1488,
+        "width": 64,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a:nth-of-type(6)",
+      "role": "a",
+      "label": "LangChain",
+      "tagName": "a",
+      "rect": {
+        "x": 735,
+        "y": 1488,
+        "width": 69,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(4) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "SciPy",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 1527,
+        "width": 40,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(4) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Pandas",
+      "tagName": "a",
+      "rect": {
+        "x": 868,
+        "y": 1527,
+        "width": 51,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(4) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "IPython",
+      "tagName": "a",
+      "rect": {
+        "x": 925,
+        "y": 1527,
+        "width": 53,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(5) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Buildbot",
+      "tagName": "a",
+      "rect": {
+        "x": 823,
+        "y": 1566,
+        "width": 58,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(5) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Trac",
+      "tagName": "a",
+      "rect": {
+        "x": 888,
+        "y": 1566,
+        "width": 34,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(5) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Roundup",
+      "tagName": "a",
+      "rect": {
+        "x": 929,
+        "y": 1566,
+        "width": 61,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(6) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Ansible",
+      "tagName": "a",
+      "rect": {
+        "x": 823,
+        "y": 1605,
+        "width": 51,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(6) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Salt",
+      "tagName": "a",
+      "rect": {
+        "x": 880,
+        "y": 1605,
+        "width": 32,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(6) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "OpenStack",
+      "tagName": "a",
+      "rect": {
+        "x": 919,
+        "y": 1605,
+        "width": 70,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(4) > div:nth-of-type(2) > div > ul > li:nth-of-type(6) > span > a:nth-of-type(4)",
+      "role": "a",
+      "label": "xonsh",
+      "tagName": "a",
+      "rect": {
+        "x": 996,
+        "y": 1605,
+        "width": 43,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(5) > h2 > a",
+      "role": "a",
+      "label": "Python Software Foundation",
+      "tagName": "a",
+      "rect": {
+        "x": 131,
+        "y": 1698,
+        "width": 254,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(5) > p:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Learn more",
+      "tagName": "a",
+      "rect": {
+        "x": 184,
+        "y": 1784,
+        "width": 91,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(5) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Become a Member",
+      "tagName": "a",
+      "rect": {
+        "x": 92,
+        "y": 1807,
+        "width": 141,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > section > div:nth-of-type(5) > p:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Donate to the PSF",
+      "tagName": "a",
+      "rect": {
+        "x": 236,
+        "y": 1807,
+        "width": 137,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "About",
+      "tagName": "a",
+      "rect": {
+        "x": 52,
+        "y": 1963,
+        "width": 196,
+        "height": 41
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(1) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Applications",
+      "tagName": "a",
+      "rect": {
+        "x": 52,
+        "y": 2004,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(1) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Quotes",
+      "tagName": "a",
+      "rect": {
+        "x": 52,
+        "y": 2039,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(1) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Getting Started",
+      "tagName": "a",
+      "rect": {
+        "x": 52,
+        "y": 2074,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(1) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Help",
+      "tagName": "a",
+      "rect": {
+        "x": 52,
+        "y": 2110,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Downloads",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 1963,
+        "width": 196,
+        "height": 41
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "All releases",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2004,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Source code",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2039,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Windows",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2074,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "macOS",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2110,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Android",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2145,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "iOS",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2181,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(7) > a",
+      "role": "a",
+      "label": "Other Platforms",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2216,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "License",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2251,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(2) > ul > li:nth-of-type(9) > a",
+      "role": "a",
+      "label": "Alternative Implementations",
+      "tagName": "a",
+      "rect": {
+        "x": 248,
+        "y": 2287,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Documentation",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 1963,
+        "width": 196,
+        "height": 41
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Docs",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2004,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Audio/Visual Talks",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2039,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Beginner's Guide",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2074,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "FAQ",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2110,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Non-English Docs",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2145,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "PEP Index",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2181,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(7) > a",
+      "role": "a",
+      "label": "Python Books",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2216,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#container > li:nth-of-type(3) > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "Python Essays",
+      "tagName": "a",
+      "rect": {
+        "x": 444,
+        "y": 2251,
+        "width": 196,
+        "height": 35
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

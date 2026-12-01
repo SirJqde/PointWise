@@ -98,10 +98,15 @@ describe("guidance session", () => {
     })));
   });
 
-  it("still navigates to a chosen search result in the selected tab", async () => {
+  it("still navigates to a chosen search result in the selected tab with identical session flow", async () => {
     const browser = mockChrome();
     await import("../background/service-worker.js");
     await browser.send({ type: "ENABLE_SEARCH" });
+    expect(await browser.send({
+      type: "TOGGLE_ON",
+      taskGoal: "Task",
+      targetUrl: "http://unsafe-non-https.example/login",
+    })).toEqual({ error: expect.stringContaining("Blocked unsafe website") });
     await browser.send({ type: "TOGGLE_ON", taskGoal: "Task", targetUrl: nextUrl });
     expect(browser.update).toHaveBeenCalledWith(1, { url: nextUrl });
     expect(planner).not.toHaveBeenCalled();
@@ -110,6 +115,7 @@ describe("guidance session", () => {
     await vi.waitFor(() => expect(planner).toHaveBeenCalledWith(expect.objectContaining({
       taskGoal: "Task", pageUrl: nextUrl,
     })));
+    expect(browser.session?.nodes).toHaveLength(1);
   });
 
   it("explains why the active browser settings page cannot be guided", async () => {
@@ -170,6 +176,7 @@ describe("guidance session", () => {
     const browser = mockChrome();
     await import("../background/service-worker.js");
     await start(browser);
+    await vi.waitFor(() => expect(browser.session?.currentPlan).toBeDefined());
     browser.completed.handler({ tabId: 2, frameId: 0, url: nextUrl });
     await browser.send({ type: "GET_SESSION_STATE" });
     expect(planner).toHaveBeenCalledTimes(1);
@@ -215,5 +222,28 @@ describe("guidance session", () => {
     expect(browser.session?.nodes.at(-1)?.stepIndex).toBe(0);
     await browser.send(complete, { tab: { id: 1 } as chrome.tabs.Tab, frameId: 0, url: firstUrl });
     expect(browser.session?.nodes.at(-1)?.stepIndex).toBe(1);
+  });
+
+  it("syncs active plan state and forwards step highlighting controls from the persistent side panel", async () => {
+    const browser = mockChrome();
+    await import("../background/service-worker.js");
+    await start(browser);
+    await vi.waitFor(() => expect(browser.session?.currentPlan).toEqual(plan));
+    const requestId = browser.session!.request!.id;
+
+    expect(await browser.send({ type: "HIGHLIGHT_STEP", requestId, stepIndex: 0 })).toEqual({ ok: true });
+    expect(browser.sendMessage).toHaveBeenCalledWith(
+      1,
+      { type: "HIGHLIGHT_STEP", requestId, stepIndex: 0 },
+      { frameId: 0 }
+    );
+
+    expect(await browser.send({ type: "PLAN_NEXT_STEP", requestId })).toEqual({ ok: true });
+    expect(browser.session?.currentStepIndex).toBe(1);
+
+    expect(await browser.send({ type: "STOP_GUIDANCE" })).toEqual({ ok: true });
+    expect(browser.session?.on).toBe(true);
+    expect(browser.session?.guiding).toBe(false);
+    expect(browser.session?.currentPlan).toBeUndefined();
   });
 });

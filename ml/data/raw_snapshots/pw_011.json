@@ -1,0 +1,1344 @@
+{
+  "id": "pw_011",
+  "source_name": "gov_uk",
+  "url": "https://www.gov.uk/",
+  "title": "Welcome to GOV.UK",
+  "elements": [
+    {
+      "selector": "#global-cookie-message > div > div:nth-of-type(2) > button:nth-of-type(1)",
+      "role": "button",
+      "label": "Accept additional cookies",
+      "tagName": "button",
+      "rect": {
+        "x": 160,
+        "y": 255,
+        "width": 235,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#global-cookie-message > div > div:nth-of-type(2) > button:nth-of-type(2)",
+      "role": "button",
+      "label": "Reject additional cookies",
+      "tagName": "button",
+      "rect": {
+        "x": 410,
+        "y": 255,
+        "width": 229,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#super-navigation-menu-toggle",
+      "role": "button",
+      "label": "Show navigation menu",
+      "tagName": "button",
+      "rect": {
+        "x": 956,
+        "y": 325,
+        "width": 103,
+        "height": 61
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#super-search-menu-toggle",
+      "role": "button",
+      "label": "Show search menu",
+      "tagName": "button",
+      "rect": {
+        "x": 1059,
+        "y": 325,
+        "width": 61,
+        "height": 61
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#search-main-d35b93d9",
+      "role": "combobox",
+      "label": "Search",
+      "tagName": "input",
+      "rect": {
+        "x": 160,
+        "y": 673,
+        "width": 580,
+        "height": 50
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "search"
+    },
+    {
+      "selector": "#content > header > div > div:nth-of-type(2) > div > form > div > div > div > div:nth-of-type(2) > button",
+      "role": "button",
+      "label": "Search GOV.UK",
+      "tagName": "button",
+      "rect": {
+        "x": 740,
+        "y": 673,
+        "width": 50,
+        "height": 50
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#global-cookie-message > div > div:nth-of-type(1) > div > div",
+      "role": "div",
+      "label": "We use some essential cookies to make this website work.We’d like to set additio",
+      "tagName": "div",
+      "rect": {
+        "x": 160,
+        "y": 70,
+        "width": 630,
+        "height": 165
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#global-cookie-message > div > div:nth-of-type(2) > a",
+      "role": "a",
+      "label": "View cookies",
+      "tagName": "a",
+      "rect": {
+        "x": 654,
+        "y": 265,
+        "width": 107,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#logo",
+      "role": "a",
+      "label": "Go to the GOV.UK homepage",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 337,
+        "width": 162,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div > div:nth-of-type(1) > div > div:nth-of-type(1) > div > ul > li:nth-of-type(2) > button",
+      "role": "button",
+      "label": "Yes this page is useful",
+      "tagName": "button",
+      "rect": {
+        "x": 346,
+        "y": 3974,
+        "width": 100,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div > div:nth-of-type(1) > div > div:nth-of-type(1) > div > ul > li:nth-of-type(3) > button",
+      "role": "button",
+      "label": "No this page is not useful",
+      "tagName": "button",
+      "rect": {
+        "x": 466,
+        "y": 3974,
+        "width": 100,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div > div:nth-of-type(1) > div > div:nth-of-type(3) > button",
+      "role": "button",
+      "label": "Report a problem with this page",
+      "tagName": "button",
+      "rect": {
+        "x": 850,
+        "y": 3974,
+        "width": 240,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > section > div > div > div > ul > li:nth-of-type(1) > div > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "HMRC account: sign in or set up",
+      "tagName": "a",
+      "rect": {
+        "x": 216,
+        "y": 893,
+        "width": 214,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > section > div > div > div > ul > li:nth-of-type(2) > div > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "eVisas: access and use your online immigration status",
+      "tagName": "a",
+      "rect": {
+        "x": 546,
+        "y": 893,
+        "width": 232,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > section > div > div > div > ul > li:nth-of-type(3) > div > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Universal Credit account: sign in",
+      "tagName": "a",
+      "rect": {
+        "x": 876,
+        "y": 893,
+        "width": 218,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > section > div > div > div > ul > li:nth-of-type(4) > div > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Personal tax account: sign in or set up",
+      "tagName": "a",
+      "rect": {
+        "x": 216,
+        "y": 974,
+        "width": 243,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > section > div > div > div > ul > li:nth-of-type(5) > div > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Childcare account: sign in",
+      "tagName": "a",
+      "rect": {
+        "x": 546,
+        "y": 986,
+        "width": 220,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > section > div > div > div > ul > li:nth-of-type(6) > div > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Check your State Pension forecast",
+      "tagName": "a",
+      "rect": {
+        "x": 876,
+        "y": 974,
+        "width": 218,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(1) > div > h3 > a",
+      "role": "a",
+      "label": "Benefits",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1223,
+        "width": 73,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > div > h3 > a",
+      "role": "a",
+      "label": "Births, deaths, marriages and care",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1332,
+        "width": 290,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(3) > div > h3 > a",
+      "role": "a",
+      "label": "Business and self-employed",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1441,
+        "width": 237,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(4) > div > h3 > a",
+      "role": "a",
+      "label": "Childcare and parenting",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1550,
+        "width": 205,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(5) > div > h3 > a",
+      "role": "a",
+      "label": "Citizenship and living in the UK",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1684,
+        "width": 261,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(6) > div > h3 > a",
+      "role": "a",
+      "label": "Crime, justice and the law",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1793,
+        "width": 219,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(7) > div > h3 > a",
+      "role": "a",
+      "label": "Disabled people",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 1902,
+        "width": 139,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(8) > div > h3 > a",
+      "role": "a",
+      "label": "Driving and transport",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2011,
+        "width": 181,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(9) > div > h3 > a",
+      "role": "a",
+      "label": "Education and learning",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2120,
+        "width": 196,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(10) > div > h3 > a",
+      "role": "a",
+      "label": "Employing people",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2229,
+        "width": 154,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(11) > div > h3 > a",
+      "role": "a",
+      "label": "Environment and countryside",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2338,
+        "width": 252,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(12) > div > h3 > a",
+      "role": "a",
+      "label": "Housing and local services",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2447,
+        "width": 226,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(13) > div > h3 > a",
+      "role": "a",
+      "label": "Money and tax",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2556,
+        "width": 123,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(14) > div > h3 > a",
+      "role": "a",
+      "label": "Passports, travel and living abroad",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2665,
+        "width": 293,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(15) > div > h3 > a",
+      "role": "a",
+      "label": "Visas and immigration",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2774,
+        "width": 187,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(1) > section > div > div > div:nth-of-type(2) > ul > li:nth-of-type(16) > div > h3 > a",
+      "role": "a",
+      "label": "Working, jobs and pensions",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2883,
+        "width": 232,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(2) > section > div:nth-of-type(2) > div > h3 > a",
+      "role": "a",
+      "label": "Find a job",
+      "tagName": "a",
+      "rect": {
+        "x": 915,
+        "y": 1218,
+        "width": 81,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(2) > section > div:nth-of-type(3) > div > h3 > a",
+      "role": "a",
+      "label": "National Insurance",
+      "tagName": "a",
+      "rect": {
+        "x": 915,
+        "y": 1358,
+        "width": 161,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(2) > section > div:nth-of-type(4) > div > h3 > a",
+      "role": "a",
+      "label": "Cost of living support",
+      "tagName": "a",
+      "rect": {
+        "x": 915,
+        "y": 1498,
+        "width": 183,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > div > div:nth-of-type(2) > section > div:nth-of-type(5) > div > div > h3 > a",
+      "role": "a",
+      "label": "Get the GOV.UK app",
+      "tagName": "a",
+      "rect": {
+        "x": 915,
+        "y": 1702,
+        "width": 173,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(1) > section > div:nth-of-type(2) > ul > li:nth-of-type(1) > div > h3 > a",
+      "role": "a",
+      "label": "Departments",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 3201,
+        "width": 115,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(1) > section > div:nth-of-type(2) > ul > li:nth-of-type(2) > div > h3 > a",
+      "role": "a",
+      "label": "News",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 3310,
+        "width": 49,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(1) > section > div:nth-of-type(2) > ul > li:nth-of-type(3) > div > h3 > a",
+      "role": "a",
+      "label": "Guidance and regulation",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 3419,
+        "width": 208,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(1) > section > div:nth-of-type(2) > ul > li:nth-of-type(4) > div > h3 > a",
+      "role": "a",
+      "label": "Research and statistics",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 3528,
+        "width": 198,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(1) > section > div:nth-of-type(2) > ul > li:nth-of-type(5) > div > h3 > a",
+      "role": "a",
+      "label": "Policy papers and consultations",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 3637,
+        "width": 270,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(1) > section > div:nth-of-type(2) > ul > li:nth-of-type(6) > div > h3 > a",
+      "role": "a",
+      "label": "Transparency documents",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 3746,
+        "width": 216,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "HMRC services: sign in",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3161,
+        "width": 193,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Check MOT history of a vehicle",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3206,
+        "width": 261,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Tax your vehicle",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3251,
+        "width": 135,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Universal Credit",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3296,
+        "width": 138,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Foreign travel advice",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3341,
+        "width": 178,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Check your State Pension age",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3386,
+        "width": 253,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(7) > a",
+      "role": "a",
+      "label": "Childcare account: sign in",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3431,
+        "width": 220,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "Student finance: sign in",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3476,
+        "width": 201,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(9) > a",
+      "role": "a",
+      "label": "Self Assessment tax returns",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3521,
+        "width": 240,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(2) > div > div:nth-of-type(2) > section > ul > li:nth-of-type(10) > a",
+      "role": "a",
+      "label": "Apply for a passport",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 3566,
+        "width": 170,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div > div:nth-of-type(1)",
+      "role": "div",
+      "label": "Is this page useful? Maybe Yes this page is useful No this page is not useful Th",
+      "tagName": "div",
+      "rect": {
+        "x": 160,
+        "y": 3954,
+        "width": 960,
+        "height": 77
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Benefits",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4224,
+        "width": 69,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Births, death, marriages and care",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4269,
+        "width": 270,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Business and self-employed",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4314,
+        "width": 226,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Childcare and parenting",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4359,
+        "width": 196,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Citizenship and living in the UK",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4404,
+        "width": 251,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Crime, justice and the law",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4449,
+        "width": 210,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+      "role": "a",
+      "label": "Disabled people",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4494,
+        "width": 133,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "Driving and transport",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4539,
+        "width": 173,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(9) > a",
+      "role": "a",
+      "label": "Education and learning",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4224,
+        "width": 188,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(10) > a",
+      "role": "a",
+      "label": "Employing people",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4269,
+        "width": 147,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(11) > a",
+      "role": "a",
+      "label": "Environment and countryside",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4314,
+        "width": 239,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(12) > a",
+      "role": "a",
+      "label": "Housing and local services",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4359,
+        "width": 216,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(13) > a",
+      "role": "a",
+      "label": "Money and tax",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4404,
+        "width": 118,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(14) > a",
+      "role": "a",
+      "label": "Passports, travel and living abroad",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4449,
+        "width": 279,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(15) > a",
+      "role": "a",
+      "label": "Visas and immigration",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4494,
+        "width": 179,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(1) > ul > li:nth-of-type(16) > a",
+      "role": "a",
+      "label": "Working, jobs and pensions",
+      "tagName": "a",
+      "rect": {
+        "x": 490,
+        "y": 4539,
+        "width": 223,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Departments",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4224,
+        "width": 109,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "News",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4269,
+        "width": 47,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Guidance and regulation",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4314,
+        "width": 200,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Research and statistics",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4359,
+        "width": 190,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Policy papers and consultations",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4404,
+        "width": 259,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Transparency",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4449,
+        "width": 109,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(7) > a",
+      "role": "a",
+      "label": "How government works",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4494,
+        "width": 193,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(1) > div:nth-of-type(2) > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "Get involved",
+      "tagName": "a",
+      "rect": {
+        "x": 820,
+        "y": 4539,
+        "width": 102,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Help",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4675,
+        "width": 39,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Privacy",
+      "tagName": "a",
+      "rect": {
+        "x": 218,
+        "y": 4675,
+        "width": 59,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Cookies",
+      "tagName": "a",
+      "rect": {
+        "x": 296,
+        "y": 4675,
+        "width": 67,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Accessibility statement",
+      "tagName": "a",
+      "rect": {
+        "x": 382,
+        "y": 4675,
+        "width": 191,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Contact",
+      "tagName": "a",
+      "rect": {
+        "x": 592,
+        "y": 4675,
+        "width": 67,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Terms and conditions",
+      "tagName": "a",
+      "rect": {
+        "x": 677,
+        "y": 4675,
+        "width": 174,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+      "role": "a",
+      "label": "Rhestr o Wasanaethau Cymraeg",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4705,
+        "width": 260,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "Government Digital Service",
+      "tagName": "a",
+      "rect": {
+        "x": 439,
+        "y": 4705,
+        "width": 224,
+        "height": 23
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(1) > span > a",
+      "role": "a",
+      "label": "Open Government Licence v3.0",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 4775,
+        "width": 419,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > footer > div > div:nth-of-type(2) > div:nth-of-type(2) > a",
+      "role": "a",
+      "label": "© Crown copyright",
+      "tagName": "a",
+      "rect": {
+        "x": 965,
+        "y": 4687,
+        "width": 155,
+        "height": 136
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

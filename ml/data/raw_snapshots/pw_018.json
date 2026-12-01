@@ -1,0 +1,116 @@
+{
+  "id": "pw_018",
+  "source_name": "fixture_account_settings",
+  "url": "about:blank",
+  "title": "Account & Security Settings",
+  "elements": [
+    {
+      "selector": "#display-name",
+      "role": "input",
+      "label": "Your name",
+      "tagName": "input",
+      "rect": {
+        "x": 104,
+        "y": 106,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#avatar-upload",
+      "role": "input",
+      "label": "Change Profile Photo",
+      "tagName": "input",
+      "rect": {
+        "x": 427,
+        "y": 106,
+        "width": 253,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "file",
+      "hasFileInput": true
+    },
+    {
+      "selector": "#language-pref",
+      "role": "select",
+      "label": "Preferred Language",
+      "tagName": "select",
+      "rect": {
+        "x": 814,
+        "y": 107,
+        "width": 66,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#save-profile",
+      "role": "button",
+      "label": "Save Changes",
+      "tagName": "button",
+      "rect": {
+        "x": 884,
+        "y": 106,
+        "width": 103,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#delete-account",
+      "role": "button",
+      "label": "Delete Account",
+      "tagName": "button",
+      "rect": {
+        "x": 992,
+        "y": 106,
+        "width": 106,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": true
+    },
+    {
+      "selector": "body > nav > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Profile",
+      "tagName": "a",
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 44,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > nav > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Billing",
+      "tagName": "a",
+      "rect": {
+        "x": 195,
+        "y": 8,
+        "width": 44,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    }
+  ]
+}

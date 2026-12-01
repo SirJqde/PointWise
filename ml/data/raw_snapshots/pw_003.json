@@ -1,0 +1,1253 @@
+{
+  "id": "pw_003",
+  "source_name": "mdn_web_docs",
+  "url": "https://developer.mozilla.org/en-US/",
+  "title": "MDN Web Docs",
+  "elements": [
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(1) > mdn-dropdown > button",
+      "role": "button",
+      "label": "HTML",
+      "tagName": "button",
+      "rect": {
+        "x": 205,
+        "y": 106,
+        "width": 88,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(2) > mdn-dropdown > button",
+      "role": "button",
+      "label": "CSS",
+      "tagName": "button",
+      "rect": {
+        "x": 292,
+        "y": 106,
+        "width": 74,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(3) > mdn-dropdown > button",
+      "role": "button",
+      "label": "JavaScriptJS",
+      "tagName": "button",
+      "rect": {
+        "x": 367,
+        "y": 106,
+        "width": 122,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(4) > mdn-dropdown > button",
+      "role": "button",
+      "label": "Web APIs",
+      "tagName": "button",
+      "rect": {
+        "x": 489,
+        "y": 106,
+        "width": 117,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(5) > mdn-dropdown > button",
+      "role": "button",
+      "label": "All",
+      "tagName": "button",
+      "rect": {
+        "x": 606,
+        "y": 106,
+        "width": 62,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(6) > mdn-dropdown > button",
+      "role": "button",
+      "label": "Learn",
+      "tagName": "button",
+      "rect": {
+        "x": 668,
+        "y": 106,
+        "width": 107,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(7) > mdn-dropdown > button",
+      "role": "button",
+      "label": "Tools",
+      "tagName": "button",
+      "rect": {
+        "x": 775,
+        "y": 106,
+        "width": 105,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(8) > mdn-dropdown > button",
+      "role": "button",
+      "label": "About",
+      "tagName": "button",
+      "rect": {
+        "x": 880,
+        "y": 106,
+        "width": 87,
+        "height": 37
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > header > nav > div:nth-of-type(1) > a",
+      "role": "a",
+      "label": "MDN",
+      "tagName": "a",
+      "rect": {
+        "x": 10,
+        "y": 104,
+        "width": 99,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#navigation__popup > div:nth-of-type(1) > nav > div:nth-of-type(9) > a",
+      "role": "a",
+      "label": "Blog",
+      "tagName": "a",
+      "rect": {
+        "x": 967,
+        "y": 106,
+        "width": 56,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > header > div > ol > li > a",
+      "role": "a",
+      "label": "MDN",
+      "tagName": "a",
+      "rect": {
+        "x": 18,
+        "y": 161,
+        "width": 38,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > section > p > a:nth-of-type(1)",
+      "role": "a",
+      "label": "CSS",
+      "tagName": "a",
+      "rect": {
+        "x": 400,
+        "y": 355,
+        "width": 48,
+        "height": 29
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > section > p > a:nth-of-type(2)",
+      "role": "a",
+      "label": "HTML",
+      "tagName": "a",
+      "rect": {
+        "x": 460,
+        "y": 355,
+        "width": 67,
+        "height": 29
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#content > div > div:nth-of-type(1) > section > p > a:nth-of-type(3)",
+      "role": "a",
+      "label": "JavaScript",
+      "tagName": "a",
+      "rect": {
+        "x": 586,
+        "y": 355,
+        "width": 115,
+        "height": 29
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(1) > article > a",
+      "role": "a",
+      "label": "Blog",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 602,
+        "width": 342,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(1) > article > h3 > a",
+      "role": "a",
+      "label": "Celebrating 20 years of MDN",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 621,
+        "width": 221,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(2) > article > a",
+      "role": "a",
+      "label": "Web APIs",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 602,
+        "width": 342,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(2) > article > h3 > a",
+      "role": "a",
+      "label": "Navigation API",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 621,
+        "width": 114,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(3) > article > a",
+      "role": "a",
+      "label": "Web APIs",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 757,
+        "width": 342,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(3) > article > h3 > a",
+      "role": "a",
+      "label": "Trusted Types API",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 776,
+        "width": 141,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(4) > article > a",
+      "role": "a",
+      "label": "CSS",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 757,
+        "width": 342,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(1) > ul > li:nth-of-type(4) > article > h3 > a",
+      "role": "a",
+      "label": "Using CSS anchor positioning",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 776,
+        "width": 225,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 2,
+        "y": -320,
+        "width": 1261,
+        "height": 50
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Skip to search",
+      "tagName": "a",
+      "rect": {
+        "x": 2,
+        "y": -320,
+        "width": 1261,
+        "height": 50
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(1) > article > a",
+      "role": "a",
+      "label": "developer.mozilla.org",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 972,
+        "width": 259,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(1) > article > h3 > a",
+      "role": "a",
+      "label": "Introducing the MDN MCP server",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 991,
+        "width": 253,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(2) > article > a",
+      "role": "a",
+      "label": "developer.mozilla.org",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 972,
+        "width": 259,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(2) > article > h3 > a",
+      "role": "a",
+      "label": "Under the hood of MDN's new frontend",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 991,
+        "width": 298,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(3) > article > a",
+      "role": "a",
+      "label": "developer.mozilla.org",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1127,
+        "width": 280,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(3) > article > h3 > a",
+      "role": "a",
+      "label": "Image formats: Codecs and compression tools",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1147,
+        "width": 342,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(4) > article > a",
+      "role": "a",
+      "label": "developer.mozilla.org",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 1127,
+        "width": 280,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(2) > ul > li:nth-of-type(4) > article > h3 > a",
+      "role": "a",
+      "label": "A beginner-friendly guide to view transitions in CSS",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 1147,
+        "width": 342,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(1) > span > a",
+      "role": "a",
+      "label": "mdn/content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1369,
+        "width": 91,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(1) > div > a",
+      "role": "a",
+      "label": "Add CSS quotes property reference in q element documentation",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1388,
+        "width": 499,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(2) > span > a",
+      "role": "a",
+      "label": "mdn/content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1445,
+        "width": 91,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "[WebExtensions] Update node about menus.create() contexts option",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1464,
+        "width": 531,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "mdn/content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1521,
+        "width": 91,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(3) > div > a",
+      "role": "a",
+      "label": "Fix errors in Regular Expressions guide",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1540,
+        "width": 310,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(4) > span > a",
+      "role": "a",
+      "label": "mdn/translated-content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1597,
+        "width": 158,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(4) > div > a",
+      "role": "a",
+      "label": "chore(fr): update of `Web/API/console/timeStamp_static`",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1616,
+        "width": 445,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(5) > span > a",
+      "role": "a",
+      "label": "mdn/translated-content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1673,
+        "width": 158,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(5) > div > a",
+      "role": "a",
+      "label": "chore(fr): update of `Web/API/console/trace_static`",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1692,
+        "width": 403,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(6) > span > a",
+      "role": "a",
+      "label": "mdn/translated-content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1749,
+        "width": 158,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(6) > div > a",
+      "role": "a",
+      "label": "chore(fr): update of `Web/API/console/warn_static`",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1769,
+        "width": 402,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(7) > span > a",
+      "role": "a",
+      "label": "mdn/translated-content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1826,
+        "width": 158,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(7) > div > a",
+      "role": "a",
+      "label": "chore(sync-fr): sync and update maintained pages - 30/11/2026",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1845,
+        "width": 497,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(8) > span > a",
+      "role": "a",
+      "label": "mdn/translated-content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1902,
+        "width": 158,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(8) > div > a",
+      "role": "a",
+      "label": "fix(sync-fr): auto-fix content issues",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1921,
+        "width": 283,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(9) > span > a",
+      "role": "a",
+      "label": "mdn/content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1978,
+        "width": 91,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(9) > div > a",
+      "role": "a",
+      "label": "Fix typos and links",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 1997,
+        "width": 158,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(10) > span > a",
+      "role": "a",
+      "label": "mdn/content",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 2054,
+        "width": 91,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > div > section:nth-of-type(3) > ul > li:nth-of-type(10) > div > a",
+      "role": "a",
+      "label": "Add random-item() CSS function page",
+      "tagName": "a",
+      "rect": {
+        "x": 266,
+        "y": 2073,
+        "width": 306,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(3) > div > section > div > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Shrinivass Arunachalam Balasubramanian",
+      "tagName": "a",
+      "rect": {
+        "x": 249,
+        "y": 2188,
+        "width": 533,
+        "height": 78
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(3) > div > section > div > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Get involved",
+      "tagName": "a",
+      "rect": {
+        "x": 249,
+        "y": 2418,
+        "width": 123,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"MDN logo\"]",
+      "role": "a",
+      "label": "MDN logo",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": 2501,
+        "width": 83,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"MDN on GitHub\"]",
+      "role": "a",
+      "label": "MDN on GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": 2660,
+        "width": 24,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"MDN on Bluesky\"]",
+      "role": "a",
+      "label": "MDN on Bluesky",
+      "tagName": "a",
+      "rect": {
+        "x": 52,
+        "y": 2660,
+        "width": 24,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"MDN on X\"]",
+      "role": "a",
+      "label": "MDN on X",
+      "tagName": "a",
+      "rect": {
+        "x": 88,
+        "y": 2660,
+        "width": 24,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"MDN on Mastodon\"]",
+      "role": "a",
+      "label": "MDN on Mastodon",
+      "tagName": "a",
+      "rect": {
+        "x": 124,
+        "y": 2660,
+        "width": 24,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"MDN blog RSS feed\"]",
+      "role": "a",
+      "label": "MDN blog RSS feed",
+      "tagName": "a",
+      "rect": {
+        "x": 160,
+        "y": 2660,
+        "width": 24,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(1) > dd > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "About",
+      "tagName": "a",
+      "rect": {
+        "x": 506,
+        "y": 2545,
+        "width": 45,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(1) > dd > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Blog",
+      "tagName": "a",
+      "rect": {
+        "x": 506,
+        "y": 2581,
+        "width": 34,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(1) > dd > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Mozilla careers",
+      "tagName": "a",
+      "rect": {
+        "x": 506,
+        "y": 2617,
+        "width": 133,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(1) > dd > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Advertise with us",
+      "tagName": "a",
+      "rect": {
+        "x": 506,
+        "y": 2653,
+        "width": 129,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(1) > dd > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "MDN Plus",
+      "tagName": "a",
+      "rect": {
+        "x": 506,
+        "y": 2689,
+        "width": 75,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(1) > dd > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Product help",
+      "tagName": "a",
+      "rect": {
+        "x": 506,
+        "y": 2725,
+        "width": 114,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(2) > dd > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "MDN Community",
+      "tagName": "a",
+      "rect": {
+        "x": 759,
+        "y": 2545,
+        "width": 128,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(2) > dd > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Community resources",
+      "tagName": "a",
+      "rect": {
+        "x": 759,
+        "y": 2581,
+        "width": 165,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(2) > dd > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Writing guidelines",
+      "tagName": "a",
+      "rect": {
+        "x": 759,
+        "y": 2617,
+        "width": 135,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(2) > dd > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "MDN Discord",
+      "tagName": "a",
+      "rect": {
+        "x": 759,
+        "y": 2653,
+        "width": 118,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(2) > dd > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "MDN on GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 759,
+        "y": 2689,
+        "width": 135,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(3) > dd > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Web technologies",
+      "tagName": "a",
+      "rect": {
+        "x": 1012,
+        "y": 2545,
+        "width": 135,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(3) > dd > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Learn web development",
+      "tagName": "a",
+      "rect": {
+        "x": 1012,
+        "y": 2581,
+        "width": 181,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(3) > dd > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Guides",
+      "tagName": "a",
+      "rect": {
+        "x": 1012,
+        "y": 2617,
+        "width": 52,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(3) > dd > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Tutorials",
+      "tagName": "a",
+      "rect": {
+        "x": 1012,
+        "y": 2653,
+        "width": 64,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(3) > dd > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Glossary",
+      "tagName": "a",
+      "rect": {
+        "x": 1012,
+        "y": 2689,
+        "width": 66,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(1) > dl:nth-of-type(3) > dd > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Hacks blog",
+      "tagName": "a",
+      "rect": {
+        "x": 1012,
+        "y": 2725,
+        "width": 102,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"Mozilla logo\"]",
+      "role": "a",
+      "label": "Mozilla logo",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": 2796,
+        "width": 128,
+        "height": 30
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(2) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Website Privacy Notice",
+      "tagName": "a",
+      "rect": {
+        "x": 168,
+        "y": 2802,
+        "width": 191,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(2) > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Telemetry Settings",
+      "tagName": "a",
+      "rect": {
+        "x": 375,
+        "y": 2802,
+        "width": 159,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(2) > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Legal",
+      "tagName": "a",
+      "rect": {
+        "x": 550,
+        "y": 2802,
+        "width": 59,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(2) > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Community Participation Guidelines",
+      "tagName": "a",
+      "rect": {
+        "x": 625,
+        "y": 2802,
+        "width": 286,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(3) > footer > div:nth-of-type(2) > p > a",
+      "role": "a",
+      "label": "a Creative Commons license",
+      "tagName": "a",
+      "rect": {
+        "x": 794,
+        "y": 2846,
+        "width": 214,
+        "height": 20
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

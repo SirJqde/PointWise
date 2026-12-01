@@ -13,6 +13,7 @@
       <h1>PointWise</h1>
     </div>
     <div class="header-actions">
+      <button id="settings-btn" class="settings-trigger" type="button" aria-expanded="false">Settings</button>
       <button id="power-switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="PointWise"></button>
     </div>
   </header>
@@ -56,11 +57,88 @@
       <p id="status-message" role="status" aria-live="polite"></p>
       <button id="status-action" class="text-button" type="button" hidden></button>
     </div>
+    <section id="active-plan-panel" class="panel-plan" aria-label="Active Guidance Plan" hidden>
+      <div class="panel-plan-head">
+        <h2>Plan of Action</h2>
+        <span id="plan-badge" class="panel-plan-badge"></span>
+      </div>
+      <p id="plan-reason" class="muted panel-plan-reason" hidden></p>
+      <ol id="plan-steps-list" class="panel-plan-list"></ol>
+      <div class="button-row panel-plan-actions">
+        <button id="plan-next-btn" class="primary-button" type="button">Next step →</button>
+        <button id="plan-rescan-btn" class="text-button" type="button">Re-scan</button>
+        <button id="plan-stop-btn" class="text-button" type="button">Stop</button>
+      </div>
+    </section>
     <section id="results-section" class="results" aria-label="Website results" hidden>
       <div class="results-bar"><h2>Search results</h2><span id="results-heading"></span><label>Sort: <select id="result-sort"><option value="match">Relevance</option><option value="name">Name</option></select></label></div>
       <ul id="results-list"></ul>
       <button id="more-results" aria-controls="results-list" aria-expanded="false" hidden></button>
       <p class="footnote">Check the URL before sharing personal information.</p>
+    </section>
+
+    <section id="settings-panel" class="settings-panel" aria-label="Search & AI Settings" hidden>
+      <div class="section-heading">
+        <h2>API & Verification</h2>
+        <button id="settings-close" class="text-button" type="button">Done</button>
+      </div>
+      <form id="settings-form" class="panel-form">
+        <label class="field">
+          <span>Web Search API</span>
+          <select id="cfg-search-provider">
+            <option value="auto">Auto (DuckDuckGo / Bing)</option>
+            <option value="tavily">Tavily Search API</option>
+            <option value="brave">Brave Search API</option>
+            <option value="proxy">Custom Search Proxy</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Search API Key</span>
+          <input id="cfg-search-key" type="password" placeholder="Optional Tavily / Brave key" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Search Proxy URL</span>
+          <input id="cfg-search-proxy" type="url" placeholder="https://your-search-proxy.example" autocomplete="off">
+        </label>
+        <label class="checkbox-field">
+          <input id="cfg-prefer-web" type="checkbox">
+          <span>Verify &amp; supplement catalog with live Web Search API</span>
+        </label>
+        <label class="field">
+          <span>Google Safe Browsing Key (optional)</span>
+          <input id="cfg-gsb-key" type="password" placeholder="Optional GSB v4 key" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Open PageRank Key (optional)</span>
+          <input id="cfg-opr-key" type="password" placeholder="Optional OPR key" autocomplete="off">
+        </label>
+        <label class="checkbox-field">
+          <input id="cfg-gemini-fallback" type="checkbox" checked>
+          <span>Use proxy Gemini fallback only when local model is uncertain</span>
+        </label>
+        <label class="field">
+          <span>AI Proxy Server URL (holds Gemini key on server)</span>
+          <input id="cfg-ai-proxy" type="url" placeholder="https://pointwise-proxy.pointwise-api.workers.dev" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Gemini Model</span>
+          <input id="cfg-gemini-model" type="text" placeholder="google/gemini-2.5-flash" autocomplete="off">
+        </label>
+        <div class="button-row">
+          <button id="settings-save" class="primary-button" type="submit">Save settings</button>
+          <span id="settings-status" class="muted" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="verify-box">
+        <label class="field">
+          <span>Verify URL trust</span>
+          <div class="button-row">
+            <input id="verify-url-input" type="url" placeholder="https://example.gov.in">
+            <button id="verify-url-btn" class="text-button" type="button">Check</button>
+          </div>
+        </label>
+        <p id="verify-url-status" class="muted" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
   <script src="./popup.ts" type="module"></script>

@@ -1,0 +1,147 @@
+{
+  "id": "pw_014",
+  "source_name": "fixture_bus_pass_portal",
+  "url": "about:blank",
+  "title": "State Transport Student Bus Pass Portal",
+  "elements": [
+    {
+      "selector": "#pass-type",
+      "role": "select",
+      "label": "Pass Category",
+      "tagName": "select",
+      "rect": {
+        "x": 103,
+        "y": 107,
+        "width": 168,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#full-name",
+      "role": "input",
+      "label": "Enter full name",
+      "tagName": "input",
+      "rect": {
+        "x": 413,
+        "y": 106,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#college-id",
+      "role": "input",
+      "label": "Enter school or college code",
+      "tagName": "input",
+      "rect": {
+        "x": 702,
+        "y": 106,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#id-upload",
+      "role": "input",
+      "label": "Upload Student ID Card (PDF/JPG)",
+      "tagName": "input",
+      "rect": {
+        "x": 8,
+        "y": 127,
+        "width": 253,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "file",
+      "hasFileInput": true
+    },
+    {
+      "selector": "#apply-btn",
+      "role": "button",
+      "label": "Apply Online",
+      "tagName": "button",
+      "rect": {
+        "x": 265,
+        "y": 127,
+        "width": 92,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#reset-btn",
+      "role": "button",
+      "label": "Clear Form",
+      "tagName": "button",
+      "rect": {
+        "x": 361,
+        "y": 127,
+        "width": 83,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > header > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Home",
+      "tagName": "a",
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 39,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > header > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Track Application",
+      "tagName": "a",
+      "rect": {
+        "x": 51,
+        "y": 8,
+        "width": 115,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > header > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Help & FAQ",
+      "tagName": "a",
+      "rect": {
+        "x": 170,
+        "y": 8,
+        "width": 82,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    }
+  ]
+}

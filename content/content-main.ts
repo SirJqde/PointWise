@@ -27,8 +27,21 @@ function initPointWiseContent(): void {
   let language: GuidanceLanguage = "en";
   let pageUrl: string | undefined;
 
+  function normalizeUrl(url?: string): string {
+    if (!url) return "";
+    try {
+      return new URL(url).href.replace(/#$/, "");
+    } catch {
+      return url.replace(/#$/, "");
+    }
+  }
+
+  function urlsMatch(a?: string, b?: string): boolean {
+    return Boolean(a && b && (a === b || normalizeUrl(a) === normalizeUrl(b)));
+  }
+
   function isCurrent(id = requestId): boolean {
-    return id !== undefined && id === requestId && location.href === pageUrl;
+    return id !== undefined && id === requestId && urlsMatch(location.href, pageUrl);
   }
   let cleanupFileHooks: (() => void) | null = null;
   let cleanupStepWatch: (() => void) | null = null;
@@ -42,7 +55,10 @@ function initPointWiseContent(): void {
         return false;
 
       case "GUIDANCE_START":
-        if (location.href !== msg.pageUrl) return false;
+        if (!urlsMatch(location.href, msg.pageUrl)) {
+          sendResponse({ ok: false });
+          return false;
+        }
         teardown();
         requestId = msg.requestId;
         pageUrl = msg.pageUrl;
@@ -54,6 +70,7 @@ function initPointWiseContent(): void {
         return false;
 
       case "TOGGLE_OFF":
+      case "STOP_GUIDANCE":
         teardown();
         sendResponse({ ok: true });
         return false;
@@ -70,21 +87,69 @@ function initPointWiseContent(): void {
         return true; // keep channel open for async response
 
       case "CONTEXT_REQUIRED":
-        if (!isCurrent(msg.requestId) || !overlay) return false;
+        if (!isCurrent(msg.requestId)) {
+          sendResponse({ ok: false });
+          return false;
+        }
+        if (!overlay && document.body) activateCursorOverlay();
+        if (!overlay) {
+          sendResponse({ ok: false });
+          return false;
+        }
         overlay.showContextWaiting(msg.question, msg.popupOpened);
         sendResponse({ ok: true });
         return false;
 
       case "PLAN_READY":
-        if (!isCurrent(msg.requestId) || !overlay) return false;
+        if (!isCurrent(msg.requestId)) {
+          sendResponse({ ok: false });
+          return false;
+        }
+        if (!overlay && document.body) activateCursorOverlay();
+        if (!overlay) {
+          sendResponse({ ok: false });
+          return false;
+        }
         currentPlan = msg.plan;
         currentStepIndex = 0;
-        overlay.showPlanConfirmation(msg.plan);
+        executeStep(0);
+        sendResponse({ ok: true });
+        return false;
+
+      case "HIGHLIGHT_STEP":
+        if (!isCurrent(msg.requestId) || !currentPlan) {
+          sendResponse({ ok: false });
+          return false;
+        }
+        if (!overlay && document.body) activateCursorOverlay();
+        if (!overlay) {
+          sendResponse({ ok: false });
+          return false;
+        }
+        currentStepIndex = Math.max(0, Math.min(msg.stepIndex, Math.max(0, currentPlan.steps.length - 1)));
+        executeStep(currentStepIndex);
+        sendResponse({ ok: true });
+        return false;
+
+      case "PLAN_NEXT_STEP":
+        if (!isCurrent(msg.requestId) || !currentPlan) {
+          sendResponse({ ok: false });
+          return false;
+        }
+        advanceOrRescan(0);
         sendResponse({ ok: true });
         return false;
 
       case "PLAN_ERROR":
-        if (!isCurrent(msg.requestId) || !overlay) return false;
+        if (!isCurrent(msg.requestId)) {
+          sendResponse({ ok: false });
+          return false;
+        }
+        if (!overlay && document.body) activateCursorOverlay();
+        if (!overlay) {
+          sendResponse({ ok: false });
+          return false;
+        }
         overlay.showNotice(
           msg.message, true, false, msg.recovery === "rescan" ? "Re-scan this page" : "Try again"
         );
@@ -114,8 +179,7 @@ function initPointWiseContent(): void {
 
       overlay.onConfirm(() => {
         if (!isCurrent() || !currentPlan) return;
-        currentStepIndex = 0;
-        executeStep(0);
+        executeStep(currentStepIndex);
       });
 
       overlay.onCancel(() => {
@@ -134,6 +198,9 @@ function initPointWiseContent(): void {
       overlay.onLanguage((next) => sendGuidanceIntent({ kind: "language", language: next }));
       overlay.onGoal((goal) => sendGuidanceIntent({ kind: "goal", goal }));
       overlay.onNext(() => advanceOrRescan());
+      overlay.onPlan(() => {
+        if (currentPlan) overlay?.showPlanConfirmation(currentPlan, { preserveTarget: true });
+      });
       overlay.onRescan(() => requestAiRescan());
       overlay.onDismiss(() => {
         cleanupStepWatch?.();
@@ -286,15 +353,13 @@ function initPointWiseContent(): void {
       return;
     }
 
-    overlay.show({ ...currentPlan, steps: [step] }, {
-      target,
-      language,
+    void overlay.pointAtElement(target, {
+      hint: step.hint,
+      action: step.action,
       stepIndex: index,
       totalSteps: currentPlan.steps.length,
       ...(currentPlan.confidence ? { confidence: currentPlan.confidence } : {}),
-      ...(currentPlan.reason && index === 0 ? { reason: currentPlan.reason } : {}),
     });
-    if (currentPlan.confidence === "low") return;
     attachTargetCompletionWatcher(target, step, index);
   }
 
