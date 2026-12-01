@@ -1,3 +1,5 @@
+import type { GuidanceIntent, GuidanceLanguage } from "./contracts.js";
+
 // ============================================================
 // PointWise — Types shared across all modules
 // ============================================================
@@ -20,9 +22,19 @@ export interface Step {
 export interface Plan {
   taskGoal: string;
   steps: Step[];
+  confidence?: "high" | "medium" | "low";
+  reason?: string;
   needsContext?: boolean;
   clarifyingQuestion?: string;
   error?: string;
+  recovery?: GuidanceRecovery;
+}
+
+export type GuidanceRecovery = "api-key" | "retry" | "rescan";
+
+export interface GuidanceFailure {
+  message: string;
+  recovery: GuidanceRecovery;
 }
 
 export interface SessionNode {
@@ -65,13 +77,24 @@ export interface WebSearchResponse {
   warnings: string[];
 }
 
+export interface GuidanceRequest {
+  id: string;
+  tabId: number;
+  pageUrl: string;
+}
+
 export interface SessionGraph {
+  language?: GuidanceLanguage;
   id: string;
   on: boolean;
   guiding: boolean;
+  tabId?: number;
+  request?: GuidanceRequest;
+  guidanceFailure?: GuidanceFailure;
   taskGoal: string;
   contextProvided?: boolean;
   contextQuestion?: string;
+  contextRequestId?: string;
   lastQuery?: string;
   lastResults?: SearchResultItem[];
   nodes: SessionNode[];
@@ -101,15 +124,16 @@ export interface SnapshotElement {
 export type ExtMessage =
   | { type: "PING" }
   | { type: "GET_SESSION_STATE" }
-  | { type: "TOGGLE_ON"; taskGoal: string; resetContext?: boolean }
+  | { type: "ENABLE_SEARCH" }
+  | { type: "SAVE_SEARCH_RESULTS"; query: string; results: SearchResultItem[] }
+  | { type: "TOGGLE_ON"; taskGoal: string; targetUrl?: string }
   | { type: "TOGGLE_OFF" }
-  | { type: "COLLECT_SNAPSHOT"; taskGoal: string }
-  | { type: "SNAPSHOT_READY"; snapshot: ScrubbedSnapshot; taskGoal?: string }
-  | { type: "CONTEXT_REQUIRED"; question: string; popupOpened: boolean }
-  | { type: "CONTEXT_SUBMITTED"; answer: string }
-  | { type: "PLAN_READY"; plan: Plan }
-  | { type: "PLAN_ERROR"; message: string }
-  | { type: "STEP_COMPLETE"; stepIndex: number }
-  | { type: "USER_WITHDREW" }
-  | { type: "USER_RESUMED" }
-  | { type: "SESSION_NAV"; origin: string };
+  | { type: "GUIDANCE_START"; requestId: string; pageUrl: string; language?: GuidanceLanguage }
+  | { type: "GUIDANCE_INTENT"; requestId: string; intent: GuidanceIntent }
+  | { type: "COLLECT_SNAPSHOT"; requestId: string }
+  | { type: "RESCAN"; requestId: string }
+  | { type: "CONTEXT_REQUIRED"; requestId: string; question: string; popupOpened: boolean }
+  | { type: "CONTEXT_SUBMITTED"; answer: string; requestId: string }
+  | { type: "PLAN_READY"; requestId: string; plan: Plan }
+  | ({ type: "PLAN_ERROR"; requestId: string } & GuidanceFailure)
+  | { type: "STEP_COMPLETE"; requestId: string; stepIndex: number };

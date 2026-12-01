@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PointWise UI test page</title></head>
+<body>
+  <h1>PointWise guidance UI</h1>
+  <p>Choose a fixture to preview the overlay and check its events.</p>
+  <label>State <select id="state">
+    <option>high</option><option>medium</option><option>low</option><option>paused</option><option>missing</option>
+  </select></label>
+  <label>Language <select id="language">
+    <option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option>
+  </select></label>
+  <p><button id="sample-target" type="button">Sample application button</button></p>
+  <h2>UI events</h2>
+  <pre id="events" aria-live="polite"></pre>
+  <script type="module" src="./ui-dev.ts"></script>
+</body>
+</html>

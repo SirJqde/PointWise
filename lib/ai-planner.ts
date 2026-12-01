@@ -1,3 +1,4 @@
+import { guidanceLanguages, type GuidanceLanguage } from "./contracts.js";
 // ============================================================
 // PointWise — AI Agent & Grounded Plan Generator
 // Runs exclusively in the service worker (or test suite).
@@ -6,13 +7,16 @@
 // decisions and produce strictly grounded action plans.
 // ============================================================
 
-import type { Plan, ScrubbedSnapshot, SnapshotElement, Step } from "./types.js";
+import type { GuidanceFailure, Plan, ScrubbedSnapshot, SnapshotElement, Step } from "./types.js";
 import { postGeminiGenerateContent } from "./gemini-client.js";
 
 const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"] as const;
 
 export interface AgentRunOptions {
   taskGoal: string;
+  language?: GuidanceLanguage;
+  lost?: boolean;
+  visitedPages?: string[];
   pageUrl?: string;
   contextProvided?: boolean;
   apiKeyOverride?: string;
@@ -63,13 +67,20 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
     options.taskGoal,
     options.pageUrl ?? "",
     contextProvided
-  );
+  ) + (options.language ? "\nWrite all user-facing strings in " + guidanceLanguages[options.language] + "." : "") +
+    (options.lost ? "\nThe user is lost. Use the live snapshot and these recent page origins to identify their current position and next safe step: " +
+      JSON.stringify(options.visitedPages ?? []) : "") +
+    '\nInclude a top-level "confidence" of high, medium or low and a concise "reason" explaining the next step. Use low if the next step is uncertain.';
+
 
   const contents: GeminiContent[] = [
     { role: "user", parts: [{ text: initialPrompt }] },
   ];
 
-  let lastError = "Unable to reach Gemini AI";
+  let failure: GuidanceFailure = {
+    message: "Gemini couldn’t prepare a plan. Try again.",
+    recovery: "retry",
+  };
 
   for (const model of GEMINI_MODELS) {
     let modelUnavailable = false;
@@ -92,14 +103,26 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
         });
 
         if (res.status === 404) {
-          lastError = `Model ${model} unavailable (404)`;
           modelUnavailable = true;
           break;
         }
 
         if (!res.ok) {
-          const errBody = await res.text().catch(() => "");
-          throw new Error(`Gemini API ${res.status}: ${errBody.slice(0, 120)}`);
+          const body = res.status === 400 ? await res.text().catch(() => "") : "";
+          if (res.status === 401 || res.status === 403 || /API_KEY_INVALID|API key not valid/i.test(body)) {
+            failure = options.apiKeyOverride
+              ? {
+                  message: "Gemini rejected the API key or its permissions. Update it in the PointWise popup, then try again.",
+                  recovery: "api-key",
+                }
+              : {
+                  message: "Gemini proxy request was rejected. Try again in a moment.",
+                  recovery: "retry",
+                };
+          } else if (res.status === 429) {
+            failure.message = "Gemini’s request limit was reached. Wait a moment, then try again.";
+          }
+          break;
         }
 
         const json = (await res.json()) as {
@@ -118,6 +141,7 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
               taskGoal: options.taskGoal,
               steps: [],
               error: "No interactive elements were found on this page yet.",
+              recovery: "rescan",
             };
           }
 
@@ -179,6 +203,7 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
               taskGoal: options.taskGoal,
               steps: [],
               error: "No interactive elements found on this page.",
+              recovery: "rescan",
             };
           }
 
@@ -213,16 +238,21 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
         );
 
         if (groundedSteps.length > 0) {
-          return { taskGoal: options.taskGoal, steps: groundedSteps };
+          return {
+            taskGoal: options.taskGoal, steps: groundedSteps,
+            ...(["high", "medium", "low"].includes(parsed.confidence ?? "") && parsed.confidence
+              ? { confidence: parsed.confidence } : {}),
+            ...(typeof parsed.reason === "string" && parsed.reason.trim() ? { reason: parsed.reason.trim().slice(0, 500) } : {}),
+          };
         }
 
         return {
           taskGoal: options.taskGoal,
           steps: [],
           error: "Could not find matching interactive elements for this task on the page.",
+          recovery: "rescan",
         };
-      } catch (err) {
-        lastError = err instanceof Error ? err.message : String(err);
+      } catch {
         break;
       }
     }
@@ -234,11 +264,14 @@ export async function runAiPlanner(options: AgentRunOptions): Promise<Plan> {
   return {
     taskGoal: options.taskGoal,
     steps: [],
-    error: lastError,
+    error: failure.message,
+    recovery: failure.recovery,
   };
 }
 
 function parseAiJson(raw: string): {
+  confidence?: Plan["confidence"];
+  reason?: string;
   sufficient?: boolean;
   clarifyingQuestion?: string;
   steps?: Step[];
@@ -254,7 +287,9 @@ function parseAiJson(raw: string): {
       ? stripped.slice(firstBrace, lastBrace + 1)
       : stripped;
   return JSON.parse(jsonSlice) as {
-    sufficient?: boolean;
+    confidence?: Plan["confidence"];
+  reason?: string;
+  sufficient?: boolean;
     clarifyingQuestion?: string;
     steps?: Step[];
   };
