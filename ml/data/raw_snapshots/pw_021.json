@@ -1,0 +1,1512 @@
+{
+  "id": "pw_021",
+  "source_name": "github_docs_pull_requests",
+  "url": "https://docs.github.com/en/pull-requests",
+  "title": "Pull requests documentation - GitHub Docs",
+  "elements": [
+    {
+      "selector": "a[href=\"#main-content\"]",
+      "role": "link",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en\"]",
+      "role": "link",
+      "label": "Github Home",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(5)",
+      "role": "button",
+      "label": "Search or ask Copilot",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(6)",
+      "role": "button",
+      "label": "Menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests\"]",
+      "role": "link",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_6cqn76H1_",
+      "role": "button",
+      "label": "Get started",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 88,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/get-started/about-pull-requests\"]",
+      "role": "link",
+      "label": "About pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/get-started/about-stacked-prs\"]",
+      "role": "link",
+      "label": "About stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/get-started/about-forks\"]",
+      "role": "link",
+      "label": "About forks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/get-started/pull-request-quickstart\"]",
+      "role": "link",
+      "label": "Pull request quickstart",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/get-started/stacked-prs-quickstart\"]",
+      "role": "link",
+      "label": "Stacked PRs quickstart",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/get-started/reviewing-pull-requests-quickstart\"]",
+      "role": "link",
+      "label": "Review quickstart",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_acqn76H1_",
+      "role": "button",
+      "label": "Concepts",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 64,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/concepts/writing-code-for-a-project\"]",
+      "role": "link",
+      "label": "Write code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/concepts/helping-others-review-your-changes\"]",
+      "role": "link",
+      "label": "Help others review your changes",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/concepts/giving-reviews\"]",
+      "role": "link",
+      "label": "Give reviews",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/concepts/resolving-reviews\"]",
+      "role": "link",
+      "label": "Resolve reviews",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/concepts/deploying-code\"]",
+      "role": "link",
+      "label": "Deploy code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_ecqn76H1_",
+      "role": "button",
+      "label": "How-tos",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1tecqn76H1_",
+      "role": "button",
+      "label": "Commit changes",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 112,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository\"]",
+      "role": "link",
+      "label": "Manage branches",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/commit-changes/committing-changes-to-a-pull-request-branch-created-from-a-fork\"]",
+      "role": "link",
+      "label": "Commit to PR branch from fork",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors\"]",
+      "role": "link",
+      "label": "Create a commit with multiple authors",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/commit-changes/changing-a-commit-message\"]",
+      "role": "link",
+      "label": "Change a commit message",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/commit-changes/comparing-commits\"]",
+      "role": "link",
+      "label": "Compare commits",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/commit-changes/troubleshooting-commits\"]",
+      "role": "link",
+      "label": "Troubleshoot commits",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2tecqn76H1_",
+      "role": "button",
+      "label": "Create pull requests",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 160,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request\"]",
+      "role": "link",
+      "label": "Create a pull request",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Create stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork\"]",
+      "role": "link",
+      "label": "Create a PR from a fork",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request\"]",
+      "role": "link",
+      "label": "Draft pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/managing-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Manage stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch\"]",
+      "role": "link",
+      "label": "Update the head branch",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/changing-the-base-branch-of-a-pull-request\"]",
+      "role": "link",
+      "label": "Change the base branch",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review\"]",
+      "role": "link",
+      "label": "Request a PR review",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Stacked pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_4tecqn76H1_",
+      "role": "button",
+      "label": "Review pull requests",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 160,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/checking-out-pull-requests-locally\"]",
+      "role": "link",
+      "label": "Check out a PR locally",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request\"]",
+      "role": "link",
+      "label": "Review proposed changes",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/reviewing-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Review stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/reviewing-dependency-changes-in-a-pull-request\"]",
+      "role": "link",
+      "label": "Review dependency changes",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request\"]",
+      "role": "link",
+      "label": "Comment on a PR",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews\"]",
+      "role": "link",
+      "label": "Approve PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/viewing-a-pull-request-review\"]",
+      "role": "link",
+      "label": "View a PR review",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/dismissing-a-pull-request-review\"]",
+      "role": "link",
+      "label": "Dismiss a PR review",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/review-pull-requests/incorporating-feedback-in-your-pull-request\"]",
+      "role": "link",
+      "label": "Incorporate feedback",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_5tecqn76H1_",
+      "role": "button",
+      "label": "Merge and close",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github\"]",
+      "role": "link",
+      "label": "Resolve merge conflicts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line\"]",
+      "role": "link",
+      "label": "Resolve merge conflicts in Git",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks\"]",
+      "role": "link",
+      "label": "Troubleshoot status checks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Troubleshoot stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request\"]",
+      "role": "link",
+      "label": "Merge a pull request",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request-with-a-merge-queue\"]",
+      "role": "link",
+      "label": "Merge PR with merge queue",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request\"]",
+      "role": "link",
+      "label": "Merge PR automatically",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Merge stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/optimizing-ci-for-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "CI for stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request\"]",
+      "role": "link",
+      "label": "Revert a pull request",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/merge-and-close-pull-requests/closing-a-pull-request\"]",
+      "role": "link",
+      "label": "Close a pull request",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_6tecqn76H1_",
+      "role": "button",
+      "label": "Work with forks",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/work-with-forks/fork-a-repo\"]",
+      "role": "link",
+      "label": "Fork a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/work-with-forks/configuring-a-remote-repository-for-a-fork\"]",
+      "role": "link",
+      "label": "Configure a remote repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/work-with-forks/syncing-a-fork\"]",
+      "role": "link",
+      "label": "Sync a fork",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/work-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork\"]",
+      "role": "link",
+      "label": "Allow changes to a branch",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/how-tos/work-with-forks/detaching-a-fork\"]",
+      "role": "link",
+      "label": "Detach a fork",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_icqn76H1_",
+      "role": "button",
+      "label": "Reference",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 72,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/pull-requests\"]",
+      "role": "link",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Stacked pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/stacked-prs-cli-commands\"]",
+      "role": "link",
+      "label": "Stacked PRs CLI commands",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/stacked-pull-requests-apis-and-webhooks\"]",
+      "role": "link",
+      "label": "Stacked PRs APIs and webhooks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/branches\"]",
+      "role": "link",
+      "label": "Branches",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/forks\"]",
+      "role": "link",
+      "label": "Forks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2260,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/commits\"]",
+      "role": "link",
+      "label": "Commits",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2292,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/use-other-tools-with-stacked-pull-requests\"]",
+      "role": "link",
+      "label": "Stacked PRs and other tools",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2324,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/using-query-parameters-to-create-a-pull-request\"]",
+      "role": "link",
+      "label": "Using query parameters to create a pull request",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2356,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/pull-request-reviews\"]",
+      "role": "link",
+      "label": "PR reviews",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2388,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/status-checks\"]",
+      "role": "link",
+      "label": "Status checks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2420,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/pull-request-merges\"]",
+      "role": "link",
+      "label": "Pull request merges",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2452,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/merge-conflicts\"]",
+      "role": "link",
+      "label": "Merge conflicts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2484,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/reference/managing-and-standardizing-pull-requests\"]",
+      "role": "link",
+      "label": "Manage and standardize pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2516,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_mcqn76H1_",
+      "role": "button",
+      "label": "Tutorials",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2548,
+        "width": 72,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/tutorials/stack-code-changes-in-pull-requests\"]",
+      "role": "link",
+      "label": "Stack pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2580,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests/tutorials/roll-out-stacked-prs\"]",
+      "role": "link",
+      "label": "Roll out stacked PRs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2612,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(93)",
+      "role": "button",
+      "label": "Next articles",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2644,
+        "width": 104,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_pv3an76_-button",
+      "role": "button",
+      "label": "Category : All categories",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2676,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "input:nth-of-type(98)",
+      "role": "input",
+      "label": "Search articles",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 2708,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "a:nth-of-type(108)",
+      "role": "button",
+      "label": "Previous Page",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2740,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#1\"]",
+      "role": "button",
+      "label": "Page 1",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2772,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#2\"]",
+      "role": "button",
+      "label": "Page 2",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2804,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#3\"]",
+      "role": "button",
+      "label": "Page 3",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2836,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#4\"]",
+      "role": "button",
+      "label": "Page 4",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2868,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#5\"]",
+      "role": "button",
+      "label": "Page 5",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2900,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#6\"]",
+      "role": "button",
+      "label": "Page 6...",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2932,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#8\"]",
+      "role": "button",
+      "label": "Page 8",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2964,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://github.com\"]",
+      "role": "link",
+      "label": "GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2996,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(118)",
+      "role": "button",
+      "label": "Back to top",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 3028,
+        "width": 88,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "input:nth-of-type(119)",
+      "role": "input",
+      "label": "survey-token",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 3060,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#survey-yes",
+      "role": "input",
+      "label": "Yes",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 3092,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "radio"
+    },
+    {
+      "selector": "#survey-no",
+      "role": "input",
+      "label": "No",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 3124,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "radio"
+    },
+    {
+      "selector": "a[href=\"https://github.com/github/docs/blob/main/content/pull-requests/index.md\"]",
+      "role": "link",
+      "label": "Make a contribution",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3156,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#ask-community",
+      "role": "link",
+      "label": "Ask the GitHub community",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3188,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

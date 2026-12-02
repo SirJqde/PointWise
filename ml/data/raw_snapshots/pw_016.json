@@ -1,0 +1,86 @@
+{
+  "id": "pw_016",
+  "source_name": "fixture_licence_renewal",
+  "url": "about:blank",
+  "title": "Transport Services — Driving Licence Renewal",
+  "elements": [
+    {
+      "selector": "#dl-number",
+      "role": "input",
+      "label": "DL-[REDACTED]",
+      "tagName": "input",
+      "rect": {
+        "x": 173,
+        "y": 106,
+        "width": 177,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#medical-cert",
+      "role": "input",
+      "label": "Upload Medical Certificate (Form 1A)",
+      "tagName": "input",
+      "rect": {
+        "x": 815,
+        "y": 106,
+        "width": 253,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "file",
+      "hasFileInput": true
+    },
+    {
+      "selector": "#renew-dl-btn",
+      "role": "button",
+      "label": "Proceed to Renewal",
+      "tagName": "button",
+      "rect": {
+        "x": 1072,
+        "y": 106,
+        "width": 136,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > aside > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Apply for Learner Licence",
+      "tagName": "a",
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 171,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > aside > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Check Application Status",
+      "tagName": "a",
+      "rect": {
+        "x": 183,
+        "y": 8,
+        "width": 163,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    }
+  ]
+}

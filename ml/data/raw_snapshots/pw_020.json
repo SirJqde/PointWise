@@ -1,0 +1,1508 @@
+{
+  "id": "pw_020",
+  "source_name": "github_docs_get_started",
+  "url": "https://docs.github.com/en/get-started",
+  "title": "Get started with GitHub documentation - GitHub Docs",
+  "elements": [
+    {
+      "selector": "a[href=\"#main-content\"]",
+      "role": "link",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en\"]",
+      "role": "link",
+      "label": "Github Home",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(5)",
+      "role": "button",
+      "label": "Search or ask Copilot",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(6)",
+      "role": "button",
+      "label": "Menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started\"]",
+      "role": "link",
+      "label": "Get started",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_6cqn76H1_",
+      "role": "button",
+      "label": "Start your journey",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 144,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/what-is-github\"]",
+      "role": "link",
+      "label": "What is GitHub?",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github\"]",
+      "role": "link",
+      "label": "Create your repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/planning-your-work\"]",
+      "role": "link",
+      "label": "Plan your work",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/connecting-to-your-code-locally\"]",
+      "role": "link",
+      "label": "Connect locally",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/writing-and-storing-your-code\"]",
+      "role": "link",
+      "label": "Write and store code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/reviewing-your-proposed-changes\"]",
+      "role": "link",
+      "label": "Review changes",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/deploying-your-website-automatically\"]",
+      "role": "link",
+      "label": "Deploy automatically",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/start-your-journey/git-and-github-learning-resources\"]",
+      "role": "link",
+      "label": "Learning resources",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_acqn76H1_",
+      "role": "button",
+      "label": "Onboarding",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 80,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/onboarding/getting-started-with-your-github-account\"]",
+      "role": "link",
+      "label": "Getting started with your GitHub account",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/onboarding/getting-started-with-github-team\"]",
+      "role": "link",
+      "label": "Getting started with GitHub Team",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/onboarding/getting-started-with-the-github-enterprise-cloud-trial\"]",
+      "role": "link",
+      "label": "Getting started with the GitHub Enterprise Cloud trial",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/onboarding/getting-started-with-github-enterprise-cloud\"]",
+      "role": "link",
+      "label": "Getting started with GitHub Enterprise Cloud",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_ecqn76H1_",
+      "role": "button",
+      "label": "Using GitHub",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 96,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/hello-world\"]",
+      "role": "link",
+      "label": "Hello World",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/github-flow\"]",
+      "role": "link",
+      "label": "GitHub flow",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/connecting-to-github\"]",
+      "role": "link",
+      "label": "Connecting to GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/communicating-on-github\"]",
+      "role": "link",
+      "label": "Communicating on GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/exploring-early-access-releases-with-feature-preview\"]",
+      "role": "link",
+      "label": "Feature preview",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/supported-browsers\"]",
+      "role": "link",
+      "label": "Supported browsers",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/github-mobile\"]",
+      "role": "link",
+      "label": "GitHub Mobile",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/allowing-access-to-githubs-services-from-a-restricted-network\"]",
+      "role": "link",
+      "label": "Allow network access",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/troubleshooting-connectivity-problems\"]",
+      "role": "link",
+      "label": "Connectivity problems",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_icqn76H1_",
+      "role": "button",
+      "label": "Learning about GitHub",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/githubs-plans\"]",
+      "role": "link",
+      "label": "GitHub's plans",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/github-language-support\"]",
+      "role": "link",
+      "label": "GitHub language support",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/types-of-github-accounts\"]",
+      "role": "link",
+      "label": "Types of GitHub accounts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/access-permissions-on-github\"]",
+      "role": "link",
+      "label": "Access permissions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/about-github-advanced-security\"]",
+      "role": "link",
+      "label": "GitHub Advanced Security",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/about-github-code-quality\"]",
+      "role": "link",
+      "label": "GitHub Code Quality",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/faq-about-changes-to-githubs-plans\"]",
+      "role": "link",
+      "label": "Changes to GitHub plans",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-about-github/github-glossary\"]",
+      "role": "link",
+      "label": "GitHub glossary",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_mcqn76H1_",
+      "role": "button",
+      "label": "Learn to code",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 104,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/setting-up-copilot-for-learning-to-code\"]",
+      "role": "link",
+      "label": "Set up Copilot for learning",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/getting-started-with-git\"]",
+      "role": "link",
+      "label": "Get started with Git",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/finding-and-understanding-example-code\"]",
+      "role": "link",
+      "label": "Finding example code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/reusing-other-peoples-code-in-your-projects\"]",
+      "role": "link",
+      "label": "Reuse people's code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/developing-your-project-locally\"]",
+      "role": "link",
+      "label": "Local development",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/learning-to-debug-with-github-copilot\"]",
+      "role": "link",
+      "label": "Debug with Copilot",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/getting-feedback-on-your-code-from-github-copilot\"]",
+      "role": "link",
+      "label": "Getting feedback on your code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/storing-your-secrets-safely\"]",
+      "role": "link",
+      "label": "Storing secrets safely",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/finding-and-fixing-your-first-code-vulnerability\"]",
+      "role": "link",
+      "label": "Secure your code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/learning-to-code/finding-and-fixing-your-first-dependency-vulnerability\"]",
+      "role": "link",
+      "label": "Secure your dependencies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_qcqn76H1_",
+      "role": "button",
+      "label": "Accessibility",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 104,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/accessibility/managing-your-theme-settings\"]",
+      "role": "link",
+      "label": "Manage theme settings",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/accessibility/keyboard-shortcuts\"]",
+      "role": "link",
+      "label": "Keyboard shortcuts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/accessibility/github-command-palette\"]",
+      "role": "link",
+      "label": "GitHub Command Palette",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_ucqn76H1_",
+      "role": "button",
+      "label": "Writing on GitHub",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 136,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_3qucqn76H1_",
+      "role": "button",
+      "label": "Start writing on GitHub",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 184,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github\"]",
+      "role": "link",
+      "label": "Quickstart",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/about-writing-and-formatting-on-github\"]",
+      "role": "link",
+      "label": "About writing & formatting",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax\"]",
+      "role": "link",
+      "label": "Basic formatting syntax",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_5qucqn76H1_",
+      "role": "button",
+      "label": "Work with advanced formatting",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 232,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables\"]",
+      "role": "link",
+      "label": "Organized data with tables",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections\"]",
+      "role": "link",
+      "label": "Collapsed sections",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks\"]",
+      "role": "link",
+      "label": "Create code blocks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams\"]",
+      "role": "link",
+      "label": "Create diagrams",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions\"]",
+      "role": "link",
+      "label": "Mathematical expressions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls\"]",
+      "role": "link",
+      "label": "Auto linked references",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files\"]",
+      "role": "link",
+      "label": "Attaching files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/about-tasklists\"]",
+      "role": "link",
+      "label": "About tasklists",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet\"]",
+      "role": "link",
+      "label": "Permanent links to code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests\"]",
+      "role": "link",
+      "label": "Using keywords in issues and pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_7qucqn76H1_",
+      "role": "button",
+      "label": "Work with saved replies",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 184,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies\"]",
+      "role": "link",
+      "label": "About saved replies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2260,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-saved-replies/creating-a-saved-reply\"]",
+      "role": "link",
+      "label": "Creating a saved reply",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2292,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-saved-replies/editing-a-saved-reply\"]",
+      "role": "link",
+      "label": "Editing a saved reply",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2324,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-saved-replies/deleting-a-saved-reply\"]",
+      "role": "link",
+      "label": "Deleting a saved reply",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2356,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/working-with-saved-replies/using-saved-replies\"]",
+      "role": "link",
+      "label": "Using saved replies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2388,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_9qucqn76H1_",
+      "role": "button",
+      "label": "Share content with gists",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2420,
+        "width": 192,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists\"]",
+      "role": "link",
+      "label": "Creating gists",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2452,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/forking-and-cloning-gists\"]",
+      "role": "link",
+      "label": "Forking and cloning gists",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2484,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/saving-gists-with-stars\"]",
+      "role": "link",
+      "label": "Saving gists with stars",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2516,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/moderating-gist-comments\"]",
+      "role": "link",
+      "label": "Moderating gist comments",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2548,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_12cqn76H1_",
+      "role": "button",
+      "label": "Explore projects",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2580,
+        "width": 128,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/discovering-projects-on-github\"]",
+      "role": "link",
+      "label": "Discover projects",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2612,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/contributing-to-a-project\"]",
+      "role": "link",
+      "label": "Contribute to a project",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2644,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github\"]",
+      "role": "link",
+      "label": "Finding open source projects",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2676,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/contributing-to-open-source\"]",
+      "role": "link",
+      "label": "Contribute to open source",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2708,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/using-github-copilot-to-explore-projects\"]",
+      "role": "link",
+      "label": "Use Copilot to explore projects",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2740,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/saving-repositories-with-stars\"]",
+      "role": "link",
+      "label": "Save repositories with stars",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2772,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/following-people\"]",
+      "role": "link",
+      "label": "Following people",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2804,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/exploring-projects-on-github/following-organizations\"]",
+      "role": "link",
+      "label": "Following organizations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2836,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_16cqn76H1_",
+      "role": "button",
+      "label": "Git basics",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2868,
+        "width": 80,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/set-up-git\"]",
+      "role": "link",
+      "label": "Set up Git",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2900,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/setting-your-username-in-git\"]",
+      "role": "link",
+      "label": "Set your username",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2932,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/caching-your-github-credentials-in-git\"]",
+      "role": "link",
+      "label": "Caching credentials",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2964,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/why-is-git-always-asking-for-my-credentials\"]",
+      "role": "link",
+      "label": "Repeated credential prompts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2996,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/updating-credentials-from-the-macos-keychain\"]",
+      "role": "link",
+      "label": "macOS Keychain credentials",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3028,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/git-workflows\"]",
+      "role": "link",
+      "label": "Git workflows",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3060,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/about-remote-repositories\"]",
+      "role": "link",
+      "label": "About remote repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3092,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/managing-remote-repositories\"]",
+      "role": "link",
+      "label": "Manage remote repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3124,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/associating-text-editors-with-git\"]",
+      "role": "link",
+      "label": "Associate text editors",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3156,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/git-basics/configuring-git-to-handle-line-endings\"]",
+      "role": "link",
+      "label": "Handle line endings",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3188,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

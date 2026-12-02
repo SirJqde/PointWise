@@ -1,0 +1,1508 @@
+{
+  "id": "pw_023",
+  "source_name": "github_docs_repositories",
+  "url": "https://docs.github.com/en/repositories",
+  "title": "Repositories documentation - GitHub Docs",
+  "elements": [
+    {
+      "selector": "a[href=\"#main-content\"]",
+      "role": "link",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en\"]",
+      "role": "link",
+      "label": "Github Home",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(5)",
+      "role": "button",
+      "label": "Search or ask Copilot",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(6)",
+      "role": "button",
+      "label": "Menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories\"]",
+      "role": "link",
+      "label": "Repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_6cqn76H1_",
+      "role": "button",
+      "label": "Create & manage repositories",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 224,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/about-repositories\"]",
+      "role": "link",
+      "label": "About repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/best-practices-for-repositories\"]",
+      "role": "link",
+      "label": "Best practices",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/quickstart-for-repositories\"]",
+      "role": "link",
+      "label": "Quickstart for repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/repository-limits\"]",
+      "role": "link",
+      "label": "Repository limits",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/creating-a-new-repository\"]",
+      "role": "link",
+      "label": "Creating a new repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/access-to-repositories\"]",
+      "role": "link",
+      "label": "Access to repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template\"]",
+      "role": "link",
+      "label": "Create from a template",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/creating-a-template-repository\"]",
+      "role": "link",
+      "label": "Create a template repo",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/creating-an-issues-only-repository\"]",
+      "role": "link",
+      "label": "Issues-only repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/duplicating-a-repository\"]",
+      "role": "link",
+      "label": "Duplicating a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/cloning-a-repository\"]",
+      "role": "link",
+      "label": "Cloning a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/troubleshooting-cloning-errors\"]",
+      "role": "link",
+      "label": "Troubleshooting cloning errors",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/renaming-a-repository\"]",
+      "role": "link",
+      "label": "Renaming a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/transferring-a-repository\"]",
+      "role": "link",
+      "label": "Transferring a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/deleting-a-repository\"]",
+      "role": "link",
+      "label": "Deleting a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/restoring-a-deleted-repository\"]",
+      "role": "link",
+      "label": "Restore deleted repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/creating-and-managing-repositories/viewing-all-your-repositories\"]",
+      "role": "link",
+      "label": "View all repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_acqn76H1_",
+      "role": "button",
+      "label": "Manage repository settings",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 208,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1tacqn76H1_",
+      "role": "button",
+      "label": "Repository access and collaboration",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 280,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository\"]",
+      "role": "link",
+      "label": "Invite collaborators",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/removing-a-collaborator-from-a-personal-repository\"]",
+      "role": "link",
+      "label": "Remove a collaborator",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository\"]",
+      "role": "link",
+      "label": "Repository permissions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/removing-yourself-from-a-collaborators-repository\"]",
+      "role": "link",
+      "label": "Remove yourself",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories\"]",
+      "role": "link",
+      "label": "Ownership continuity",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2tacqn76H1_",
+      "role": "button",
+      "label": "Customize your repository",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes\"]",
+      "role": "link",
+      "label": "About READMEs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository\"]",
+      "role": "link",
+      "label": "Licensing a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository\"]",
+      "role": "link",
+      "label": "Display a sponsor button",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview\"]",
+      "role": "link",
+      "label": "Social media preview",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics\"]",
+      "role": "link",
+      "label": "Classify with topics",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners\"]",
+      "role": "link",
+      "label": "About code owners",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-repository-languages\"]",
+      "role": "link",
+      "label": "Repository languages",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files\"]",
+      "role": "link",
+      "label": "About CITATION files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_3tacqn76H1_",
+      "role": "button",
+      "label": "Enable features",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues\"]",
+      "role": "link",
+      "label": "Disabling issues",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-pull-requests\"]",
+      "role": "link",
+      "label": "Disabling pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-projects-in-a-repository\"]",
+      "role": "link",
+      "label": "Disable projects",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository\"]",
+      "role": "link",
+      "label": "Manage GitHub Actions settings",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/enabling-or-disabling-github-discussions-for-a-repository\"]",
+      "role": "link",
+      "label": "Discussions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository\"]",
+      "role": "link",
+      "label": "Security & analysis",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_4tacqn76H1_",
+      "role": "button",
+      "label": "Manage repository settings",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 208,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility\"]",
+      "role": "link",
+      "label": "Repository visibility",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository\"]",
+      "role": "link",
+      "label": "Teams & people",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-the-forking-policy-for-your-repository\"]",
+      "role": "link",
+      "label": "Manage the forking policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-pull-request-reviews-in-your-repository\"]",
+      "role": "link",
+      "label": "Manage pull request reviews",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-the-default-branch-name-for-your-repositories\"]",
+      "role": "link",
+      "label": "Manage default branch name",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-the-commit-signoff-policy-for-your-repository\"]",
+      "role": "link",
+      "label": "Manage the commit signoff policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-the-push-policy-for-your-repository\"]",
+      "role": "link",
+      "label": "Manage the push policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository\"]",
+      "role": "link",
+      "label": "Managing Git LFS objects in archives",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/configuring-autolinks-to-reference-external-resources\"]",
+      "role": "link",
+      "label": "Configure autolinks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-auto-closing-issues\"]",
+      "role": "link",
+      "label": "Manage auto-closing issues",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_ecqn76H1_",
+      "role": "button",
+      "label": "Branches and merges",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 152,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1tecqn76H1_",
+      "role": "button",
+      "label": "Manage branches",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/viewing-branches-in-your-repository\"]",
+      "role": "link",
+      "label": "View branches",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/renaming-a-branch\"]",
+      "role": "link",
+      "label": "Renaming a branch",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch\"]",
+      "role": "link",
+      "label": "Change the default branch",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request\"]",
+      "role": "link",
+      "label": "Delete & restore branches",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2tecqn76H1_",
+      "role": "button",
+      "label": "Configure PR merges",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 152,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github\"]",
+      "role": "link",
+      "label": "About merge methods",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-merging-for-pull-requests\"]",
+      "role": "link",
+      "label": "Configure commit merging",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests\"]",
+      "role": "link",
+      "label": "Configure commit squashing",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-rebasing-for-pull-requests\"]",
+      "role": "link",
+      "label": "Configure commit rebasing",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue\"]",
+      "role": "link",
+      "label": "Managing merge queue",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-suggestions-to-update-pull-request-branches\"]",
+      "role": "link",
+      "label": "Manage branch updates",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-auto-merge-for-pull-requests-in-your-repository\"]",
+      "role": "link",
+      "label": "Manage auto merge",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2260,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches\"]",
+      "role": "link",
+      "label": "Automatic branch deletion",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2292,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_3tecqn76H1_",
+      "role": "button",
+      "label": "Manage protected branches",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2324,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches\"]",
+      "role": "link",
+      "label": "About protected branches",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2356,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule\"]",
+      "role": "link",
+      "label": "Branch protection rule",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2388,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_4tecqn76H1_",
+      "role": "button",
+      "label": "Manage rulesets",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2420,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets\"]",
+      "role": "link",
+      "label": "About rulesets",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2452,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository\"]",
+      "role": "link",
+      "label": "Create a ruleset",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2484,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository\"]",
+      "role": "link",
+      "label": "Manage a ruleset",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2516,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/converting-branch-protections-to-rulesets\"]",
+      "role": "link",
+      "label": "Convert to rulesets",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2548,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets\"]",
+      "role": "link",
+      "label": "Available rules",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2580,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/troubleshooting-rules\"]",
+      "role": "link",
+      "label": "Troubleshooting",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2612,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_icqn76H1_",
+      "role": "button",
+      "label": "Work with files",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2644,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1ticqn76H1_",
+      "role": "button",
+      "label": "Managing files",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2676,
+        "width": 112,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/creating-new-files\"]",
+      "role": "link",
+      "label": "Creating new files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2708,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository\"]",
+      "role": "link",
+      "label": "Add a file",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2740,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location\"]",
+      "role": "link",
+      "label": "Move a file",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2772,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/editing-files\"]",
+      "role": "link",
+      "label": "Edit files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2804,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/renaming-a-file\"]",
+      "role": "link",
+      "label": "Renaming a file",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2836,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository\"]",
+      "role": "link",
+      "label": "Delete files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2868,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-files/customizing-how-changed-files-appear-on-github\"]",
+      "role": "link",
+      "label": "How changed files appear",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2900,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2ticqn76H1_",
+      "role": "button",
+      "label": "Using files",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2932,
+        "width": 88,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/using-files/navigating-code-on-github\"]",
+      "role": "link",
+      "label": "Navigating code on GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2964,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/using-files/viewing-and-understanding-files\"]",
+      "role": "link",
+      "label": "View and understand files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2996,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/using-files/getting-permanent-links-to-files\"]",
+      "role": "link",
+      "label": "Permanent links to files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3028,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/using-files/downloading-source-code-archives\"]",
+      "role": "link",
+      "label": "Source code archives",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3060,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/using-files/working-with-non-code-files\"]",
+      "role": "link",
+      "label": "Working with non-code files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3092,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/using-files/downloading-files-from-github\"]",
+      "role": "link",
+      "label": "Download files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3124,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_3ticqn76H1_",
+      "role": "button",
+      "label": "Managing large files",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 3156,
+        "width": 160,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories/working-with-files/managing-large-files/about-large-files-on-github\"]",
+      "role": "link",
+      "label": "Large files",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3188,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

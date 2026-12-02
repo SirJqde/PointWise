@@ -1,0 +1,1508 @@
+{
+  "id": "pw_005",
+  "source_name": "github_explore",
+  "url": "https://github.com/explore",
+  "title": "Explore GitHub · GitHub",
+  "elements": [
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > nav > ul > li:nth-of-type(1) > div > button",
+      "role": "button",
+      "label": "Products",
+      "tagName": "button",
+      "rect": {
+        "x": 64,
+        "y": 20,
+        "width": 97,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > nav > ul > li:nth-of-type(2) > div > button",
+      "role": "button",
+      "label": "Developers",
+      "tagName": "button",
+      "rect": {
+        "x": 161,
+        "y": 20,
+        "width": 112,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > nav > ul > li:nth-of-type(3) > div > button",
+      "role": "button",
+      "label": "Businesses",
+      "tagName": "button",
+      "rect": {
+        "x": 273,
+        "y": 20,
+        "width": 113,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > nav > ul > li:nth-of-type(4) > div > button",
+      "role": "button",
+      "label": "Resources",
+      "tagName": "button",
+      "rect": {
+        "x": 386,
+        "y": 20,
+        "width": 107,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button[aria-label=\"Search or jump to, type / to search\"]",
+      "role": "button",
+      "label": "Search or jump to, type / to search",
+      "tagName": "button",
+      "rect": {
+        "x": 858,
+        "y": 16,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"Homepage\"]",
+      "role": "a",
+      "label": "Homepage",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": 18,
+        "width": 32,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > nav > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Pricing",
+      "tagName": "a",
+      "rect": {
+        "x": 493,
+        "y": 20,
+        "width": 62,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Sign in",
+      "tagName": "a",
+      "rect": {
+        "x": 1066,
+        "y": 18,
+        "width": 72,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > react-partial:nth-of-type(3) > div > div > header > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Sign up",
+      "tagName": "a",
+      "rect": {
+        "x": 1147,
+        "y": 18,
+        "width": 78,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(1) > nav > div > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Explore",
+      "tagName": "a",
+      "rect": {
+        "x": 403,
+        "y": 68,
+        "width": 47,
+        "height": 55
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(1) > nav > div > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Topics",
+      "tagName": "a",
+      "rect": {
+        "x": 474,
+        "y": 68,
+        "width": 38,
+        "height": 55
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(1) > nav > div > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Trending",
+      "tagName": "a",
+      "rect": {
+        "x": 536,
+        "y": 68,
+        "width": 54,
+        "height": 55
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(1) > nav > div > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Collections",
+      "tagName": "a",
+      "rect": {
+        "x": 614,
+        "y": 68,
+        "width": 68,
+        "height": 55
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(1) > nav > div > a:nth-of-type(5)",
+      "role": "a",
+      "label": "Events",
+      "tagName": "a",
+      "rect": {
+        "x": 706,
+        "y": 68,
+        "width": 40,
+        "height": 55
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(1) > nav > div > a:nth-of-type(6)",
+      "role": "a",
+      "label": "GitHub Sponsors",
+      "tagName": "a",
+      "rect": {
+        "x": 770,
+        "y": 68,
+        "width": 104,
+        "height": 55
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h3 > a",
+      "role": "a",
+      "label": "Discover the world of open source with Open Source Friday",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 587,
+        "width": 538,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(1) > h3 > a",
+      "role": "a",
+      "label": "Trending developers",
+      "tagName": "a",
+      "rect": {
+        "x": 1017,
+        "y": 165,
+        "width": 129,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(1) > div > div:nth-of-type(2) > h4 > a",
+      "role": "a",
+      "label": "YeonGyu-Kim",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 217,
+        "width": 98,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(1) > div > div:nth-of-type(2) > p > a",
+      "role": "a",
+      "label": "oh-my-openagent",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 267,
+        "width": 120,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(2) > div > div:nth-of-type(2) > h4 > a",
+      "role": "a",
+      "label": "SaladDay",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 316,
+        "width": 67,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(2) > div > div:nth-of-type(2) > p > a",
+      "role": "a",
+      "label": "cc-switch-cli",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 366,
+        "width": 88,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(3) > div > div:nth-of-type(2) > h4 > a",
+      "role": "a",
+      "label": "Tienson Qin",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 415,
+        "width": 87,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(4) > div > div:nth-of-type(2) > h4 > a",
+      "role": "a",
+      "label": "Colby Mchenry",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 499,
+        "width": 110,
+        "height": 21
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(2) > article:nth-of-type(4) > div > div:nth-of-type(2) > p > a",
+      "role": "a",
+      "label": "codegraph",
+      "tagName": "a",
+      "rect": {
+        "x": 1061,
+        "y": 549,
+        "width": 80,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div:nth-of-type(3) > a",
+      "role": "a",
+      "label": "See more trending developers",
+      "tagName": "a",
+      "rect": {
+        "x": 993,
+        "y": 602,
+        "width": 180,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > footer > div > nav > ul > li:nth-of-type(8) > cookie-consent-link > button",
+      "role": "button",
+      "label": "Manage cookies",
+      "tagName": "button",
+      "rect": {
+        "x": 756,
+        "y": 8546,
+        "width": 86,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > footer > div > nav > ul > li:nth-of-type(9) > cookie-consent-link > button",
+      "role": "button",
+      "label": "Do not share my personal information",
+      "tagName": "button",
+      "rect": {
+        "x": 858,
+        "y": 8546,
+        "width": 202,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(1)",
+      "role": "a",
+      "label": "elementalsouls",
+      "tagName": "a",
+      "rect": {
+        "x": 377,
+        "y": 1018,
+        "width": 131,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Claude-BugHunter",
+      "tagName": "a",
+      "rect": {
+        "x": 527,
+        "y": 1018,
+        "width": 169,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "You must be signed in to star a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 806,
+        "y": 1019,
+        "width": 121,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#code-tab-1229774092",
+      "role": "a",
+      "label": "Code",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1063,
+        "width": 69,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#issues-tab-1229774092",
+      "role": "a",
+      "label": "Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 422,
+        "y": 1063,
+        "width": 73,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#pull-requests-tab-1229774092",
+      "role": "a",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 495,
+        "y": 1063,
+        "width": 109,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#discussions-tab-1229774092",
+      "role": "a",
+      "label": "Discussions",
+      "tagName": "a",
+      "rect": {
+        "x": 604,
+        "y": 1063,
+        "width": 102,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Topic: bug-bounty",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1182,
+        "width": 87,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Topic: application-security",
+      "tagName": "a",
+      "rect": {
+        "x": 442,
+        "y": 1182,
+        "width": 130,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Topic: web-security",
+      "tagName": "a",
+      "rect": {
+        "x": 573,
+        "y": 1182,
+        "width": 92,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Topic: pentesting",
+      "tagName": "a",
+      "rect": {
+        "x": 666,
+        "y": 1182,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(5)",
+      "role": "a",
+      "label": "Topic: bugbounty",
+      "tagName": "a",
+      "rect": {
+        "x": 747,
+        "y": 1182,
+        "width": 82,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(6)",
+      "role": "a",
+      "label": "Topic: offensive-security",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1214,
+        "width": 118,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(7)",
+      "role": "a",
+      "label": "Topic: ethical-hacking",
+      "tagName": "a",
+      "rect": {
+        "x": 473,
+        "y": 1214,
+        "width": 105,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(8)",
+      "role": "a",
+      "label": "Topic: red-team",
+      "tagName": "a",
+      "rect": {
+        "x": 580,
+        "y": 1214,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(9)",
+      "role": "a",
+      "label": "Topic: bugcrowd",
+      "tagName": "a",
+      "rect": {
+        "x": 653,
+        "y": 1214,
+        "width": 77,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(10)",
+      "role": "a",
+      "label": "Topic: hackerone",
+      "tagName": "a",
+      "rect": {
+        "x": 732,
+        "y": 1214,
+        "width": 78,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(11)",
+      "role": "a",
+      "label": "Topic: security-tools",
+      "tagName": "a",
+      "rect": {
+        "x": 811,
+        "y": 1214,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(12)",
+      "role": "a",
+      "label": "Topic: claude",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1246,
+        "width": 58,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(13)",
+      "role": "a",
+      "label": "Topic: ai-security",
+      "tagName": "a",
+      "rect": {
+        "x": 412,
+        "y": 1246,
+        "width": 78,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(14)",
+      "role": "a",
+      "label": "Topic: anthropic",
+      "tagName": "a",
+      "rect": {
+        "x": 492,
+        "y": 1246,
+        "width": 74,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(15)",
+      "role": "a",
+      "label": "Topic: claude-code",
+      "tagName": "a",
+      "rect": {
+        "x": 568,
+        "y": 1246,
+        "width": 89,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(16)",
+      "role": "a",
+      "label": "Topic: claude-skills",
+      "tagName": "a",
+      "rect": {
+        "x": 658,
+        "y": 1246,
+        "width": 89,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(1)",
+      "role": "a",
+      "label": "obra",
+      "tagName": "a",
+      "rect": {
+        "x": 377,
+        "y": 1412,
+        "width": 41,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(2)",
+      "role": "a",
+      "label": "superpowers",
+      "tagName": "a",
+      "rect": {
+        "x": 436,
+        "y": 1412,
+        "width": 116,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "You must be signed in to star a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 809,
+        "y": 1413,
+        "width": 118,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#code-tab-1073224795",
+      "role": "a",
+      "label": "Code",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1457,
+        "width": 69,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#issues-tab-1073224795",
+      "role": "a",
+      "label": "Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 422,
+        "y": 1457,
+        "width": 73,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#pull-requests-tab-1073224795",
+      "role": "a",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 495,
+        "y": 1457,
+        "width": 109,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Topic: ai",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1534,
+        "width": 31,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Topic: skills",
+      "tagName": "a",
+      "rect": {
+        "x": 386,
+        "y": 1534,
+        "width": 48,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Topic: coding",
+      "tagName": "a",
+      "rect": {
+        "x": 435,
+        "y": 1534,
+        "width": 59,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Topic: superpowers",
+      "tagName": "a",
+      "rect": {
+        "x": 496,
+        "y": 1534,
+        "width": 92,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(5)",
+      "role": "a",
+      "label": "Topic: brainstorming",
+      "tagName": "a",
+      "rect": {
+        "x": 590,
+        "y": 1534,
+        "width": 99,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(6)",
+      "role": "a",
+      "label": "Topic: sdlc",
+      "tagName": "a",
+      "rect": {
+        "x": 690,
+        "y": 1534,
+        "width": 43,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(7)",
+      "role": "a",
+      "label": "Topic: obra",
+      "tagName": "a",
+      "rect": {
+        "x": 735,
+        "y": 1534,
+        "width": 47,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(8)",
+      "role": "a",
+      "label": "Topic: subagent-driven-development",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 1566,
+        "width": 188,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(2) > div > div:nth-of-type(1) > h3 > a",
+      "role": "a",
+      "label": "Copilot vs. raw API access: What are you actually paying for?",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 2076,
+        "width": 547,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > h3 > a",
+      "role": "a",
+      "label": "TypeScript",
+      "tagName": "a",
+      "rect": {
+        "x": 393,
+        "y": 2404,
+        "width": 91,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(1)",
+      "role": "a",
+      "label": "HKUDS",
+      "tagName": "a",
+      "rect": {
+        "x": 377,
+        "y": 2575,
+        "width": 64,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(2)",
+      "role": "a",
+      "label": "CLI-Anything",
+      "tagName": "a",
+      "rect": {
+        "x": 460,
+        "y": 2575,
+        "width": 119,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "You must be signed in to star a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 804,
+        "y": 2576,
+        "width": 123,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#code-tab-1176011916",
+      "role": "a",
+      "label": "Code",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 2620,
+        "width": 69,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#issues-tab-1176011916",
+      "role": "a",
+      "label": "Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 422,
+        "y": 2620,
+        "width": 73,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#pull-requests-tab-1176011916",
+      "role": "a",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 495,
+        "y": 2620,
+        "width": 109,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#discussions-tab-1176011916",
+      "role": "a",
+      "label": "Discussions",
+      "tagName": "a",
+      "rect": {
+        "x": 604,
+        "y": 2620,
+        "width": 102,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > p > a",
+      "role": "a",
+      "label": "https://clianything.cc/",
+      "tagName": "a",
+      "rect": {
+        "x": 745,
+        "y": 2669,
+        "width": 134,
+        "height": 19
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(1)",
+      "role": "a",
+      "label": "jingyaogong",
+      "tagName": "a",
+      "rect": {
+        "x": 377,
+        "y": 2814,
+        "width": 111,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(2)",
+      "role": "a",
+      "label": "minimind",
+      "tagName": "a",
+      "rect": {
+        "x": 507,
+        "y": 2814,
+        "width": 87,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "You must be signed in to star a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 804,
+        "y": 2815,
+        "width": 123,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#code-tab-834369920",
+      "role": "a",
+      "label": "Code",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 2859,
+        "width": 69,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#issues-tab-834369920",
+      "role": "a",
+      "label": "Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 422,
+        "y": 2859,
+        "width": 73,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#pull-requests-tab-834369920",
+      "role": "a",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 495,
+        "y": 2859,
+        "width": 109,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#discussions-tab-834369920",
+      "role": "a",
+      "label": "Discussions",
+      "tagName": "a",
+      "rect": {
+        "x": 604,
+        "y": 2859,
+        "width": 102,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Topic: artificial-intelligence",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 2936,
+        "width": 134,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Topic: large-language-model",
+      "tagName": "a",
+      "rect": {
+        "x": 488,
+        "y": 2936,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(1)",
+      "role": "a",
+      "label": "cursor",
+      "tagName": "a",
+      "rect": {
+        "x": 377,
+        "y": 3102,
+        "width": 55,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(2)",
+      "role": "a",
+      "label": "plugins",
+      "tagName": "a",
+      "rect": {
+        "x": 450,
+        "y": 3102,
+        "width": 67,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(6) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "You must be signed in to star a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 804,
+        "y": 3103,
+        "width": 123,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#code-tab-1140229822",
+      "role": "a",
+      "label": "Code",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 3147,
+        "width": 69,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#issues-tab-1140229822",
+      "role": "a",
+      "label": "Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 422,
+        "y": 3147,
+        "width": 73,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#pull-requests-tab-1140229822",
+      "role": "a",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 495,
+        "y": 3147,
+        "width": 109,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(1)",
+      "role": "a",
+      "label": "firecrawl",
+      "tagName": "a",
+      "rect": {
+        "x": 377,
+        "y": 3616,
+        "width": 74,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > div > div:nth-of-type(1) > h3 > a:nth-of-type(2)",
+      "role": "a",
+      "label": "firecrawl",
+      "tagName": "a",
+      "rect": {
+        "x": 470,
+        "y": 3616,
+        "width": 78,
+        "height": 27
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(1) > div > div:nth-of-type(2) > div > a",
+      "role": "a",
+      "label": "You must be signed in to star a repository",
+      "tagName": "a",
+      "rect": {
+        "x": 808,
+        "y": 3617,
+        "width": 119,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#code-tab-787076358",
+      "role": "a",
+      "label": "Code",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 3661,
+        "width": 69,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#issues-tab-787076358",
+      "role": "a",
+      "label": "Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 422,
+        "y": 3661,
+        "width": 73,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#pull-requests-tab-787076358",
+      "role": "a",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 495,
+        "y": 3661,
+        "width": 109,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#discussions-tab-787076358",
+      "role": "a",
+      "label": "Discussions",
+      "tagName": "a",
+      "rect": {
+        "x": 604,
+        "y": 3661,
+        "width": 102,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Topic: markdown",
+      "tagName": "a",
+      "rect": {
+        "x": 353,
+        "y": 3759,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Topic: crawler",
+      "tagName": "a",
+      "rect": {
+        "x": 434,
+        "y": 3759,
+        "width": 61,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Topic: scraper",
+      "tagName": "a",
+      "rect": {
+        "x": 497,
+        "y": 3759,
+        "width": 62,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(5) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > article:nth-of-type(7) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Topic: ai",
+      "tagName": "a",
+      "rect": {
+        "x": 560,
+        "y": 3759,
+        "width": 31,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

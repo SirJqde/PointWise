@@ -1,0 +1,101 @@
+{
+  "id": "pw_009",
+  "source_name": "the_internet_upload",
+  "url": "https://the-internet.herokuapp.com/upload",
+  "title": "The Internet",
+  "elements": [
+    {
+      "selector": "#file-upload",
+      "role": "input",
+      "label": "",
+      "tagName": "input",
+      "rect": {
+        "x": 156,
+        "y": 234,
+        "width": 968,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "file",
+      "hasFileInput": true
+    },
+    {
+      "selector": "#file-submit",
+      "role": "input",
+      "label": "Upload",
+      "tagName": "input",
+      "rect": {
+        "x": 156,
+        "y": 274,
+        "width": 103,
+        "height": 48
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "submit"
+    },
+    {
+      "selector": "a[aria-label=\"The Internet: home\"]",
+      "role": "a",
+      "label": "The Internet: home",
+      "tagName": "a",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 196,
+        "height": 70
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Skip to content",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": -160,
+        "width": 146,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#page-footer > div > div > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Elemental Selenium",
+      "tagName": "a",
+      "rect": {
+        "x": 565,
+        "y": 810,
+        "width": 123,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#page-footer > div > div > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Sauce Labs",
+      "tagName": "a",
+      "rect": {
+        "x": 719,
+        "y": 810,
+        "width": 71,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

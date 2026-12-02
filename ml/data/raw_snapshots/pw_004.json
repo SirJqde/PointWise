@@ -1,0 +1,1508 @@
+{
+  "id": "pw_004",
+  "source_name": "hacker_news",
+  "url": "https://news.ycombinator.com/",
+  "title": "Hacker News",
+  "elements": [
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > b > a",
+      "role": "a",
+      "label": "Hacker News",
+      "tagName": "a",
+      "rect": {
+        "x": 130,
+        "y": 12,
+        "width": 98,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "new",
+      "tagName": "a",
+      "rect": {
+        "x": 233,
+        "y": 12,
+        "width": 27,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "past",
+      "tagName": "a",
+      "rect": {
+        "x": 276,
+        "y": 12,
+        "width": 29,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(3)",
+      "role": "a",
+      "label": "comments",
+      "tagName": "a",
+      "rect": {
+        "x": 319,
+        "y": 12,
+        "width": 70,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(4)",
+      "role": "a",
+      "label": "ask",
+      "tagName": "a",
+      "rect": {
+        "x": 404,
+        "y": 12,
+        "width": 23,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(5)",
+      "role": "a",
+      "label": "show",
+      "tagName": "a",
+      "rect": {
+        "x": 443,
+        "y": 12,
+        "width": 34,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(6)",
+      "role": "a",
+      "label": "jobs",
+      "tagName": "a",
+      "rect": {
+        "x": 493,
+        "y": 12,
+        "width": 28,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(2) > span > a:nth-of-type(7)",
+      "role": "a",
+      "label": "submit",
+      "tagName": "a",
+      "rect": {
+        "x": 536,
+        "y": 12,
+        "width": 46,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#hnmain > tbody > tr:nth-of-type(1) > td > table > tbody > tr > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "login",
+      "tagName": "a",
+      "rect": {
+        "x": 1139,
+        "y": 12,
+        "width": 32,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0714945 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Advent of Code 2026",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 44,
+        "width": 141,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0714945 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "adventofcode.com",
+      "tagName": "a",
+      "rect": {
+        "x": 288,
+        "y": 46,
+        "width": 98,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "meffmadd",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 61,
+        "width": 48,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "3 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 257,
+        "y": 61,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "221 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 324,
+        "y": 61,
+        "width": 70,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0714812 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 79,
+        "width": 548,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0714812 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "husseinsaleh.com",
+      "tagName": "a",
+      "rect": {
+        "x": 695,
+        "y": 81,
+        "width": 95,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(5) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "itshusseinsaleh",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 96,
+        "width": 71,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(5) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "3 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 280,
+        "y": 96,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(5) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "104 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 347,
+        "y": 96,
+        "width": 70,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0715275 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Micromorts – visualizing your chances of dying doing everyday activities",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 114,
+        "width": 485,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0715275 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "hugo0.com",
+      "tagName": "a",
+      "rect": {
+        "x": 632,
+        "y": 116,
+        "width": 60,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(8) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "montenegrohugo",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 131,
+        "width": 80,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(8) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "2 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 289,
+        "y": 131,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(8) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "63 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 356,
+        "y": 131,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0716305 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Cryptopocalypse",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 149,
+        "width": 111,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0716305 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "argmin.net",
+      "tagName": "a",
+      "rect": {
+        "x": 258,
+        "y": 151,
+        "width": 59,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(11) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "_delirium",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 166,
+        "width": 44,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(11) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "1 hour ago",
+      "tagName": "a",
+      "rect": {
+        "x": 247,
+        "y": 166,
+        "width": 51,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(11) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "4 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 309,
+        "y": 166,
+        "width": 58,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0713342 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Goals don't work. Rely on your values",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 184,
+        "width": 254,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0713342 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "adam.ci",
+      "tagName": "a",
+      "rect": {
+        "x": 401,
+        "y": 186,
+        "width": 42,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(14) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "adamci",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 201,
+        "width": 34,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(14) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "5 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 243,
+        "y": 201,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(14) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "88 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 310,
+        "y": 201,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0713581 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Show HN: A GUI for polishing the text your coding agent writes",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 219,
+        "width": 427,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0713581 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "raine.dev",
+      "tagName": "a",
+      "rect": {
+        "x": 574,
+        "y": 221,
+        "width": 50,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(17) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "rane",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 236,
+        "width": 21,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(17) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "5 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 230,
+        "y": 236,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(17) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "59 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 297,
+        "y": 236,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0681678 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Roald Dahl's contribution to neurosurgery: the Wade-Dahl-Till shunt",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 254,
+        "width": 456,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0681678 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "nih.gov",
+      "tagName": "a",
+      "rect": {
+        "x": 604,
+        "y": 256,
+        "width": 40,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(20) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "thunderbong",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 271,
+        "width": 60,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(20) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "4 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 263,
+        "y": 271,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(20) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "9 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 330,
+        "y": 271,
+        "width": 58,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0712373 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Bob's Company",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 289,
+        "width": 104,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0712373 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "pocoo.org",
+      "tagName": "a",
+      "rect": {
+        "x": 251,
+        "y": 291,
+        "width": 53,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(23) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "BerislavLopac",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 306,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(23) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "8 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 273,
+        "y": 306,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(23) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "230 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 340,
+        "y": 306,
+        "width": 70,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0707834 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 324,
+        "width": 445,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0707834 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "cirg.org",
+      "tagName": "a",
+      "rect": {
+        "x": 592,
+        "y": 326,
+        "width": 41,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(26) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "nwcs",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 341,
+        "width": 23,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(26) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "17 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 233,
+        "y": 341,
+        "width": 62,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(26) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "407 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 305,
+        "y": 341,
+        "width": 70,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0707866 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 359,
+        "width": 363,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0707866 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "mediaplaynews.com",
+      "tagName": "a",
+      "rect": {
+        "x": 510,
+        "y": 361,
+        "width": 109,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(29) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "kartik147",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 376,
+        "width": 45,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(29) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "17 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 254,
+        "y": 376,
+        "width": 62,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(29) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "463 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 327,
+        "y": 376,
+        "width": 70,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0699056 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Nuclear magnetic resonance on a single atom with a local probe",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 394,
+        "width": 430,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0699056 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "nature.com",
+      "tagName": "a",
+      "rect": {
+        "x": 577,
+        "y": 396,
+        "width": 61,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(32) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Cilan798",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 411,
+        "width": 41,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(32) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "4 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 244,
+        "y": 411,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(32) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "4 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 311,
+        "y": 411,
+        "width": 58,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0710127 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Cause of FAA systems failure that grounded flights identified, contractor says",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 429,
+        "width": 518,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0710127 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "local3news.com",
+      "tagName": "a",
+      "rect": {
+        "x": 666,
+        "y": 431,
+        "width": 85,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(35) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "firesteelrain",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 446,
+        "width": 55,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(35) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "9 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 259,
+        "y": 446,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(35) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "61 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 326,
+        "y": 446,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0713737 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Baggins End",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 464,
+        "width": 83,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0713737 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "bagginsend.net",
+      "tagName": "a",
+      "rect": {
+        "x": 230,
+        "y": 466,
+        "width": 82,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(38) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "tosh",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 481,
+        "width": 20,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(38) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "5 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 224,
+        "y": 481,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(38) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "25 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 290,
+        "y": 481,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0712143 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "C++ Needs to Catch Up",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 499,
+        "width": 160,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0712143 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "vinniefalco.com",
+      "tagName": "a",
+      "rect": {
+        "x": 308,
+        "y": 501,
+        "width": 83,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(41) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "simonask",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 516,
+        "width": 44,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(41) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "8 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 253,
+        "y": 516,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(41) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "170 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 320,
+        "y": 516,
+        "width": 70,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0716586 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Why is pop culture dying?",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 534,
+        "width": 174,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0716586 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "worksinprogress.co",
+      "tagName": "a",
+      "rect": {
+        "x": 321,
+        "y": 536,
+        "width": 104,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(44) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Michelangelo11",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 551,
+        "width": 72,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(44) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "55 minutes ago",
+      "tagName": "a",
+      "rect": {
+        "x": 276,
+        "y": 551,
+        "width": 73,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(44) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "39 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 360,
+        "y": 551,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0685007 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Chez from a Clojurian perspective",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 569,
+        "width": 227,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0685007 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "get-aksh.com",
+      "tagName": "a",
+      "rect": {
+        "x": 375,
+        "y": 571,
+        "width": 73,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(47) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "pushpankar",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 586,
+        "width": 55,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(47) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "8 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 258,
+        "y": 586,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(47) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "42 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 325,
+        "y": 586,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0680403 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "'Big fat lady' hawk who ate too many chickens to fly soars free once again",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 604,
+        "width": 498,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0680403 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "cbc.ca",
+      "tagName": "a",
+      "rect": {
+        "x": 646,
+        "y": 606,
+        "width": 34,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(50) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "randycupertino",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 621,
+        "width": 71,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(50) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "7 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 280,
+        "y": 621,
+        "width": 56,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(50) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "37 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 347,
+        "y": 621,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0710269 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 639,
+        "width": 475,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0710269 > td:nth-of-type(3) > span > span > a",
+      "role": "a",
+      "label": "cloudflare.com",
+      "tagName": "a",
+      "rect": {
+        "x": 623,
+        "y": 641,
+        "width": 79,
+        "height": 13
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(53) > td:nth-of-type(2) > span > a:nth-of-type(1)",
+      "role": "a",
+      "label": "reddmachine",
+      "tagName": "a",
+      "rect": {
+        "x": 206,
+        "y": 656,
+        "width": 61,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(53) > td:nth-of-type(2) > span > span:nth-of-type(2) > a",
+      "role": "a",
+      "label": "13 hours ago",
+      "tagName": "a",
+      "rect": {
+        "x": 270,
+        "y": 656,
+        "width": 62,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#bigbox > td > table > tbody > tr:nth-of-type(53) > td:nth-of-type(2) > span > a:nth-of-type(2)",
+      "role": "a",
+      "label": "52 comments",
+      "tagName": "a",
+      "rect": {
+        "x": 343,
+        "y": 656,
+        "width": 64,
+        "height": 11
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#\\35 0709211 > td:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Red heads are linked to a mutation that makes them resistant to anesthesia (2024",
+      "tagName": "a",
+      "rect": {
+        "x": 139,
+        "y": 674,
+        "width": 563,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    }
+  ]
+}

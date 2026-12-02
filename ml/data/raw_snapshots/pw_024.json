@@ -1,0 +1,1513 @@
+{
+  "id": "pw_024",
+  "source_name": "wikipedia_help_contents",
+  "url": "https://en.wikipedia.org/wiki/Help:Contents",
+  "title": "Help:Contents - Wikipedia",
+  "elements": [
+    {
+      "selector": "a[href=\"#bodyContent\"]",
+      "role": "link",
+      "label": "Jump to content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#vector-main-menu-dropdown-checkbox",
+      "role": "button",
+      "label": "Main menu",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "checkbox"
+    },
+    {
+      "selector": "button:nth-of-type(3)",
+      "role": "button",
+      "label": "Move Main menu to sidebar",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(4)",
+      "role": "button",
+      "label": "Hide Main menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 112,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Main_Page\"]",
+      "role": "link",
+      "label": "Visit the main page [z]",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Wikipedia:Contents\"]",
+      "role": "link",
+      "label": "Guides to browsing Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Portal:Current_events\"]",
+      "role": "link",
+      "label": "Articles related to current events",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 272,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Special:Random\"]",
+      "role": "link",
+      "label": "Visit a randomly selected article [x]",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Wikipedia:About\"]",
+      "role": "link",
+      "label": "Learn about Wikipedia and how it works",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"//en.wikipedia.org/wiki/Wikipedia:Contact_us\"]",
+      "role": "link",
+      "label": "How to contact Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Help:Contents\"]",
+      "role": "link",
+      "label": "Guidance on how to use and edit Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Help:Introduction\"]",
+      "role": "link",
+      "label": "Learn how to edit Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Wikipedia:Community_portal\"]",
+      "role": "link",
+      "label": "The hub for editors",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Special:RecentChanges\"]",
+      "role": "link",
+      "label": "A list of recent changes to Wikipedia [r]",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Wikipedia:File_upload_wizard\"]",
+      "role": "link",
+      "label": "Add images or other media for use on Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Special:SpecialPages\"]",
+      "role": "link",
+      "label": "A list of all special pages [q]",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/wiki/Special:Search\"]",
+      "role": "link",
+      "label": "Search Wikipedia [f]",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#searchInput",
+      "role": "input",
+      "label": "Search Wikipedia",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "search"
+    },
+    {
+      "selector": "button:nth-of-type(21)",
+      "role": "button",
+      "label": "Search",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#vector-appearance-dropdown-checkbox",
+      "role": "button",
+      "label": "Appearance",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "checkbox"
+    },
+    {
+      "selector": "a[href=\"https://donate.wikimedia.org/?wmf_source=donate&wmf_medium=sidebar&wmf_campaign=en.wikipedia.org&uselang=en\"]",
+      "role": "link",
+      "label": "Donate",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/w/index.php?title=Special:CreateAccount&returnto=Help%3AContents\"]",
+      "role": "link",
+      "label": "You are encouraged to create an account and log in; however, it is not mandatory",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/w/index.php?title=Special:UserLogin&returnto=Help%3AContents\"]",
+      "role": "link",
+      "label": "You're encouraged to log in; however, it's not mandatory. [o]",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#vector-user-links-dropdown-checkbox",
+      "role": "button",
+      "label": "Personal tools",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "checkbox"
+    },
+    {
+      "selector": "#p-lang-btn-checkbox",
+      "role": "button",
+      "label": "192 languages",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "checkbox"
+    },
+    {
+      "selector": "a[href=\"https://ace.wikipedia.org/wiki/Beunantu:Aso%C3%AB\"]",
+      "role": "link",
+      "label": "Beunantu:Aso\u00eb \u2013 Acehnese",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://af.wikipedia.org/wiki/Wikipedia:Hulp\"]",
+      "role": "link",
+      "label": "Wikipedia:Hulp \u2013 Afrikaans",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://als.wikipedia.org/wiki/Wikipedia:Hilfe\"]",
+      "role": "link",
+      "label": "Wikipedia:Hilfe \u2013 Alemannic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://am.wikipedia.org/wiki/%E1%8A%A5%E1%88%AD%E1%8B%B3%E1%89%B3:%E1%8B%AD%E1%8B%9E%E1%89%B3\"]",
+      "role": "link",
+      "label": "\u12a5\u122d\u12f3\u1273:\u12ed\u12de\u1273 \u2013 Amharic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://an.wikipedia.org/wiki/Wikipedia:Aduya\"]",
+      "role": "link",
+      "label": "Wikipedia:Aduya \u2013 Aragonese",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ang.wikipedia.org/wiki/Help:Inno%C3%BE\"]",
+      "role": "link",
+      "label": "Help:Inno\u00fe \u2013 Old English",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://anp.wikipedia.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%BF%E0%A4%AA%E0%A5%80%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A4%BE:%E0%A4%AE%E0%A4%A6%E0%A4%A6\"]",
+      "role": "link",
+      "label": "\u0935\u093f\u0915\u093f\u092a\u0940\u0921\u093f\u092f\u093e:\u092e\u0926\u0926 \u2013 Angika",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9:%D9%85%D8%AD%D8%AA%D9%88%D9%8A%D8%A7%D8%AA\"]",
+      "role": "link",
+      "label": "\u0645\u0633\u0627\u0639\u062f\u0629:\u0645\u062d\u062a\u0648\u064a\u0627\u062a \u2013 Arabic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://arc.wikipedia.org/wiki/%DC%A5%DC%98%DC%95%DC%AA%DC%A2%DC%90:%DC%9A%DC%92%DC%9D%DC%AB%DC%AC%CC%88%DC%90\"]",
+      "role": "link",
+      "label": "\u0725\u0718\u0715\u072a\u0722\u0710:\u071a\u0712\u071d\u072b\u072c\u0308\u0710 \u2013 Aramaic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ary.wikipedia.org/wiki/%D9%85%D8%B9%D8%A7%D9%88%D9%86%D8%A9:%D8%B5%D9%81%D8%AD%D8%A9_%D9%84%D9%85%D8%B9%D8%A7%D9%88%D9%86%D8%A9\"]",
+      "role": "link",
+      "label": "\u0645\u0639\u0627\u0648\u0646\u0629:\u0635\u0641\u062d\u0629 \u0644\u0645\u0639\u0627\u0648\u0646\u0629 \u2013 Moroccan Arabic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://arz.wikipedia.org/wiki/%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9:%D9%85%D8%AD%D8%AA%D9%88%D9%8A%D8%A7%D8%AA\"]",
+      "role": "link",
+      "label": "\u0645\u0633\u0627\u0639\u062f\u0629:\u0645\u062d\u062a\u0648\u064a\u0627\u062a \u2013 Egyptian Arabic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ast.wikipedia.org/wiki/Ayuda:Conten%C3%ADos\"]",
+      "role": "link",
+      "label": "Ayuda:Conten\u00edos \u2013 Asturian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://av.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%91%D0%B0%D1%8F%D0%BD\"]",
+      "role": "link",
+      "label": "\u0412\u0438\u043a\u0438\u043f\u0435\u0434\u0438\u044f:\u0411\u0430\u044f\u043d \u2013 Avaric",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ay.wikipedia.org/wiki/Ayuda:Contents\"]",
+      "role": "link",
+      "label": "Ayuda:Contents \u2013 Aymara",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://az.wikipedia.org/wiki/K%C3%B6m%C9%99k:M%C3%BCnd%C9%99ricat\"]",
+      "role": "link",
+      "label": "K\u00f6m\u0259k:M\u00fcnd\u0259ricat \u2013 Azerbaijani",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://azb.wikipedia.org/wiki/%DA%A9%D8%A4%D9%85%DA%A9:%D8%A7%DB%8C%DA%86%DB%8C%D9%86%D8%AF%D9%87%E2%80%8C%DA%A9%DB%8C%D9%84%D8%B1\"]",
+      "role": "link",
+      "label": "\u06a9\u0624\u0645\u06a9:\u0627\u06cc\u0686\u06cc\u0646\u062f\u0647\u200c\u06a9\u06cc\u0644\u0631 \u2013 South Azerbaijani",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ba.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%91%D0%B5%D0%BB%D0%B5%D1%88%D0%BC%D3%99\"]",
+      "role": "link",
+      "label": "\u0412\u0438\u043a\u0438\u043f\u0435\u0434\u0438\u044f:\u0411\u0435\u043b\u0435\u0448\u043c\u04d9 \u2013 Bashkir",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bar.wikipedia.org/wiki/Huif:Hilfe\"]",
+      "role": "link",
+      "label": "Huif:Hilfe \u2013 Bavarian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bat-smg.wikipedia.org/wiki/Pagelba:Tor%C4%97n%C4%ABs\"]",
+      "role": "link",
+      "label": "Pagelba:Tor\u0117n\u012bs \u2013 Samogitian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://be-tarask.wikipedia.org/wiki/%D0%94%D0%B0%D0%BF%D0%B0%D0%BC%D0%BE%D0%B3%D0%B0:%D0%97%D1%8C%D0%BC%D0%B5%D1%81%D1%82\"]",
+      "role": "link",
+      "label": "\u0414\u0430\u043f\u0430\u043c\u043e\u0433\u0430:\u0417\u044c\u043c\u0435\u0441\u0442 \u2013 Belarusian (Tara\u0161kievica orthography)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://be.wikipedia.org/wiki/%D0%92%D1%96%D0%BA%D1%96%D0%BF%D0%B5%D0%B4%D1%8B%D1%8F:%D0%94%D0%B0%D0%B2%D0%B5%D0%B4%D0%BA%D0%B0\"]",
+      "role": "link",
+      "label": "\u0412\u0456\u043a\u0456\u043f\u0435\u0434\u044b\u044f:\u0414\u0430\u0432\u0435\u0434\u043a\u0430 \u2013 Belarusian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bh.wikipedia.org/wiki/%E0%A4%AE%E0%A4%A6%E0%A4%A6:%E0%A4%AC%E0%A4%BF%E0%A4%B8%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80\"]",
+      "role": "link",
+      "label": "\u092e\u0926\u0926:\u092c\u093f\u0938\u092f\u0938\u0942\u091a\u0940 \u2013 Bhojpuri",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bi.wikipedia.org/wiki/Help:Contents\"]",
+      "role": "link",
+      "label": "Help:Contents \u2013 Bislama",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bjn.wikipedia.org/wiki/Patulung:Isi\"]",
+      "role": "link",
+      "label": "Patulung:Isi \u2013 Banjar",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://blk.wikipedia.org/wiki/%E1%80%85%E1%80%BD%E1%80%B2%E1%80%B8%E1%80%80%E1%80%99%E1%80%BA%E1%80%B8%E1%80%80%E1%80%AD%E1%80%AF:Contents\"]",
+      "role": "link",
+      "label": "\u1005\u103d\u1032\u1038\u1000\u1019\u103a\u1038\u1000\u102d\u102f:Contents \u2013 Pa'O",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF:%E0%A6%B8%E0%A7%82%E0%A6%9A%E0%A7%80\"]",
+      "role": "link",
+      "label": "\u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af:\u09b8\u09c2\u099a\u09c0 \u2013 Bangla",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bo.wikipedia.org/wiki/%E0%BD%A2%E0%BD%98%E0%BC%8B%E0%BD%A0%E0%BD%91%E0%BD%BA%E0%BD%82%E0%BD%A6%E0%BC%8D:%E0%BD%A2%E0%BE%92%E0%BE%B1%E0%BD%93%E0%BC%8B%E0%BD%A3%E0%BE%A1%E0%BD%93%E0%BC%8B%E0%BD%91%E0%BE%AD%E0%BD%BC%E0%BD%82%E0%BD%A6%E0%BC%8B%E0%BD%A0%E0%BD%91%E0%BE%B2%E0%BD%B2%E0%BC%8D\"]",
+      "role": "link",
+      "label": "\u0f62\u0f58\u0f0b\u0f60\u0f51\u0f7a\u0f42\u0f66\u0f0d:\u0f62\u0f92\u0fb1\u0f53\u0f0b\u0f63\u0fa1\u0f53\u0f0b\u0f51\u0fad\u0f7c\u0f42\u0f66\u0f0b\u0f60\u0f51\u0fb2\u0f72\u0f0d \u2013 Tibetan",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://br.wikipedia.org/wiki/Wikipedia:Skoazell\"]",
+      "role": "link",
+      "label": "Wikipedia:Skoazell \u2013 Breton",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://bs.wikipedia.org/wiki/Pomo%C4%87:Sadr%C5%BEaj\"]",
+      "role": "link",
+      "label": "Pomo\u0107:Sadr\u017eaj \u2013 Bosnian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ca.wikipedia.org/wiki/Viquip%C3%A8dia:Ajuda\"]",
+      "role": "link",
+      "label": "Viquip\u00e8dia:Ajuda \u2013 Catalan",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://cdo.wikipedia.org/wiki/%E5%B9%AB%E5%8A%A9:M%C5%ADk-li%C5%8Fh\"]",
+      "role": "link",
+      "label": "\u5e6b\u52a9:M\u016dk-li\u014fh \u2013 Mindong",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ce.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8:%D0%93%D3%80%D0%BE\"]",
+      "role": "link",
+      "label": "\u0412\u0438\u043a\u0438\u043f\u0435\u0434\u0438:\u0413\u04c0\u043e \u2013 Chechen",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ceb.wikipedia.org/wiki/Tabang:Mga_sulod\"]",
+      "role": "link",
+      "label": "Tabang:Mga sulod \u2013 Cebuano",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://chy.wikipedia.org/wiki/Help:Contents\"]",
+      "role": "link",
+      "label": "Help:Contents \u2013 Cheyenne",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ckb.wikipedia.org/wiki/%DB%8C%D8%A7%D8%B1%D9%85%DB%95%D8%AA%DB%8C:%D9%86%D8%A7%D9%88%DB%95%D8%B1%DB%86%DA%A9\"]",
+      "role": "link",
+      "label": "\u06cc\u0627\u0631\u0645\u06d5\u062a\u06cc:\u0646\u0627\u0648\u06d5\u0631\u06c6\u06a9 \u2013 Central Kurdish",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 264,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://crh.wikipedia.org/wiki/Yard%C4%B1m:M%C3%BCnderice\"]",
+      "role": "link",
+      "label": "Yard\u0131m:M\u00fcnderice \u2013 Crimean Tatar",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://cs.wikipedia.org/wiki/N%C3%A1pov%C4%9Bda:Obsah\"]",
+      "role": "link",
+      "label": "N\u00e1pov\u011bda:Obsah \u2013 Czech",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://cu.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C:%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D0%BD%D1%8A_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D1%8A\"]",
+      "role": "link",
+      "label": "\u041f\u043e\u043c\u043e\u0449\u044c:\u041f\u043e\u043c\u043e\u0449\u044c\u043d\u044a \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u044a \u2013 Church Slavic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://cv.wikipedia.org/wiki/%D0%9F%D1%83%D0%BB%C4%83%D1%88%D1%83:%D0%A2%D1%83%D0%BF%D0%BC%D0%B0%D0%BB%D0%BB%D0%B8\"]",
+      "role": "link",
+      "label": "\u041f\u0443\u043b\u0103\u0448\u0443:\u0422\u0443\u043f\u043c\u0430\u043b\u043b\u0438 \u2013 Chuvash",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://cy.wikipedia.org/wiki/Wicipedia:Cymorth\"]",
+      "role": "link",
+      "label": "Wicipedia:Cymorth \u2013 Welsh",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://da.wikipedia.org/wiki/Hj%C3%A6lp:Forside\"]",
+      "role": "link",
+      "label": "Hj\u00e6lp:Forside \u2013 Danish",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://de.wikipedia.org/wiki/Hilfe:%C3%9Cbersicht\"]",
+      "role": "link",
+      "label": "Hilfe:\u00dcbersicht \u2013 German",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://diq.wikipedia.org/wiki/Pe%C5%9Fti:Contents\"]",
+      "role": "link",
+      "label": "Pe\u015fti:Contents \u2013 Dimli",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://dsb.wikipedia.org/wiki/Pomoc:Pomoc\"]",
+      "role": "link",
+      "label": "Pomoc:Pomoc \u2013 Lower Sorbian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://dty.wikipedia.org/wiki/%E0%A4%AE%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%A4:%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE\"]",
+      "role": "link",
+      "label": "\u092e\u0926\u094d\u0926\u0924:\u0938\u0939\u093e\u092f\u0924\u093e \u2013 Doteli",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://dz.wikipedia.org/wiki/Help:%E0%BD%93%E0%BD%84%E0%BC%8B%E0%BD%91%E0%BD%BC%E0%BD%93%E0%BC%8D\"]",
+      "role": "link",
+      "label": "Help:\u0f53\u0f44\u0f0b\u0f51\u0f7c\u0f53\u0f0d \u2013 Dzongkha",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2260,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://el.wikipedia.org/wiki/%CE%92%CE%B9%CE%BA%CE%B9%CF%80%CE%B1%CE%AF%CE%B4%CE%B5%CE%B9%CE%B1:%CE%92%CE%BF%CE%AE%CE%B8%CE%B5%CE%B9%CE%B1\"]",
+      "role": "link",
+      "label": "\u0392\u03b9\u03ba\u03b9\u03c0\u03b1\u03af\u03b4\u03b5\u03b9\u03b1:\u0392\u03bf\u03ae\u03b8\u03b5\u03b9\u03b1 \u2013 Greek",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2292,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://eo.wikipedia.org/wiki/Helpo:Enhavo\"]",
+      "role": "link",
+      "label": "Helpo:Enhavo \u2013 Esperanto",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2324,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://es.wikipedia.org/wiki/Ayuda:Contenidos\"]",
+      "role": "link",
+      "label": "Ayuda:Contenidos \u2013 Spanish",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2356,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://et.wikipedia.org/wiki/Juhend:Sisukord\"]",
+      "role": "link",
+      "label": "Juhend:Sisukord \u2013 Estonian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2388,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://eu.wikipedia.org/wiki/Laguntza:Sarrera\"]",
+      "role": "link",
+      "label": "Laguntza:Sarrera \u2013 Basque",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2420,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://fa.wikipedia.org/wiki/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7:%D9%81%D9%87%D8%B1%D8%B3%D8%AA\"]",
+      "role": "link",
+      "label": "\u0631\u0627\u0647\u0646\u0645\u0627:\u0641\u0647\u0631\u0633\u062a \u2013 Persian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2452,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://fi.wikipedia.org/wiki/Ohje:Sis%C3%A4llys\"]",
+      "role": "link",
+      "label": "Ohje:Sis\u00e4llys \u2013 Finnish",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2484,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://fiu-vro.wikipedia.org/wiki/Oppus:Abi\"]",
+      "role": "link",
+      "label": "Oppus:Abi \u2013 V\u00f5ro",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2516,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://fo.wikipedia.org/wiki/Hj%C3%A1lp:Innihald\"]",
+      "role": "link",
+      "label": "Hj\u00e1lp:Innihald \u2013 Faroese",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2548,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://fr.wikipedia.org/wiki/Aide:Accueil\"]",
+      "role": "link",
+      "label": "Aide:Accueil \u2013 French",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2580,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://fy.wikipedia.org/wiki/Wikipedy:Help\"]",
+      "role": "link",
+      "label": "Wikipedy:Help \u2013 Western Frisian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2612,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ga.wikipedia.org/wiki/Vicip%C3%A9id:Cabhair\"]",
+      "role": "link",
+      "label": "Vicip\u00e9id:Cabhair \u2013 Irish",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2644,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://gd.wikipedia.org/wiki/Cobhair:Susbaint\"]",
+      "role": "link",
+      "label": "Cobhair:Susbaint \u2013 Scottish Gaelic",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2676,
+        "width": 272,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://gl.wikipedia.org/wiki/Wikipedia:Axuda\"]",
+      "role": "link",
+      "label": "Wikipedia:Axuda \u2013 Galician",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2708,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://gn.wikipedia.org/wiki/Pytyv%C3%B5:Pytyv%C3%B5h%C3%A1ra\"]",
+      "role": "link",
+      "label": "Pytyv\u00f5:Pytyv\u00f5h\u00e1ra \u2013 Guarani",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2740,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://gor.wikipedia.org/wiki/Wubodu:Tuwango\"]",
+      "role": "link",
+      "label": "Wubodu:Tuwango \u2013 Gorontalo",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2772,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%A6%E0%AA%A6:%E0%AA%B8%E0%AB%82%E0%AA%9A%E0%AA%BF\"]",
+      "role": "link",
+      "label": "\u0aae\u0aa6\u0aa6:\u0ab8\u0ac2\u0a9a\u0abf \u2013 Gujarati",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2804,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ha.wikipedia.org/wiki/Taimako:Bayanai\"]",
+      "role": "link",
+      "label": "Taimako:Bayanai \u2013 Hausa",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2836,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://hak.wikipedia.org/wiki/%E8%AA%AA%E6%98%8E:%E7%9B%AE%E9%8C%84\"]",
+      "role": "link",
+      "label": "\u8aaa\u660e:\u76ee\u9304 \u2013 Hakka Chinese",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2868,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://he.wikipedia.org/wiki/%D7%A2%D7%96%D7%A8%D7%94:%D7%AA%D7%A4%D7%A8%D7%99%D7%98_%D7%A8%D7%90%D7%A9%D7%99\"]",
+      "role": "link",
+      "label": "\u05e2\u05d6\u05e8\u05d4:\u05ea\u05e4\u05e8\u05d9\u05d8 \u05e8\u05d0\u05e9\u05d9 \u2013 Hebrew",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2900,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://hi.wikipedia.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%BF%E0%A4%AA%E0%A5%80%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A4%BE:%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE\"]",
+      "role": "link",
+      "label": "\u0935\u093f\u0915\u093f\u092a\u0940\u0921\u093f\u092f\u093e:\u0938\u0939\u093e\u092f\u0924\u093e \u2013 Hindi",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2932,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://hr.wikipedia.org/wiki/Pomo%C4%87:Sadr%C5%BEaj\"]",
+      "role": "link",
+      "label": "Pomo\u0107:Sadr\u017eaj \u2013 Croatian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2964,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://hsb.wikipedia.org/wiki/Wikipedija:Pomoc\"]",
+      "role": "link",
+      "label": "Wikipedija:Pomoc \u2013 Upper Sorbian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2996,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ht.wikipedia.org/wiki/%C3%88d:Ak%C3%A8y\"]",
+      "role": "link",
+      "label": "\u00c8d:Ak\u00e8y \u2013 Haitian Creole",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3028,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://hu.wikipedia.org/wiki/Wikip%C3%A9dia:Seg%C3%ADts%C3%A9g\"]",
+      "role": "link",
+      "label": "Wikip\u00e9dia:Seg\u00edts\u00e9g \u2013 Hungarian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3060,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://hy.wikipedia.org/wiki/%D5%95%D5%A3%D5%B6%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6:%D4%B3%D5%AC%D5%AD%D5%A1%D6%81%D5%A1%D5%B6%D5%AF\"]",
+      "role": "link",
+      "label": "\u0555\u0563\u0576\u0578\u0582\u0569\u0575\u0578\u0582\u0576:\u0533\u056c\u056d\u0561\u0581\u0561\u0576\u056f \u2013 Armenian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3092,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ia.wikipedia.org/wiki/Wikipedia:Adjuta\"]",
+      "role": "link",
+      "label": "Wikipedia:Adjuta \u2013 Interlingua",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3124,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://id.wikipedia.org/wiki/Bantuan:Isi\"]",
+      "role": "link",
+      "label": "Bantuan:Isi \u2013 Indonesian",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3156,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ie.wikipedia.org/wiki/Auxilie:Auxilie\"]",
+      "role": "link",
+      "label": "Auxilie:Auxilie \u2013 Interlingue",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3188,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

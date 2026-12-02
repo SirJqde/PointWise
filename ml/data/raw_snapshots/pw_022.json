@@ -1,0 +1,1508 @@
+{
+  "id": "pw_022",
+  "source_name": "github_docs_actions",
+  "url": "https://docs.github.com/en/actions",
+  "title": "GitHub Actions documentation - GitHub Docs",
+  "elements": [
+    {
+      "selector": "a[href=\"#main-content\"]",
+      "role": "link",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en\"]",
+      "role": "link",
+      "label": "Github Home",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(5)",
+      "role": "button",
+      "label": "Search or ask Copilot",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(6)",
+      "role": "button",
+      "label": "Menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions\"]",
+      "role": "link",
+      "label": "GitHub Actions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_6cqn76H1_",
+      "role": "button",
+      "label": "Get started",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 88,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/get-started/quickstart\"]",
+      "role": "link",
+      "label": "Quickstart",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/get-started/understand-github-actions\"]",
+      "role": "link",
+      "label": "Understand GitHub Actions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/get-started/continuous-integration\"]",
+      "role": "link",
+      "label": "Continuous integration",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/get-started/continuous-deployment\"]",
+      "role": "link",
+      "label": "Continuous deployment",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/get-started/actions-vs-apps\"]",
+      "role": "link",
+      "label": "Actions vs Apps",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_acqn76H1_",
+      "role": "button",
+      "label": "Concepts",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 64,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1tacqn76H1_",
+      "role": "button",
+      "label": "Workflows and actions",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/workflows\"]",
+      "role": "link",
+      "label": "Workflows",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/variables\"]",
+      "role": "link",
+      "label": "Variables",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/contexts\"]",
+      "role": "link",
+      "label": "Contexts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/expressions\"]",
+      "role": "link",
+      "label": "Expressions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations\"]",
+      "role": "link",
+      "label": "Reusing workflow configurations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/custom-actions\"]",
+      "role": "link",
+      "label": "Custom actions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/deployment-environments\"]",
+      "role": "link",
+      "label": "Deployment environments",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/concurrency\"]",
+      "role": "link",
+      "label": "Concurrency",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/workflow-artifacts\"]",
+      "role": "link",
+      "label": "Workflow artifacts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/dependency-caching\"]",
+      "role": "link",
+      "label": "Dependency caching",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs\"]",
+      "role": "link",
+      "label": "Notifications for workflow runs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2tacqn76H1_",
+      "role": "button",
+      "label": "Runners",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/github-hosted-runners\"]",
+      "role": "link",
+      "label": "GitHub-hosted runners",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/larger-runners\"]",
+      "role": "link",
+      "label": "Larger runners",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/self-hosted-runners\"]",
+      "role": "link",
+      "label": "Self-hosted runners",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/private-networking\"]",
+      "role": "link",
+      "label": "Private networking",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/runner-groups\"]",
+      "role": "link",
+      "label": "Runner groups",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/runner-scale-sets\"]",
+      "role": "link",
+      "label": "Runner scale sets",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/actions-runner-controller\"]",
+      "role": "link",
+      "label": "Actions Runner Controller",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/runners/support-for-arc\"]",
+      "role": "link",
+      "label": "Support for ARC",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_3tacqn76H1_",
+      "role": "button",
+      "label": "Security",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 64,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/secrets\"]",
+      "role": "link",
+      "label": "Secrets",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/github_token\"]",
+      "role": "link",
+      "label": "GITHUB_TOKEN",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/openid-connect\"]",
+      "role": "link",
+      "label": "OpenID Connect",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/artifact-attestations\"]",
+      "role": "link",
+      "label": "Artifact attestations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/script-injections\"]",
+      "role": "link",
+      "label": "Script injections",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/workflow-dependency-lockfiles\"]",
+      "role": "link",
+      "label": "Dependency lockfiles",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/compromised-runners\"]",
+      "role": "link",
+      "label": "Compromised runners",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/security/kubernetes-admissions-controller\"]",
+      "role": "link",
+      "label": "Kubernetes admissions controller",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/metrics\"]",
+      "role": "link",
+      "label": "Metrics",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/billing-and-usage\"]",
+      "role": "link",
+      "label": "Billing and usage",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 136,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/concepts/about-actions-policies\"]",
+      "role": "link",
+      "label": "Policies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_ecqn76H1_",
+      "role": "button",
+      "label": "How-tos",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1tecqn76H1_",
+      "role": "button",
+      "label": "Write workflows",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 120,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/use-workflow-templates\"]",
+      "role": "link",
+      "label": "Use workflow templates",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1ehtecqn76H1_",
+      "role": "button",
+      "label": "Choose when workflows run",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow\"]",
+      "role": "link",
+      "label": "Trigger a workflow",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions\"]",
+      "role": "link",
+      "label": "Control jobs with conditions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency\"]",
+      "role": "link",
+      "label": "Control workflow concurrency",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1uhtecqn76H1_",
+      "role": "button",
+      "label": "Choose where workflows run",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 208,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job\"]",
+      "role": "link",
+      "label": "Choose the runner for a job",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-where-workflows-run/run-jobs-in-a-container\"]",
+      "role": "link",
+      "label": "Run jobs in a container",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2ehtecqn76H1_",
+      "role": "button",
+      "label": "Choose what workflows do",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 192,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs\"]",
+      "role": "link",
+      "label": "Use jobs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions\"]",
+      "role": "link",
+      "label": "Find and customize actions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli\"]",
+      "role": "link",
+      "label": "Use GitHub CLI",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/add-scripts\"]",
+      "role": "link",
+      "label": "Add scripts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets\"]",
+      "role": "link",
+      "label": "Use secrets",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables\"]",
+      "role": "link",
+      "label": "Use variables",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs\"]",
+      "role": "link",
+      "label": "Pass job outputs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/set-default-values-for-jobs\"]",
+      "role": "link",
+      "label": "Set default values for jobs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/deploy-to-environment\"]",
+      "role": "link",
+      "label": "Deploy to environment",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations\"]",
+      "role": "link",
+      "label": "Run job variations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_2tecqn76H1_",
+      "role": "button",
+      "label": "Reuse automations",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 136,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/reuse-automations/reuse-workflows\"]",
+      "role": "link",
+      "label": "Reuse workflows",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/reuse-automations/create-workflow-templates\"]",
+      "role": "link",
+      "label": "Create workflow templates",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/reuse-automations/share-across-private-repositories\"]",
+      "role": "link",
+      "label": "Share across private repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 264,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/reuse-automations/share-with-your-organization\"]",
+      "role": "link",
+      "label": "Share with your organization",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2260,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_3tecqn76H1_",
+      "role": "button",
+      "label": "Secure your work",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2292,
+        "width": 128,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/lock-workflow-dependencies\"]",
+      "role": "link",
+      "label": "Lock workflow dependencies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2324,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1ejtecqn76H1_",
+      "role": "button",
+      "label": "Use artifact attestations",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2356,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations\"]",
+      "role": "link",
+      "label": "Use artifact attestations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2388,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/use-artifact-attestations/increase-security-rating\"]",
+      "role": "link",
+      "label": "Increase security rating",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2420,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/use-artifact-attestations/enforce-artifact-attestations\"]",
+      "role": "link",
+      "label": "Enforce artifact attestations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2452,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline\"]",
+      "role": "link",
+      "label": "Verify attestations offline",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2484,
+        "width": 216,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/use-artifact-attestations/manage-attestations\"]",
+      "role": "link",
+      "label": "Manage attestations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2516,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1ujtecqn76H1_",
+      "role": "button",
+      "label": "Security harden deployments",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2548,
+        "width": 216,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws\"]",
+      "role": "link",
+      "label": "OIDC in AWS",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2580,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure\"]",
+      "role": "link",
+      "label": "OIDC in Azure",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2612,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-docker\"]",
+      "role": "link",
+      "label": "OIDC in Docker",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2644,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-google-cloud-platform\"]",
+      "role": "link",
+      "label": "OIDC in Google Cloud Platform",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2676,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-hashicorp-vault\"]",
+      "role": "link",
+      "label": "OIDC in HashiCorp Vault",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2708,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-jfrog\"]",
+      "role": "link",
+      "label": "OIDC in JFrog",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2740,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-octopus-deploy\"]",
+      "role": "link",
+      "label": "OIDC in Octopus Deploy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2772,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-pypi\"]",
+      "role": "link",
+      "label": "OIDC in PyPI",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2804,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers\"]",
+      "role": "link",
+      "label": "OIDC in cloud providers",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2836,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows\"]",
+      "role": "link",
+      "label": "OIDC with reusable workflows",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2868,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_4tecqn76H1_",
+      "role": "button",
+      "label": "Deploy",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2900,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_uktecqn76H1_",
+      "role": "button",
+      "label": "Configure and manage deployments",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2932,
+        "width": 256,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments\"]",
+      "role": "link",
+      "label": "Control deployments",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2964,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/configure-and-manage-deployments/view-deployment-history\"]",
+      "role": "link",
+      "label": "View deployment history",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2996,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments\"]",
+      "role": "link",
+      "label": "Manage environments",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3028,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments\"]",
+      "role": "link",
+      "label": "Review deployments",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3060,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/configure-and-manage-deployments/create-custom-protection-rules\"]",
+      "role": "link",
+      "label": "Create custom protection rules",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3092,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/configure-and-manage-deployments/configure-custom-protection-rules\"]",
+      "role": "link",
+      "label": "Configure custom protection rules",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3124,
+        "width": 264,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#_R_1ektecqn76H1_",
+      "role": "button",
+      "label": "Deploy to third-party platforms",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 3156,
+        "width": 248,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions/how-tos/deploy/deploy-to-third-party-platforms/nodejs-to-azure-app-service\"]",
+      "role": "link",
+      "label": "Node.js to Azure App Service",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3188,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

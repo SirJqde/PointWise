@@ -1,0 +1,83 @@
+{
+  "id": "pw_010",
+  "source_name": "the_internet_dropdown",
+  "url": "https://the-internet.herokuapp.com/dropdown",
+  "title": "The Internet",
+  "elements": [
+    {
+      "selector": "#dropdown",
+      "role": "select",
+      "label": "Please select an option Option 1 Option 2",
+      "tagName": "select",
+      "rect": {
+        "x": 156,
+        "y": 188,
+        "width": 968,
+        "height": 25
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[aria-label=\"The Internet: home\"]",
+      "role": "a",
+      "label": "The Internet: home",
+      "tagName": "a",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 196,
+        "height": 70
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#page-footer > div > div > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Elemental Selenium",
+      "tagName": "a",
+      "rect": {
+        "x": 565,
+        "y": 281,
+        "width": 123,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#page-footer > div > div > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Sauce Labs",
+      "tagName": "a",
+      "rect": {
+        "x": 719,
+        "y": 281,
+        "width": 71,
+        "height": 18
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "body > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Skip to content",
+      "tagName": "a",
+      "rect": {
+        "x": 16,
+        "y": -160,
+        "width": 146,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

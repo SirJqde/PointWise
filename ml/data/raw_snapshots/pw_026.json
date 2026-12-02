@@ -1,0 +1,393 @@
+{
+  "id": "pw_026",
+  "source_name": "online_banking_portal",
+  "url": "https://securebank.example.com/accounts/checking",
+  "title": "Accounts & Cards - SecureBank Online Banking",
+  "elements": [
+    {
+      "selector": "a[href='/accounts']",
+      "role": "link",
+      "label": "Accounts",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 18,
+        "width": 92,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Primary navigation"
+    },
+    {
+      "selector": "a[href='/payments']",
+      "role": "link",
+      "label": "Pay & Transfer",
+      "tagName": "a",
+      "rect": {
+        "x": 128,
+        "y": 18,
+        "width": 120,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Primary navigation"
+    },
+    {
+      "selector": "a[href='/cards']",
+      "role": "link",
+      "label": "Cards",
+      "tagName": "a",
+      "rect": {
+        "x": 260,
+        "y": 18,
+        "width": 70,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Primary navigation"
+    },
+    {
+      "selector": "a[href='/statements']",
+      "role": "link",
+      "label": "Statements & Documents",
+      "tagName": "a",
+      "rect": {
+        "x": 344,
+        "y": 18,
+        "width": 175,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Primary navigation"
+    },
+    {
+      "selector": "a[href='/security']",
+      "role": "link",
+      "label": "Security Center",
+      "tagName": "a",
+      "rect": {
+        "x": 530,
+        "y": 18,
+        "width": 125,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Primary navigation"
+    },
+    {
+      "selector": "input#tx-search",
+      "role": "searchbox",
+      "label": "Search transactions by merchant or amount",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 88,
+        "width": 340,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account overview",
+      "inputType": "search"
+    },
+    {
+      "selector": "button#pay-bill-btn",
+      "role": "button",
+      "label": "Pay a bill",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 150,
+        "width": 145,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick actions"
+    },
+    {
+      "selector": "button#transfer-money-btn",
+      "role": "button",
+      "label": "Transfer money",
+      "tagName": "button",
+      "rect": {
+        "x": 182,
+        "y": 150,
+        "width": 155,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick actions"
+    },
+    {
+      "selector": "button#wire-transfer-btn",
+      "role": "button",
+      "label": "Send domestic wire",
+      "tagName": "button",
+      "rect": {
+        "x": 350,
+        "y": 150,
+        "width": 165,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick actions"
+    },
+    {
+      "selector": "button#deposit-check-btn",
+      "role": "button",
+      "label": "Deposit check",
+      "tagName": "button",
+      "rect": {
+        "x": 528,
+        "y": 150,
+        "width": 140,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick actions"
+    },
+    {
+      "selector": "button#freeze-card-btn",
+      "role": "button",
+      "label": "Lock or freeze debit card",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 240,
+        "width": 210,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Debit card controls"
+    },
+    {
+      "selector": "button#replace-card-btn",
+      "role": "button",
+      "label": "Order replacement card",
+      "tagName": "button",
+      "rect": {
+        "x": 248,
+        "y": 240,
+        "width": 195,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Debit card controls"
+    },
+    {
+      "selector": "button#pin-reset-btn",
+      "role": "button",
+      "label": "Change ATM PIN",
+      "tagName": "button",
+      "rect": {
+        "x": 456,
+        "y": 240,
+        "width": 150,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Debit card controls"
+    },
+    {
+      "selector": "a#download-stmt-pdf",
+      "role": "link",
+      "label": "Download monthly statement PDF",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 320,
+        "width": 240,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Recent statements"
+    },
+    {
+      "selector": "button#autopay-settings-btn",
+      "role": "button",
+      "label": "Manage AutoPay rules",
+      "tagName": "button",
+      "rect": {
+        "x": 280,
+        "y": 320,
+        "width": 185,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Bill pay settings"
+    },
+    {
+      "selector": "button#dispute-charge-btn",
+      "role": "button",
+      "label": "Dispute this transaction",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 410,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Transaction #88412"
+    },
+    {
+      "selector": "select#statement-period",
+      "role": "combobox",
+      "label": "Select statement month",
+      "tagName": "select",
+      "rect": {
+        "x": 240,
+        "y": 410,
+        "width": 180,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Recent statements"
+    },
+    {
+      "selector": "a#open-savings-link",
+      "role": "link",
+      "label": "Open high-yield savings account",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 520,
+        "width": 250,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Product offers"
+    },
+    {
+      "selector": "button#credit-score-btn",
+      "role": "button",
+      "label": "View free credit score",
+      "tagName": "button",
+      "rect": {
+        "x": 290,
+        "y": 520,
+        "width": 190,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Financial tools"
+    },
+    {
+      "selector": "button#alerts-btn",
+      "role": "button",
+      "label": "Configure balance alerts",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 610,
+        "width": 200,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Notifications"
+    },
+    {
+      "selector": "a#routing-info",
+      "role": "link",
+      "label": "Show routing and account number",
+      "tagName": "a",
+      "rect": {
+        "x": 240,
+        "y": 610,
+        "width": 240,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account details"
+    },
+    {
+      "selector": "button#export-csv-btn",
+      "role": "button",
+      "label": "Export transactions CSV",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 860,
+        "width": 195,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Transaction history"
+    },
+    {
+      "selector": "a#branch-locator",
+      "role": "link",
+      "label": "Find ATMs and branches",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 930,
+        "width": 190,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Footer links"
+    },
+    {
+      "selector": "a#signout-bank",
+      "role": "link",
+      "label": "Sign out",
+      "tagName": "a",
+      "rect": {
+        "x": 920,
+        "y": 18,
+        "width": 84,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header menu"
+    }
+  ]
+}

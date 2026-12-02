@@ -1,0 +1,298 @@
+{
+  "id": "pw_030",
+  "source_name": "ecommerce_orders_checkout_returns",
+  "url": "https://shopmart.example.com/orders/checkout",
+  "title": "Orders, Returns & Checkout - ShopMart",
+  "elements": [
+    {
+      "selector": "input#store-search",
+      "role": "searchbox",
+      "label": "Search products, brands, and categories",
+      "tagName": "input",
+      "rect": {
+        "x": 180,
+        "y": 18,
+        "width": 380,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header search",
+      "inputType": "search"
+    },
+    {
+      "selector": "a[href='/cart']",
+      "role": "link",
+      "label": "Shopping Cart (2)",
+      "tagName": "a",
+      "rect": {
+        "x": 720,
+        "y": 18,
+        "width": 130,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    },
+    {
+      "selector": "a[href='/orders']",
+      "role": "link",
+      "label": "Returns & Orders",
+      "tagName": "a",
+      "rect": {
+        "x": 580,
+        "y": 18,
+        "width": 130,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    },
+    {
+      "selector": "button#track-package-btn",
+      "role": "button",
+      "label": "Track package delivery",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 120,
+        "width": 195,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Order #SM-49201"
+    },
+    {
+      "selector": "button#return-item-btn",
+      "role": "button",
+      "label": "Return or replace item",
+      "tagName": "button",
+      "rect": {
+        "x": 232,
+        "y": 120,
+        "width": 195,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Order #SM-49201"
+    },
+    {
+      "selector": "button#cancel-order-btn",
+      "role": "button",
+      "label": "Cancel order",
+      "tagName": "button",
+      "rect": {
+        "x": 440,
+        "y": 120,
+        "width": 145,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Order #SM-49201"
+    },
+    {
+      "selector": "button#download-receipt-btn",
+      "role": "button",
+      "label": "Download invoice / receipt",
+      "tagName": "button",
+      "rect": {
+        "x": 600,
+        "y": 120,
+        "width": 205,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Order #SM-49201"
+    },
+    {
+      "selector": "button#edit-address-btn",
+      "role": "button",
+      "label": "Change shipping address",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 240,
+        "width": 205,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Delivery details"
+    },
+    {
+      "selector": "select#shipping-speed",
+      "role": "combobox",
+      "label": "Choose delivery speed",
+      "tagName": "select",
+      "rect": {
+        "x": 245,
+        "y": 240,
+        "width": 220,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Delivery details"
+    },
+    {
+      "selector": "input#promo-code-input",
+      "role": "textbox",
+      "label": "Enter gift card or promo code",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 235,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Discounts",
+      "inputType": "text"
+    },
+    {
+      "selector": "button#apply-promo-btn",
+      "role": "button",
+      "label": "Apply promo code",
+      "tagName": "button",
+      "rect": {
+        "x": 272,
+        "y": 340,
+        "width": 155,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Discounts"
+    },
+    {
+      "selector": "button#save-later-btn",
+      "role": "button",
+      "label": "Save item for later",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 430,
+        "width": 175,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Cart items"
+    },
+    {
+      "selector": "button#remove-cart-item",
+      "role": "button",
+      "label": "Remove item from cart",
+      "tagName": "button",
+      "rect": {
+        "x": 212,
+        "y": 430,
+        "width": 190,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Cart items"
+    },
+    {
+      "selector": "button#place-order-btn",
+      "role": "button",
+      "label": "Proceed to checkout and pay",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 520,
+        "width": 240,
+        "height": 46
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Order summary"
+    },
+    {
+      "selector": "button#add-wishlist-btn",
+      "role": "button",
+      "label": "Add to wishlist",
+      "tagName": "button",
+      "rect": {
+        "x": 280,
+        "y": 520,
+        "width": 155,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Cart items"
+    },
+    {
+      "selector": "select#return-reason",
+      "role": "combobox",
+      "label": "Select reason for return",
+      "tagName": "select",
+      "rect": {
+        "x": 24,
+        "y": 620,
+        "width": 230,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Return form"
+    },
+    {
+      "selector": "button#print-return-label",
+      "role": "button",
+      "label": "Print prepaid return label",
+      "tagName": "button",
+      "rect": {
+        "x": 270,
+        "y": 620,
+        "width": 220,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Return form"
+    },
+    {
+      "selector": "a#customer-care",
+      "role": "link",
+      "label": "Chat with customer support",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 880,
+        "width": 210,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Help & footer"
+    }
+  ]
+}

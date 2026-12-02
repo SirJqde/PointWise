@@ -1,0 +1,266 @@
+{
+  "id": "pw_033",
+  "source_name": "insurance_policy_claims",
+  "url": "https://shieldcover.example.com/policyholder",
+  "title": "ShieldCover Insurance - Policies & Claims",
+  "elements": [
+    {
+      "selector": "a[href='/policies']",
+      "role": "link",
+      "label": "My Policies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 110,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    },
+    {
+      "selector": "a[href='/claims']",
+      "role": "link",
+      "label": "Claims Center",
+      "tagName": "a",
+      "rect": {
+        "x": 148,
+        "y": 20,
+        "width": 125,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    },
+    {
+      "selector": "a[href='/garages']",
+      "role": "link",
+      "label": "Network Garages & Hospitals",
+      "tagName": "a",
+      "rect": {
+        "x": 288,
+        "y": 20,
+        "width": 220,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    },
+    {
+      "selector": "button#file-claim-btn",
+      "role": "button",
+      "label": "File a new insurance claim",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 115,
+        "width": 225,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Claims"
+    },
+    {
+      "selector": "button#track-claim-btn",
+      "role": "button",
+      "label": "Track existing claim status",
+      "tagName": "button",
+      "rect": {
+        "x": 265,
+        "y": 115,
+        "width": 225,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Claims"
+    },
+    {
+      "selector": "input#upload-damage-photos",
+      "role": "button",
+      "label": "Upload accident photos or repair invoice",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 210,
+        "width": 275,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Supporting documents",
+      "inputType": "file",
+      "hasFileInput": true
+    },
+    {
+      "selector": "button#renew-policy-btn",
+      "role": "button",
+      "label": "Renew car insurance policy",
+      "tagName": "button",
+      "rect": {
+        "x": 315,
+        "y": 210,
+        "width": 225,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Active policy #AUTO-771"
+    },
+    {
+      "selector": "a#download-policy-pdf",
+      "role": "link",
+      "label": "Download policy certificate PDF",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 300,
+        "width": 240,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Policy documents"
+    },
+    {
+      "selector": "button#add-nominee-btn",
+      "role": "button",
+      "label": "Add or update beneficiary nominee",
+      "tagName": "button",
+      "rect": {
+        "x": 280,
+        "y": 300,
+        "width": 250,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Policy details"
+    },
+    {
+      "selector": "a#network-hospitals",
+      "role": "link",
+      "label": "Locate cashless hospitals nearby",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 390,
+        "width": 240,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Provider directory"
+    },
+    {
+      "selector": "button#roadside-assist-btn",
+      "role": "button",
+      "label": "Request 24/7 roadside assistance",
+      "tagName": "button",
+      "rect": {
+        "x": 280,
+        "y": 390,
+        "width": 240,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Emergency"
+    },
+    {
+      "selector": "select#claim-policy-select",
+      "role": "combobox",
+      "label": "Select covered policy",
+      "tagName": "select",
+      "rect": {
+        "x": 24,
+        "y": 480,
+        "width": 220,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Claim intake"
+    },
+    {
+      "selector": "button#get-quote-btn",
+      "role": "button",
+      "label": "Get new coverage quote",
+      "tagName": "button",
+      "rect": {
+        "x": 260,
+        "y": 480,
+        "width": 200,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Products"
+    },
+    {
+      "selector": "button#autopay-premium-btn",
+      "role": "button",
+      "label": "Enroll in premium AutoPay",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 565,
+        "width": 220,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Billing"
+    },
+    {
+      "selector": "a#tax-80d-cert",
+      "role": "link",
+      "label": "Download insurance tax premium receipt",
+      "tagName": "a",
+      "rect": {
+        "x": 260,
+        "y": 565,
+        "width": 270,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Billing"
+    },
+    {
+      "selector": "button#cancel-policy-btn",
+      "role": "button",
+      "label": "Request policy cancellation",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 890,
+        "width": 220,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Policy changes"
+    }
+  ]
+}

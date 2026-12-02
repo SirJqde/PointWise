@@ -1,27 +1,21 @@
 // ============================================================
-// PointWise — Keyword-Matched Web Search Router
+// PointWise — Live Web Search Router + Validity Ranker
 //
-// Pipeline (NO static website registry):
-//   1. Keyword Matching & Extraction: extracts core nouns,
-//      acronyms, and intent cues from the user's natural prompt.
-//   2. Direct URL/Domain check (if user typed a site directly).
-//   3. Live Web Search: fetches multiple organic web results
-//      (Google-style links with title, URL, and snippet).
-//   4. Parallel Validity Checker: cross-checks each candidate
-//      website (Live HTTPS, DNS, Gov/Authority TLD, TLS/CT, HSTS)
-//      and scores + ranks results by validity & keyword match.
+// Pipeline:
+//   1. Keyword extraction & direct URL/domain detection.
+//   2. Live Web Search via hidden Cloudflare Proxy (/search),
+//      plus Wikidata Official Websites (P856), DDG Instant API,
+//      Wikipedia OpenSearch, and CAPTCHA-guarded HTML fallbacks.
+//   3. Parallel multi-signal website validity checks (`verifyWebsite`)
+//      ranking verified official portals to the top.
 // ============================================================
 
-import {
-  verifyWebsite,
-  type DetailedVerificationResult,
-} from "./verifier.js";
-import { postGeminiGenerateContent } from "./gemini-client.js";
+import { trackedFetch } from "./diagnostics.js";
+import { postProxyWebSearch } from "./gemini-client.js";
 import type { SearchResultItem, WebSearchResponse } from "./types.js";
+import { verifyWebsite, type DetailedVerificationResult } from "./verifier.js";
 
 export type { DetailedVerificationResult, SearchResultItem, WebSearchResponse };
-
-// ── Keyword Extraction & Prompt Analysis ──────────────────────
 
 const FILLER_WORDS = new Set([
   "a", "an", "the", "to", "for", "my", "on", "in", "of", "and", "or",
@@ -47,10 +41,6 @@ export interface PromptAnalysis {
   hasGovIntent: boolean;
 }
 
-/**
- * Extracts meaningful keywords and builds a clean search query
- * from natural-language prompts like "apply for a bmtc bus pass".
- */
 export function analyzePromptKeywords(prompt: string): PromptAnalysis {
   const raw = prompt.trim();
   const tokens = raw
@@ -76,9 +66,7 @@ export function analyzePromptKeywords(prompt: string): PromptAnalysis {
     }
   }
 
-  // Ensure query isn't empty if prompt only had short words
-  const searchQuery =
-    queryTokens.length > 0 ? queryTokens.join(" ") : raw;
+  const searchQuery = queryTokens.length > 0 ? queryTokens.join(" ") : raw;
 
   return {
     raw,
@@ -89,10 +77,6 @@ export function analyzePromptKeywords(prompt: string): PromptAnalysis {
   };
 }
 
-/**
- * Scores a search result against extracted prompt keywords across
- * hostname, path, title, and snippet.
- */
 export function scoreKeywordRelevance(
   candidate: { url: string; title: string; snippet: string },
   analysis: PromptAnalysis
@@ -135,7 +119,6 @@ export function scoreKeywordRelevance(
     }
   }
 
-  // Extra boost for concatenated keywords in URLs (e.g. "buspass" matching ["bus", "pass"])
   if (analysis.keywords.length >= 2) {
     const joined = analysis.keywords.join("");
     const lastTwo = analysis.keywords.slice(-2).join("");
@@ -154,8 +137,6 @@ export function scoreKeywordRelevance(
 
   return { keywordScore, matchedKeywords };
 }
-
-// ── Raw Candidate Extraction ──────────────────────────────────
 
 export interface RawSearchCandidate {
   title: string;
@@ -185,6 +166,12 @@ function isValidResultUrl(rawUrl: string): boolean {
   }
 }
 
+function isCaptchaHtml(html: string): boolean {
+  return /anomaly-modal|cf-browser-verification|unusual traffic|g-recaptcha|hcaptcha|captcha/i.test(
+    html
+  );
+}
+
 function decodeHtmlEntities(text: string): string {
   return text
     .replace(/<[^>]+>/g, " ")
@@ -212,6 +199,7 @@ function extractYahooRedirectUrl(href: string): string {
 }
 
 export function parseYahooSearchHtml(html: string): RawSearchCandidate[] {
+  if (isCaptchaHtml(html)) return [];
   const results: RawSearchCandidate[] = [];
   const blockRegex =
     /<div[^>]*class="[^"]*compTitle[^"]*"[^>]*>([\s\S]*?)<\/div>\s*(?:<div[^>]*class="[^"]*compText[^"]*"[^>]*>([\s\S]*?)<\/div>)?/gi;
@@ -221,9 +209,10 @@ export function parseYahooSearchHtml(html: string): RawSearchCandidate[] {
     const titleBlock = match[1] ?? "";
     const snippetBlock = match[2] ?? "";
 
-    const anchorMatch = titleBlock.match(
-      /<a[^>]*data-matarget="algo"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i
-    ) ?? titleBlock.match(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const anchorMatch =
+      titleBlock.match(
+        /<a[^>]*data-matarget="algo"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i
+      ) ?? titleBlock.match(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
 
     if (!anchorMatch?.[1]) continue;
 
@@ -249,21 +238,19 @@ function decodeBingClickUrl(href: string): string {
     if (u.hostname.endsWith("bing.com") && u.pathname.startsWith("/ck/a")) {
       const encoded = u.searchParams.get("u");
       if (encoded && encoded.startsWith("a1")) {
-        const b64 = encoded
-          .slice(2)
-          .replace(/-/g, "+")
-          .replace(/_/g, "/");
+        const b64 = encoded.slice(2).replace(/-/g, "+").replace(/_/g, "/");
         const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
         return atob(padded);
       }
     }
   } catch {
-    // Return original href on parse failure
+    // Return original href
   }
   return href;
 }
 
 export function parseBingSearchHtml(html: string): RawSearchCandidate[] {
+  if (isCaptchaHtml(html)) return [];
   const results: RawSearchCandidate[] = [];
   const itemRegex = /<li[^>]*class="[^"]*\bb_algo\b[^"]*"[^>]*>([\s\S]*?)<\/li>/gi;
 
@@ -290,6 +277,7 @@ export function parseBingSearchHtml(html: string): RawSearchCandidate[] {
 }
 
 export function parseDDGHtml(html: string): RawSearchCandidate[] {
+  if (isCaptchaHtml(html)) return [];
   const results: RawSearchCandidate[] = [];
   const linkRegex =
     /<a[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
@@ -326,48 +314,46 @@ export function parseDDGHtml(html: string): RawSearchCandidate[] {
   return results;
 }
 
-// ── Live Web Search Providers ─────────────────────────────────
-
-async function fetchYahooResults(query: string): Promise<RawSearchCandidate[]> {
+async function fetchWikidataResults(keywords: string[]): Promise<RawSearchCandidate[]> {
+  const term = keywords.slice(0, 4).join(" ").trim();
+  if (!term) return [];
   try {
-    const url = `https://search.yahoo.com/search?p=${encodeURIComponent(query)}`;
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(6000),
-      headers: { Accept: "text/html,application/xhtml+xml" },
+    const searchUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&limit=5&format=json&origin=*`;
+    const res = await trackedFetch("search", searchUrl, {
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) return [];
-    const html = await res.text();
-    return parseYahooSearchHtml(html);
-  } catch {
-    return [];
-  }
-}
+    const data = (await res.json()) as {
+      search?: { id?: string; label?: string; description?: string }[];
+    };
+    const items = (data.search ?? []).filter((x) => Boolean(x.id));
+    if (items.length === 0) return [];
 
-async function fetchBingResults(query: string): Promise<RawSearchCandidate[]> {
-  try {
-    const url = `https://www.bing.com/search?q=${encodeURIComponent(query)}`;
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(6000),
-      headers: { Accept: "text/html,application/xhtml+xml" },
+    const ids = items.map((x) => x.id!).join("|");
+    const entityUrl = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(ids)}&props=claims&format=json&origin=*`;
+    const entityRes = await trackedFetch("search", entityUrl, {
+      signal: AbortSignal.timeout(4000),
     });
-    if (!res.ok) return [];
-    const html = await res.text();
-    return parseBingSearchHtml(html);
-  } catch {
-    return [];
-  }
-}
+    if (!entityRes.ok) return [];
+    const entityData = (await entityRes.json()) as {
+      entities?: Record<
+        string,
+        { claims?: { P856?: { mainsnak?: { datavalue?: { value?: string } } }[] } }
+      >;
+    };
 
-async function fetchDDGHtmlResults(query: string): Promise<RawSearchCandidate[]> {
-  try {
-    const url = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(6000),
-      headers: { Accept: "text/html,application/xhtml+xml" },
-    });
-    if (!res.ok) return [];
-    const html = await res.text();
-    return parseDDGHtml(html);
+    const out: RawSearchCandidate[] = [];
+    for (const item of items) {
+      const rawUrl = entityData.entities?.[item.id!]?.claims?.P856?.[0]?.mainsnak?.datavalue?.value?.trim();
+      if (rawUrl && isValidResultUrl(rawUrl)) {
+        out.push({
+          title: item.label || new URL(rawUrl).hostname,
+          url: rawUrl,
+          snippet: item.description || "Official website via Wikidata",
+        });
+      }
+    }
+    return out;
   } catch {
     return [];
   }
@@ -378,7 +364,7 @@ interface DDGInstantResponse {
   AbstractURL?: string;
   Heading?: string;
   Results?: { FirstURL?: string; Text?: string }[];
-  RelatedTopics?: { FirstURL?: string; Text?: string; Topics?: { FirstURL?: string; Text?: string }[] }[];
+  RelatedTopics?: { FirstURL?: string; Text?: string }[];
 }
 
 async function fetchDDGInstantResults(query: string): Promise<RawSearchCandidate[]> {
@@ -391,8 +377,8 @@ async function fetchDDGInstantResults(query: string): Promise<RawSearchCandidate
       no_redirect: "1",
       t: "pointwise",
     });
-    const res = await fetch(`https://api.duckduckgo.com/?${params}`, {
-      signal: AbortSignal.timeout(4000),
+    const res = await trackedFetch("search", `https://api.duckduckgo.com/?${params}`, {
+      signal: AbortSignal.timeout(3500),
     });
     if (!res.ok) return [];
     const data = (await res.json()) as DDGInstantResponse;
@@ -422,15 +408,6 @@ async function fetchDDGInstantResults(query: string): Promise<RawSearchCandidate
           snippet: t.Text || "",
         });
       }
-      for (const sub of t.Topics ?? []) {
-        if (sub.FirstURL && isValidResultUrl(sub.FirstURL)) {
-          out.push({
-            title: sub.Text || new URL(sub.FirstURL).hostname,
-            url: sub.FirstURL,
-            snippet: sub.Text || "",
-          });
-        }
-      }
     }
     return out;
   } catch {
@@ -438,52 +415,47 @@ async function fetchDDGInstantResults(query: string): Promise<RawSearchCandidate
   }
 }
 
-async function fetchGeminiGroundedResults(query: string): Promise<RawSearchCandidate[]> {
+async function fetchYahooResults(query: string): Promise<RawSearchCandidate[]> {
   try {
-    const res = await postGeminiGenerateContent({
-      model: "gemini-2.5-flash",
-      payload: {
-        contents: [
-          {
-            parts: [
-              {
-                text: `Find the official websites for: "${query}". List the top official portals and helpful pages.`,
-              },
-            ],
-          },
-        ],
-        tools: [{ google_search: {} }],
-      },
-      signal: AbortSignal.timeout(7000),
-    });
+    const res = await trackedFetch(
+      "search",
+      `https://search.yahoo.com/search?p=${encodeURIComponent(query)}`,
+      { signal: AbortSignal.timeout(4000), headers: { Accept: "text/html,application/xhtml+xml" } }
+    );
     if (!res.ok) return [];
-    const json = (await res.json()) as {
-      candidates?: {
-        groundingMetadata?: {
-          groundingChunks?: { web?: { uri?: string; title?: string } }[];
-        };
-      }[];
-    };
-    const chunks = json.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
-    const out: RawSearchCandidate[] = [];
-    for (const c of chunks) {
-      const uri = c.web?.uri;
-      const title = c.web?.title;
-      if (uri && isValidResultUrl(uri)) {
-        out.push({
-          title: title || new URL(uri).hostname,
-          url: uri,
-          snippet: "Found via Google Search grounding",
-        });
-      }
-    }
-    return out;
+    return parseYahooSearchHtml(await res.text());
   } catch {
     return [];
   }
 }
 
-// ── Helpers ───────────────────────────────────────────────────
+async function fetchBingResults(query: string): Promise<RawSearchCandidate[]> {
+  try {
+    const res = await trackedFetch(
+      "search",
+      `https://www.bing.com/search?q=${encodeURIComponent(query)}`,
+      { signal: AbortSignal.timeout(4000), headers: { Accept: "text/html,application/xhtml+xml" } }
+    );
+    if (!res.ok) return [];
+    return parseBingSearchHtml(await res.text());
+  } catch {
+    return [];
+  }
+}
+
+async function fetchDDGHtmlResults(query: string): Promise<RawSearchCandidate[]> {
+  try {
+    const res = await trackedFetch(
+      "search",
+      `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`,
+      { signal: AbortSignal.timeout(4000), headers: { Accept: "text/html,application/xhtml+xml" } }
+    );
+    if (!res.ok) return [];
+    return parseDDGHtml(await res.text());
+  } catch {
+    return [];
+  }
+}
 
 function extractDirectUrl(query: string): string | null {
   const trimmed = query.trim();
@@ -500,9 +472,7 @@ function extractDirectUrl(query: string): string | null {
   return null;
 }
 
-function deduplicateCandidates(
-  rawList: RawSearchCandidate[]
-): RawSearchCandidate[] {
+function deduplicateCandidates(rawList: RawSearchCandidate[]): RawSearchCandidate[] {
   const seenUrls = new Set<string>();
   const domainCounts = new Map<string, number>();
   const deduped: RawSearchCandidate[] = [];
@@ -514,7 +484,6 @@ function deduplicateCandidates(
       const host = u.hostname.toLowerCase();
 
       if (seenUrls.has(normUrl)) continue;
-      // Limit to max 1 result per exact hostname so user sees diverse websites
       const count = domainCounts.get(host) ?? 0;
       if (count >= 1) continue;
 
@@ -528,13 +497,9 @@ function deduplicateCandidates(
   return deduped;
 }
 
-// ── Public Multi-Result Search API ────────────────────────────
-
 const MAX_RESULTS = 5;
 
-export async function searchWebIntent(
-  taskDescription: string
-): Promise<WebSearchResponse> {
+export async function searchWebIntent(taskDescription: string): Promise<WebSearchResponse> {
   const analysis = analyzePromptKeywords(taskDescription);
   if (!analysis.raw) {
     return {
@@ -546,8 +511,6 @@ export async function searchWebIntent(
   }
 
   const candidates: RawSearchCandidate[] = [];
-
-  // Direct domain/URL check (if user entered something like "mybmtc.karnataka.gov.in")
   const directUrl = extractDirectUrl(analysis.raw);
   if (directUrl) {
     candidates.push({
@@ -557,24 +520,20 @@ export async function searchWebIntent(
     });
   }
 
-  // Live web search: query Yahoo first, then Bing / DDG HTML / DDG Instant / Gemini Search
   if (!directUrl) {
-    let raw = await fetchYahooResults(analysis.searchQuery);
+    // 1. Primary reliable key-free search: hidden proxy /search (Gemini Web Resolver + Wikidata + Wikipedia)
+    let raw = await postProxyWebSearch(analysis.raw, 6);
 
+    // 2. Parallel CAPTCHA-free + optional HTML fallbacks if needed
     if (raw.length < 2) {
-      const [bing, ddgHtml] = await Promise.all([
+      const [wikidata, ddgApi, yahoo, bing, ddgHtml] = await Promise.all([
+        fetchWikidataResults(analysis.keywords),
+        fetchDDGInstantResults(analysis.searchQuery),
+        fetchYahooResults(analysis.searchQuery),
         fetchBingResults(analysis.searchQuery),
         fetchDDGHtmlResults(analysis.searchQuery),
       ]);
-      raw = [...raw, ...bing, ...ddgHtml];
-    }
-
-    if (raw.length === 0) {
-      const [ddgApi, gemini] = await Promise.all([
-        fetchDDGInstantResults(analysis.searchQuery),
-        fetchGeminiGroundedResults(analysis.searchQuery),
-      ]);
-      raw = [...ddgApi, ...gemini];
+      raw = [...raw, ...wikidata, ...ddgApi, ...yahoo, ...bing, ...ddgHtml];
     }
 
     candidates.push(...raw);
@@ -592,7 +551,6 @@ export async function searchWebIntent(
     };
   }
 
-  // Score by prompt keywords first, pick top candidates, then run parallel Validity Checks
   const scored = unique
     .map((item) => ({
       item,
@@ -630,7 +588,6 @@ export async function searchWebIntent(
     })
   );
 
-  // Rank primarily by validity score + keyword match so official valid portals surface first
   verifiedResults.sort((a, b) => {
     const rankA = a.validityScore * 0.65 + a.keywordScore * 0.35;
     const rankB = b.validityScore * 0.65 + b.keywordScore * 0.35;
@@ -645,7 +602,6 @@ export async function searchWebIntent(
   };
 }
 
-/** Backwards-compatible single-result resolver returning the top validated website */
 export async function resolveIntent(
   taskDescription: string
 ): Promise<DetailedVerificationResult> {

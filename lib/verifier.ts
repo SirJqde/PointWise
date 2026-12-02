@@ -1,16 +1,8 @@
 // ============================================================
 // Multi-Signal Website Validity Checker
-// Quickly cross-checks candidate search results in parallel and
-// produces a transparent validity score (0–100) + signal list.
-//
-// Signals (100 pts total):
-//   1. Live HTTPS Reachability  (25 pts) — server responds over HTTPS
-//   2. DNS-over-HTTPS Resolution(20 pts) — valid A/AAAA record via 1.1.1.1
-//   3. Domain Authority / TLD   (25 pts) — gov/public TLD vs commercial vs spam/lookalike
-//   4. TLS / CT Log Trust       (15 pts) — crt.sh or browser-verified HTTPS TLS
-//   5. HSTS & Keyword Alignment (15 pts) — HSTS preload + prompt keyword in domain
 // ============================================================
 
+import { trackedFetch } from "./diagnostics.js";
 import type { DomainVerificationResult, VerificationSignal } from "./types.js";
 
 export type { VerificationSignal };
@@ -26,7 +18,6 @@ export interface VerifyWebsiteOptions {
 
 const DOH_URL = "https://1.1.1.1/dns-query";
 
-/** Official government / public-sector TLD patterns */
 const GOV_TLD_PATTERNS: RegExp[] = [
   /\.gov$/,
   /\.gov\.\w{2}$/,
@@ -41,7 +32,6 @@ const GOV_TLD_PATTERNS: RegExp[] = [
   /\.ac\.\w{2}$/,
 ];
 
-/** Patterns indicative of third-party info blogs, aggregators, or lookalikes */
 const THIRD_PARTY_BLOG_PATTERNS: RegExp[] = [
   /sarkari/i,
   /yojana/i,
@@ -58,9 +48,6 @@ const THIRD_PARTY_BLOG_PATTERNS: RegExp[] = [
   /portalinfo/i,
 ];
 
-/**
- * Validates a full URL (preserving path) or bare domain against 5 parallel checks.
- */
 export async function verifyWebsite(
   urlOrDomain: string,
   options: VerifyWebsiteOptions = {}
@@ -96,7 +83,6 @@ export async function verifyWebsite(
   const authorityEval = evaluateDomainAuthority(host, hasGovIntent);
   const keywordMatch = checkKeywordInHost(host, queryKeywords);
 
-  // TLS signal: pass via CT log OR via confirmed live HTTPS fetch (when crt.sh is slow/busy)
   const tlsPassed = ctSignal.passed || (isHttps && reachSignal.passed);
   const tlsScore = ctSignal.passed ? 15 : tlsPassed ? 12 : 0;
   const tlsSignal: VerificationSignal = ctSignal.passed
@@ -155,7 +141,6 @@ export async function verifyWebsite(
   };
 }
 
-/** Backwards-compatible wrapper used by existing callers/tests */
 export async function verifyDomain(domain: string): Promise<DetailedVerificationResult> {
   const cleanDomain = domain
     .replace(/^https?:\/\//, "")
@@ -163,8 +148,6 @@ export async function verifyDomain(domain: string): Promise<DetailedVerification
     .toLowerCase();
   return verifyWebsite(`https://${cleanDomain}`);
 }
-
-// ── Signal 1: Live HTTPS Reachability ─────────────────────────
 
 async function checkLiveReachability(
   url: string,
@@ -179,22 +162,20 @@ async function checkLiveReachability(
     };
   }
   try {
-    let res = await fetch(url, {
+    let res = await trackedFetch("trust", url, {
       method: "HEAD",
       redirect: "follow",
       signal: AbortSignal.timeout(2500),
     });
 
-    // Many gov/portal servers return 405 Method Not Allowed for HEAD — retry lightweight GET
     if (res.status === 405 || res.status === 501) {
-      res = await fetch(url, {
+      res = await trackedFetch("trust", url, {
         method: "GET",
         redirect: "follow",
         signal: AbortSignal.timeout(2500),
       });
     }
 
-    // 2xx, 3xx, or 401/403 (bot-shielded live portal) confirm server is alive and TLS verified
     const alive = res.status < 404 || res.status === 403 || res.status === 401;
     let sameRootHost = true;
     try {
@@ -227,11 +208,9 @@ async function checkLiveReachability(
   }
 }
 
-// ── Signal 2: DNS-over-HTTPS Resolution ───────────────────────
-
 async function checkDNS(domain: string): Promise<VerificationSignal> {
   try {
-    const res = await fetch(`${DOH_URL}?name=${encodeURIComponent(domain)}&type=A`, {
+    const res = await trackedFetch("trust", `${DOH_URL}?name=${encodeURIComponent(domain)}&type=A`, {
       headers: { Accept: "application/dns-json" },
       signal: AbortSignal.timeout(2500),
     });
@@ -260,8 +239,6 @@ async function checkDNS(domain: string): Promise<VerificationSignal> {
     };
   }
 }
-
-// ── Signal 3: Domain Authority & Lookalike Check ──────────────
 
 function evaluateDomainAuthority(
   domain: string,
@@ -328,12 +305,10 @@ function evaluateDomainAuthority(
   };
 }
 
-// ── Signal 4: Certificate Transparency Log (crt.sh) ───────────
-
 async function checkCertificateTransparency(domain: string): Promise<VerificationSignal> {
   try {
     const url = `https://crt.sh/?q=${encodeURIComponent(domain)}&output=json`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(2000) });
+    const res = await trackedFetch("trust", url, { signal: AbortSignal.timeout(2000) });
     if (!res.ok) throw new Error(`crt.sh HTTP ${res.status}`);
 
     const records = (await res.json()) as {
@@ -363,12 +338,10 @@ async function checkCertificateTransparency(domain: string): Promise<Verificatio
   }
 }
 
-// ── Signal 5: HSTS Preload + Domain-Keyword Match ─────────────
-
 async function checkHSTSPreload(domain: string): Promise<VerificationSignal> {
   try {
     const url = `https://hstspreload.org/api/v2/status?domain=${encodeURIComponent(domain)}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(2000) });
+    const res = await trackedFetch("trust", url, { signal: AbortSignal.timeout(2000) });
     if (!res.ok) throw new Error(`HSTS API HTTP ${res.status}`);
 
     const json = (await res.json()) as { status?: string };
@@ -381,19 +354,16 @@ async function checkHSTSPreload(domain: string): Promise<VerificationSignal> {
         ? "✅ Domain is on HSTS preload list"
         : `⚠️ Not HSTS preloaded (${json.status ?? "unknown"})`,
     };
-  } catch (err) {
+  } catch {
     return {
       name: "HSTS",
       passed: false,
-      detail: `⚠️ HSTS check unavailable`,
+      detail: "⚠️ HSTS check unavailable",
     };
   }
 }
 
-function checkKeywordInHost(
-  domain: string,
-  keywords: string[]
-): VerificationSignal {
+function checkKeywordInHost(domain: string, keywords: string[]): VerificationSignal {
   const matched = keywords.filter((kw) => kw.length >= 3 && domain.includes(kw));
   const passed = matched.length > 0;
   return {

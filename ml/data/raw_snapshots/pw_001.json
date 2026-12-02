@@ -1,0 +1,1509 @@
+{
+  "id": "pw_001",
+  "source_name": "wikipedia_main",
+  "url": "https://en.wikipedia.org/wiki/Main_Page",
+  "title": "Wikipedia, the free encyclopedia",
+  "elements": [
+    {
+      "selector": "#searchInput",
+      "role": "input",
+      "label": "Search Wikipedia",
+      "tagName": "input",
+      "rect": {
+        "x": 266,
+        "y": 17,
+        "width": 404,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "search"
+    },
+    {
+      "selector": "#searchform > button",
+      "role": "button",
+      "label": "Search",
+      "tagName": "button",
+      "rect": {
+        "x": 669,
+        "y": 17,
+        "width": 71,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button[aria-label=\"Hide Appearance\"]",
+      "role": "button",
+      "label": "Hide Appearance",
+      "tagName": "button",
+      "rect": {
+        "x": 1148,
+        "y": 137,
+        "width": 39,
+        "height": 22
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#pt-sitesupport-2 > a",
+      "role": "a",
+      "label": "Donate",
+      "tagName": "a",
+      "rect": {
+        "x": 1038,
+        "y": 25,
+        "width": 45,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#pt-createaccount-2 > a",
+      "role": "a",
+      "label": "You are encouraged to create an account and log in; however, it is not mandatory",
+      "tagName": "a",
+      "rect": {
+        "x": 1091,
+        "y": 25,
+        "width": 95,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#pt-login-2 > a",
+      "role": "a",
+      "label": "You're encouraged to log in; however, it's not mandatory. [alt-o]",
+      "tagName": "a",
+      "rect": {
+        "x": 1194,
+        "y": 25,
+        "width": 38,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#ca-nstab-main > a",
+      "role": "a",
+      "label": "View the content page [alt-c]",
+      "tagName": "a",
+      "rect": {
+        "x": 44,
+        "y": 90,
+        "width": 67,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#ca-talk > a",
+      "role": "a",
+      "label": "Discuss improvements to the content page [alt-t]",
+      "tagName": "a",
+      "rect": {
+        "x": 127,
+        "y": 90,
+        "width": 25,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#ca-view > a",
+      "role": "a",
+      "label": "Read",
+      "tagName": "a",
+      "rect": {
+        "x": 735,
+        "y": 90,
+        "width": 33,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#ca-viewsource > a",
+      "role": "a",
+      "label": "This page is protected.\nYou can view its source [alt-e]",
+      "tagName": "a",
+      "rect": {
+        "x": 785,
+        "y": 90,
+        "width": 76,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#ca-history > a",
+      "role": "a",
+      "label": "Past revisions of this page [alt-h]",
+      "tagName": "a",
+      "rect": {
+        "x": 877,
+        "y": 90,
+        "width": 75,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#ca-bookmark > a",
+      "role": "a",
+      "label": "Add this page to your saved items",
+      "tagName": "a",
+      "rect": {
+        "x": 960,
+        "y": 90,
+        "width": 32,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwBg",
+      "role": "a",
+      "label": "Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 542,
+        "y": 156,
+        "width": 112,
+        "height": 28
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwBw",
+      "role": "a",
+      "label": "Free content",
+      "tagName": "a",
+      "rect": {
+        "x": 410,
+        "y": 197,
+        "width": 26,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwCA",
+      "role": "a",
+      "label": "Help:Introduction to Wikipedia",
+      "tagName": "a",
+      "rect": {
+        "x": 563,
+        "y": 197,
+        "width": 107,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwCw",
+      "role": "a",
+      "label": "Special:Statistics",
+      "tagName": "a",
+      "rect": {
+        "x": 372,
+        "y": 221,
+        "width": 49,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwDg",
+      "role": "a",
+      "label": "Special:Statistics",
+      "tagName": "a",
+      "rect": {
+        "x": 518,
+        "y": 221,
+        "width": 61,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwEA",
+      "role": "a",
+      "label": "English language",
+      "tagName": "a",
+      "rect": {
+        "x": 643,
+        "y": 221,
+        "width": 45,
+        "height": 15
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa-img > div > span > a",
+      "role": "a",
+      "label": "Archie MacLaren",
+      "tagName": "a",
+      "rect": {
+        "x": 53,
+        "y": 401,
+        "width": 113,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > b > a",
+      "role": "a",
+      "label": "Archie MacLaren",
+      "tagName": "a",
+      "rect": {
+        "x": 180,
+        "y": 320,
+        "width": 129,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Batting (cricket)",
+      "tagName": "a",
+      "rect": {
+        "x": 357,
+        "y": 372,
+        "width": 61,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Test cricket",
+      "tagName": "a",
+      "rect": {
+        "x": 254,
+        "y": 398,
+        "width": 94,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(3)",
+      "role": "a",
+      "label": "The Ashes",
+      "tagName": "a",
+      "rect": {
+        "x": 212,
+        "y": 450,
+        "width": 44,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Professional and amateur status in first-class cricket",
+      "tagName": "a",
+      "rect": {
+        "x": 180,
+        "y": 476,
+        "width": 58,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(5)",
+      "role": "a",
+      "label": "First-class cricket",
+      "tagName": "a",
+      "rect": {
+        "x": 180,
+        "y": 476,
+        "width": 261,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(6)",
+      "role": "a",
+      "label": "Lancashire County Cricket Club",
+      "tagName": "a",
+      "rect": {
+        "x": 254,
+        "y": 502,
+        "width": 78,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(7)",
+      "role": "a",
+      "label": "Innings",
+      "tagName": "a",
+      "rect": {
+        "x": 53,
+        "y": 606,
+        "width": 51,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(8)",
+      "role": "a",
+      "label": "Somerset County Cricket Club",
+      "tagName": "a",
+      "rect": {
+        "x": 164,
+        "y": 606,
+        "width": 68,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > a:nth-of-type(9)",
+      "role": "a",
+      "label": "Marylebone Cricket Club",
+      "tagName": "a",
+      "rect": {
+        "x": 228,
+        "y": 788,
+        "width": 175,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwFw > div > span > a",
+      "role": "a",
+      "label": "A claw hammer",
+      "tagName": "a",
+      "rect": {
+        "x": 830,
+        "y": 362,
+        "width": 177,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwFw > div > div > a",
+      "role": "a",
+      "label": "Claw hammer",
+      "tagName": "a",
+      "rect": {
+        "x": 843,
+        "y": 432,
+        "width": 84,
+        "height": 16
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > div:nth-of-type(2) > strong > a",
+      "role": "a",
+      "label": "Hammer",
+      "tagName": "a",
+      "rect": {
+        "x": 504,
+        "y": 346,
+        "width": 62,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > div:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Hand tool",
+      "tagName": "a",
+      "rect": {
+        "x": 588,
+        "y": 346,
+        "width": 66,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > div:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Nail (fastener)",
+      "tagName": "a",
+      "rect": {
+        "x": 623,
+        "y": 424,
+        "width": 33,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > div:nth-of-type(2) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Percussion instrument",
+      "tagName": "a",
+      "rect": {
+        "x": 504,
+        "y": 476,
+        "width": 165,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > div:nth-of-type(3) > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Wikipedia:Reliable sources",
+      "tagName": "a",
+      "rect": {
+        "x": 586,
+        "y": 552,
+        "width": 112,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > p:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Wikipedia:Be bold",
+      "tagName": "a",
+      "rect": {
+        "x": 565,
+        "y": 640,
+        "width": 53,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > p:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "Special:EditPage/hammer",
+      "tagName": "a",
+      "rect": {
+        "x": 654,
+        "y": 640,
+        "width": 172,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > p:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Talk:Hammer",
+      "tagName": "a",
+      "rect": {
+        "x": 637,
+        "y": 666,
+        "width": 150,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-afi > p:nth-of-type(2) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Wikipedia:Teahouse",
+      "tagName": "a",
+      "rect": {
+        "x": 893,
+        "y": 666,
+        "width": 69,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwGQ > ul > li:nth-of-type(1) > b > a",
+      "role": "a",
+      "label": "Help:Introduction",
+      "tagName": "a",
+      "rect": {
+        "x": 755,
+        "y": 734,
+        "width": 119,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwGQ > ul > li:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "Wikipedia:Articles for improvement/Archives/Schedule",
+      "tagName": "a",
+      "rect": {
+        "x": 888,
+        "y": 734,
+        "width": 59,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mwGQ > ul > li:nth-of-type(3) > b > a",
+      "role": "a",
+      "label": "Wikipedia:Articles for improvement",
+      "tagName": "a",
+      "rect": {
+        "x": 961,
+        "y": 734,
+        "width": 46,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > p > i > b > a",
+      "role": "a",
+      "label": "Archie MacLaren",
+      "tagName": "a",
+      "rect": {
+        "x": 349,
+        "y": 814,
+        "width": 93,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Fremantle Prison",
+      "tagName": "a",
+      "rect": {
+        "x": 200,
+        "y": 856,
+        "width": 122,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "1927 World Snooker Championship",
+      "tagName": "a",
+      "rect": {
+        "x": 198,
+        "y": 856,
+        "width": 284,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-tfa > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Indiana-class battleship",
+      "tagName": "a",
+      "rect": {
+        "x": 315,
+        "y": 882,
+        "width": 167,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwEw > ul > li:nth-of-type(1) > b > a",
+      "role": "a",
+      "label": "Wikipedia:Today's featured article/December 2026",
+      "tagName": "a",
+      "rect": {
+        "x": 102,
+        "y": 908,
+        "width": 59,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwEw > ul > li:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "mail:daily-article-l",
+      "tagName": "a",
+      "rect": {
+        "x": 175,
+        "y": 908,
+        "width": 66,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwEw > ul > li:nth-of-type(3) > b > a",
+      "role": "a",
+      "label": "Wikipedia:Featured articles (linked from TFAfooter)",
+      "tagName": "a",
+      "rect": {
+        "x": 255,
+        "y": 908,
+        "width": 166,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwEw > ul > li:nth-of-type(4) > b > a",
+      "role": "a",
+      "label": "Wikipedia:About Today's featured article",
+      "tagName": "a",
+      "rect": {
+        "x": 436,
+        "y": 908,
+        "width": 46,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > div:nth-of-type(1) > div > span > a",
+      "role": "a",
+      "label": "Pak Kasur",
+      "tagName": "a",
+      "rect": {
+        "x": 343,
+        "y": 1046,
+        "width": 139,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(1) > b > a",
+      "role": "a",
+      "label": "Pak Kasur",
+      "tagName": "a",
+      "rect": {
+        "x": 128,
+        "y": 989,
+        "width": 78,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "HIV/AIDS in Chile",
+      "tagName": "a",
+      "rect": {
+        "x": 79,
+        "y": 1069,
+        "width": 197,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Management of HIV/AIDS",
+      "tagName": "a",
+      "rect": {
+        "x": 151,
+        "y": 1121,
+        "width": 170,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(3) > b > a",
+      "role": "a",
+      "label": "Irene Jordan",
+      "tagName": "a",
+      "rect": {
+        "x": 221,
+        "y": 1175,
+        "width": 96,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "Metropolitan Opera",
+      "tagName": "a",
+      "rect": {
+        "x": 79,
+        "y": 1201,
+        "width": 137,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(4) > b > a",
+      "role": "a",
+      "label": "Church of the Good Shepherd (Vancouver)",
+      "tagName": "a",
+      "rect": {
+        "x": 128,
+        "y": 1254,
+        "width": 301,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(5) > i > b > a",
+      "role": "a",
+      "label": "Operation Shylock",
+      "tagName": "a",
+      "rect": {
+        "x": 79,
+        "y": 1334,
+        "width": 364,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(6) > i > b > a",
+      "role": "a",
+      "label": "Fate/Apocrypha (TV series)",
+      "tagName": "a",
+      "rect": {
+        "x": 128,
+        "y": 1413,
+        "width": 121,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(6) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Mordred",
+      "tagName": "a",
+      "rect": {
+        "x": 295,
+        "y": 1439,
+        "width": 60,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(6) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Frankenstein's monster",
+      "tagName": "a",
+      "rect": {
+        "x": 79,
+        "y": 1439,
+        "width": 388,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(6) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Jack the Ripper",
+      "tagName": "a",
+      "rect": {
+        "x": 176,
+        "y": 1465,
+        "width": 111,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(7) > b > a",
+      "role": "a",
+      "label": "Tokoyami Towa",
+      "tagName": "a",
+      "rect": {
+        "x": 128,
+        "y": 1493,
+        "width": 118,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(8) > i > b > a",
+      "role": "a",
+      "label": "Sol Cesto",
+      "tagName": "a",
+      "rect": {
+        "x": 79,
+        "y": 1599,
+        "width": 74,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(8) > a",
+      "role": "a",
+      "label": "Pre-Columbian art",
+      "tagName": "a",
+      "rect": {
+        "x": 79,
+        "y": 1599,
+        "width": 373,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-dyk > ul > li:nth-of-type(9) > b > a",
+      "role": "a",
+      "label": "Ediémou Blin Jacob",
+      "tagName": "a",
+      "rect": {
+        "x": 128,
+        "y": 1652,
+        "width": 153,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwFg > ul > li:nth-of-type(1) > b > a",
+      "role": "a",
+      "label": "Wikipedia:Did you know archive",
+      "tagName": "a",
+      "rect": {
+        "x": 110,
+        "y": 1712,
+        "width": 59,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwFg > ul > li:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "Help:Your first article",
+      "tagName": "a",
+      "rect": {
+        "x": 183,
+        "y": 1712,
+        "width": 137,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwFg > ul > li:nth-of-type(3) > b > a",
+      "role": "a",
+      "label": "Template talk:Did you know",
+      "tagName": "a",
+      "rect": {
+        "x": 334,
+        "y": 1712,
+        "width": 148,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(1) > div > span > a",
+      "role": "a",
+      "label": "Alberto Núñez Feijóo",
+      "tagName": "a",
+      "rect": {
+        "x": 893,
+        "y": 890,
+        "width": 114,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(1) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "People's Party (Spain)",
+      "tagName": "a",
+      "rect": {
+        "x": 561,
+        "y": 815,
+        "width": 101,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(1) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Alberto Núñez Feijóo",
+      "tagName": "a",
+      "rect": {
+        "x": 718,
+        "y": 815,
+        "width": 149,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(1) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Cortes Generales",
+      "tagName": "a",
+      "rect": {
+        "x": 529,
+        "y": 841,
+        "width": 337,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(1) > b > a",
+      "role": "a",
+      "label": "2026 Spanish general election",
+      "tagName": "a",
+      "rect": {
+        "x": 624,
+        "y": 867,
+        "width": 217,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(2) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "2026 Copa Libertadores",
+      "tagName": "a",
+      "rect": {
+        "x": 692,
+        "y": 895,
+        "width": 158,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(2) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "SE Palmeiras",
+      "tagName": "a",
+      "rect": {
+        "x": 639,
+        "y": 921,
+        "width": 71,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(2) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Estudiantes de La Plata",
+      "tagName": "a",
+      "rect": {
+        "x": 529,
+        "y": 921,
+        "width": 339,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "2026 Copa Libertadores final",
+      "tagName": "a",
+      "rect": {
+        "x": 632,
+        "y": 947,
+        "width": 61,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(3) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "New Zealand National Party",
+      "tagName": "a",
+      "rect": {
+        "x": 561,
+        "y": 974,
+        "width": 101,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(3) > b:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Results of the 2026 New Zealand general election",
+      "tagName": "a",
+      "rect": {
+        "x": 666,
+        "y": 974,
+        "width": 36,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(3) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Sixth National Government of New Zealand",
+      "tagName": "a",
+      "rect": {
+        "x": 634,
+        "y": 1000,
+        "width": 148,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(3) > b:nth-of-type(2) > a",
+      "role": "a",
+      "label": "2026 New Zealand general election",
+      "tagName": "a",
+      "rect": {
+        "x": 620,
+        "y": 1026,
+        "width": 253,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(4) > a:nth-of-type(1)",
+      "role": "a",
+      "label": "Court of Arbitration for Sport",
+      "tagName": "a",
+      "rect": {
+        "x": 719,
+        "y": 1054,
+        "width": 199,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(4) > a:nth-of-type(2)",
+      "role": "a",
+      "label": "Senegal national football team",
+      "tagName": "a",
+      "rect": {
+        "x": 529,
+        "y": 1080,
+        "width": 59,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(4) > b > a",
+      "role": "a",
+      "label": "2025 Africa Cup of Nations final",
+      "tagName": "a",
+      "rect": {
+        "x": 737,
+        "y": 1080,
+        "width": 240,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(4) > a:nth-of-type(3)",
+      "role": "a",
+      "label": "Confederation of African Football",
+      "tagName": "a",
+      "rect": {
+        "x": 641,
+        "y": 1106,
+        "width": 233,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > ul > li:nth-of-type(4) > a:nth-of-type(4)",
+      "role": "a",
+      "label": "Morocco national football team",
+      "tagName": "a",
+      "rect": {
+        "x": 586,
+        "y": 1132,
+        "width": 61,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(1) > div > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "2026 Iran war",
+      "tagName": "a",
+      "rect": {
+        "x": 578,
+        "y": 1166,
+        "width": 58,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(1) > div > ul > li:nth-of-type(2) > a",
+      "role": "a",
+      "label": "Russo-Ukrainian war (2022–present)",
+      "tagName": "a",
+      "rect": {
+        "x": 650,
+        "y": 1166,
+        "width": 149,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(1) > div > ul > li:nth-of-type(2) > ul > li > a",
+      "role": "a",
+      "label": "Timeline of the Russo-Ukrainian war (1 September 2026 – present)",
+      "tagName": "a",
+      "rect": {
+        "x": 809,
+        "y": 1166,
+        "width": 55,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(1) > div > ul > li:nth-of-type(3) > a",
+      "role": "a",
+      "label": "2026 Yemen offensives",
+      "tagName": "a",
+      "rect": {
+        "x": 504,
+        "y": 1166,
+        "width": 429,
+        "height": 43
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > b > a",
+      "role": "a",
+      "label": "Deaths in 2026",
+      "tagName": "a",
+      "rect": {
+        "x": 504,
+        "y": 1218,
+        "width": 109,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > a",
+      "role": "a",
+      "label": "Geoff Henke",
+      "tagName": "a",
+      "rect": {
+        "x": 622,
+        "y": 1218,
+        "width": 90,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > span > a",
+      "role": "a",
+      "label": "Andrea Stewart-Cousins",
+      "tagName": "a",
+      "rect": {
+        "x": 726,
+        "y": 1218,
+        "width": 173,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > span > a",
+      "role": "a",
+      "label": "Nigel Starmer-Smith",
+      "tagName": "a",
+      "rect": {
+        "x": 504,
+        "y": 1244,
+        "width": 144,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > div > ul > li:nth-of-type(4) > a",
+      "role": "a",
+      "label": "Marva Nabili",
+      "tagName": "a",
+      "rect": {
+        "x": 662,
+        "y": 1244,
+        "width": 89,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > div > ul > li:nth-of-type(5) > a",
+      "role": "a",
+      "label": "Molly Meldrum",
+      "tagName": "a",
+      "rect": {
+        "x": 765,
+        "y": 1244,
+        "width": 104,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mp-itn > div:nth-of-type(2) > div:nth-of-type(2) > div > ul > li:nth-of-type(6) > a",
+      "role": "a",
+      "label": "Mike Love",
+      "tagName": "a",
+      "rect": {
+        "x": 883,
+        "y": 1244,
+        "width": 73,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#mwGw > ul > li:nth-of-type(1) > b > a",
+      "role": "a",
+      "label": "Portal:Current events",
+      "tagName": "a",
+      "rect": {
+        "x": 692,
+        "y": 1270,
+        "width": 153,
+        "height": 17
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}
