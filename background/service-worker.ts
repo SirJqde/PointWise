@@ -1,407 +1,192 @@
-import { guidanceLanguages } from "../lib/contracts.js";
+// ============================================================
+// PointFlow — MV3 Background Service Worker
+// Integrates PointFlow multi-step navigation, tab state, and
+// ad-filtered content scripts with the local ONNX SLM,
+// selectable proxy model, Cloudflare proxy, and diagnostics.
+// ============================================================
+
+import { analyzePageForPointFlow } from "../lib/ai-planner.js";
 import {
-  advanceStep,
-  applyContextAnswer,
-  applyGuidanceIntent,
-  clearSession,
-  createSession,
-  loadSession,
-  pushNavigation,
-  saveGuidanceFailure,
-  saveGuidancePlan,
-  saveGuidanceRequest,
-  saveSearchResults,
-  setContextQuestion,
-  setPowerOn,
-  stopActiveGuidance,
-} from "../lib/session-graph.js";
-import { runAiPlanner } from "../lib/ai-planner.js";
+  loadDiagnosticsState,
+  readMemorySample,
+  recordPlanOutcome,
+  recordSessionEnded,
+  recordStepCompleted,
+  resetDiagnosticsState,
+  type DiagnosticsSnapshot,
+  type OffscreenDiagnostics,
+} from "../lib/diagnostics.js";
 import {
-  recommendationsToSearchItems,
-  recommendSites,
-} from "../lib/site-recommender.js";
-import { syncBlocklists, verifyDomain } from "../lib/site-trust.js";
-import type { ExtMessage, GuidanceFailure, GuidanceRequest, ScrubbedSnapshot } from "../lib/types.js";
+  formatEngineSummary,
+  loadExtensionSettings,
+  saveExtensionSettings,
+} from "../lib/settings.js";
+import { recommendSites } from "../lib/site-recommender.js";
+import type {
+  ExtMessage,
+  PointFlowAnalysisResult,
+  PointFlowChoice,
+  PointFlowElementDescriptor,
+  PointFlowPageContext,
+} from "../lib/types.js";
 
-let activeRequest: GuidanceRequest | undefined;
-let commandQueue: Promise<unknown> = loadSession().then((session) => {
-  activeRequest = session?.request;
-}).catch(console.error);
-
-function enqueue<T>(command: () => Promise<T>): Promise<T> {
-  const next = commandQueue.then(command);
-  commandQueue = next.catch(() => {});
-  return next;
+interface StepRecord {
+  step: number;
+  elementIndex: number | null;
+  elementInfo: unknown;
+  url: string | null;
+  timestamp: number;
 }
 
-chrome.runtime.onMessage.addListener((msg: ExtMessage, sender, sendResponse) => {
-  if (msg?.type === "RANK_ELEMENTS" || msg?.type === "EMBED_TEXTS") return false;
-  void enqueue(() => handleMessage(msg, sender))
-    .then(sendResponse)
-    .catch((err) => {
-      console.error("[PointWise SW]", err);
-      sendResponse({ error: "PointWise couldn’t complete that action. Try again." });
-    });
-  return true;
-});
-
-function isPrivilegedExtensionSender(sender: chrome.runtime.MessageSender): boolean {
-  if (!sender.tab) return true;
-  if (typeof chrome.runtime?.getURL !== "function") return false;
-  const extRoot = chrome.runtime.getURL("");
-  return Boolean(
-    sender.url?.startsWith(extRoot) &&
-      sender.tab.url?.startsWith(extRoot) &&
-      (sender.frameId === undefined || sender.frameId === 0)
-  );
+interface TabState {
+  goal: string | null;
+  isActive: boolean;
+  currentStep: number;
+  steps: StepRecord[];
+  lastPageContext: PointFlowPageContext | null;
+  lastElements: PointFlowElementDescriptor[] | null;
+  status: "idle" | "analyzing" | "waiting" | "navigating" | "completed" | "error";
+  currentElementIndex: number | null;
+  currentConfidence: number | null;
+  contentScriptReady: boolean;
+  pendingGoal: boolean;
+  lastError: string | null;
+  sessionStartedAt: number | null;
 }
 
-async function handleMessage(msg: ExtMessage, sender: chrome.runtime.MessageSender) {
-  const session = await loadSession();
-  switch (msg.type) {
-    case "ENABLE_SEARCH":
-      if (!isPrivilegedExtensionSender(sender)) return { skipped: true };
-      await setPowerOn();
-      await setIcon("green");
-      return { ok: true };
+const tabStates = new Map<number, TabState>();
 
-    case "SAVE_SEARCH_RESULTS":
-      if (!isPrivilegedExtensionSender(sender)) return { skipped: true };
-      await saveSearchResults(msg.query, msg.results);
-      return { ok: true };
+function createDefaultTabState(): TabState {
+  return {
+    goal: null,
+    isActive: false,
+    currentStep: 0,
+    steps: [],
+    lastPageContext: null,
+    lastElements: null,
+    status: "idle",
+    currentElementIndex: null,
+    currentConfidence: null,
+    contentScriptReady: false,
+    pendingGoal: false,
+    lastError: null,
+    sessionStartedAt: null,
+  };
+}
 
-    case "RECOMMEND_SITES": {
-      if (!isPrivilegedExtensionSender(sender)) return { skipped: true };
-      const recommendation = await recommendSites(
-        msg.goal,
-        msg.locale ?? session?.language ?? "en",
-        msg.forceWebSearch ? { forceWebSearch: true } : {}
-      );
-      const results = recommendationsToSearchItems(recommendation.results);
-      await saveSearchResults(msg.goal, results);
-      return { ok: true, recommendation, results };
-    }
-
-    case "VERIFY_DOMAIN": {
-      const trust = await verifyDomain(msg.url);
-      return { ok: true, trust };
-    }
-
-    case "GET_SESSION_STATE":
-      return {
-        on: Boolean(session?.on),
-        guiding: Boolean(session?.guiding),
-        taskGoal: session?.taskGoal ?? "",
-      };
-
-    case "TOGGLE_ON": {
-      if (!session?.on || !isPrivilegedExtensionSender(sender) || !msg.taskGoal.trim()) {
-        return { error: "Turn PointWise on and enter a task." };
-      }
-
-      const tab = await getActiveWebTab(msg.tabId);
-      const requestedUrl = msg.targetUrl ?? tab?.url;
-      if (!requestedUrl || !isInjectableUrl(requestedUrl)) {
-        return { error: "Open a website in this tab, then choose Guide this page." };
-      }
-      if (!msg.targetUrl && tab?.status && tab.status !== "complete" && tab.pendingUrl) {
-        return { error: "Wait for this page to finish loading, then try again." };
-      }
-      const targetUrl = safeNormalizedHref(requestedUrl);
-
-      // Search-for-website mode performs an extra site safety verification before opening
-      if (msg.targetUrl) {
-        const siteCheck = await verifyDomain(targetUrl, { offlineOnly: true }).catch(() => null);
-        if (siteCheck?.verdict === "BLOCKED") {
-          return { error: `Blocked unsafe website (${siteCheck.domain}): ${siteCheck.reason}` };
-        }
-      }
-
-      const previousTab = session.tabId;
-      activeRequest = undefined;
-      if (previousTab !== undefined) await stopOverlay(previousTab);
-
-      const selectedTab = tab?.id === undefined
-        ? await chrome.tabs.create({ active: true })
-        : tab;
-      const tabId = selectedTab.id;
-      if (tabId === undefined) return { error: "Could not open a tab for guidance." };
-
-      await createSession(msg.taskGoal, tabId, new URL(targetUrl).origin);
-      const currentTabHref = selectedTab.url ? safeNormalizedHref(selectedTab.url) : "";
-      if (currentTabHref === targetUrl && selectedTab.status === "complete") {
-        await startGuidance(tabId, selectedTab.url ?? targetUrl, msg.taskGoal, false);
-      } else {
-        await chrome.tabs.update(tabId, { url: targetUrl });
-      }
-      return { ok: true };
-    }
-
-    case "STOP_GUIDANCE":
-      activeRequest = undefined;
-      await stopActiveGuidance();
-      if (session?.tabId !== undefined) await stopOverlay(session.tabId);
-      return { ok: true };
-
-    case "TOGGLE_OFF":
-      activeRequest = undefined;
-      await clearSession();
-      await setIcon("blue");
-      if (session?.tabId !== undefined) await stopOverlay(session.tabId);
-      return { ok: true };
-
-    case "HIGHLIGHT_STEP":
-    case "PLAN_NEXT_STEP":
-    case "RESCAN":
-    case "GUIDANCE_INTENT":
-    case "STEP_COMPLETE":
-    case "CONTEXT_SUBMITTED": {
-      const request = activeRequest;
-      if (!session?.on || !session.guiding || !request || request.id !== msg.requestId ||
-          session.tabId !== request.tabId ||
-          (sender.tab && (sender.tab.id !== request.tabId || sender.frameId !== 0 ||
-            !urlsMatch(sender.url, request.pageUrl)))) {
-        return { skipped: true };
-      }
-      if (msg.type === "STEP_COMPLETE") {
-        if (sender.tab) await advanceStep(msg.stepIndex + 1);
-      } else if (msg.type === "HIGHLIGHT_STEP" || msg.type === "PLAN_NEXT_STEP") {
-        if (sender.tab) return { skipped: true };
-        const sent = await chrome.tabs
-          .sendMessage(request.tabId, msg, { frameId: 0 })
-          .then((reply) => Boolean((reply as { ok?: boolean } | undefined)?.ok), () => false);
-        if (!sent) {
-          await startGuidance(request.tabId, request.pageUrl, session.taskGoal,
-            Boolean(session.contextProvided));
-        } else if (msg.type === "HIGHLIGHT_STEP") {
-          await advanceStep(msg.stepIndex);
-        } else {
-          await advanceStep((session.currentStepIndex ?? 0) + 1);
-        }
-      } else if (msg.type === "GUIDANCE_INTENT") {
-        if (!sender.tab) return { skipped: true };
-        if (msg.intent.kind === "language" && !Object.hasOwn(guidanceLanguages, msg.intent.language)) {
-          return { skipped: true };
-        }
-        const updated = await applyGuidanceIntent(msg.intent);
-        if (!updated || activeRequest !== request) return { skipped: true };
-        await startGuidance(request.tabId, request.pageUrl, updated.taskGoal,
-          Boolean(updated.contextProvided), msg.intent.kind === "lost");
-      } else if (msg.type === "RESCAN") {
-        if (!sender.tab) {
-          const tab = await getActiveWebTab(msg.tabId ?? request.tabId);
-          if (tab?.id !== request.tabId || !urlsMatch(tab.url, request.pageUrl) || tab.pendingUrl ||
-              activeRequest !== request) {
-            return { error: "Return to the tab you were guiding, then try again." };
-          }
-        }
-        await startGuidance(request.tabId, request.pageUrl, session.taskGoal,
-          Boolean(session.contextProvided));
-      } else {
-        if (session.contextRequestId !== request.id) return { skipped: true };
-        const updated = await applyContextAnswer(msg.answer);
-        if (updated && activeRequest === request) {
-          await startGuidance(request.tabId, request.pageUrl, updated.taskGoal, true);
-        }
-      }
-      return { ok: true };
-    }
-
-    default:
-      return { error: "Unknown message type" };
+function getOrCreateTabState(tabId: number): TabState {
+  let state = tabStates.get(tabId);
+  if (!state) {
+    state = createDefaultTabState();
+    tabStates.set(tabId, state);
   }
+  return state;
 }
 
-async function startGuidance(tabId: number, pageUrl: string, taskGoal: string, contextProvided: boolean, lost = false) {
-  const request = { id: crypto.randomUUID(), tabId, pageUrl };
-  activeRequest = request;
-  await saveGuidanceRequest(request);
-  if (activeRequest !== request) return;
-  void runGuidance(request, taskGoal, contextProvided, lost).catch((error) => {
-    console.error("[PointWise guidance]", error);
-    return enqueue(() => publishFailure(request, {
-      message: "PointWise couldn’t start guidance on this page. Reload the page and try again.",
-      recovery: "retry",
-    }));
-  }).catch(console.error);
+function resetTabState(tabId: number): TabState {
+  const existing = tabStates.get(tabId);
+  const fresh: TabState = {
+    ...createDefaultTabState(),
+    contentScriptReady: existing?.contentScriptReady ?? false,
+  };
+  tabStates.set(tabId, fresh);
+  return fresh;
 }
 
-async function publishFailure(request: GuidanceRequest, failure: GuidanceFailure): Promise<void> {
-  if (activeRequest !== request) return;
-  const tab = await chrome.tabs.get(request.tabId).catch(() => null);
-  if (activeRequest !== request || !urlsMatch(tab?.url, request.pageUrl) || tab?.pendingUrl) return;
-
-  await saveGuidanceFailure(failure);
-  if (activeRequest === request) {
-    await chrome.tabs.sendMessage(request.tabId, {
-      type: "PLAN_ERROR", requestId: request.id, ...failure,
-    } satisfies ExtMessage, { frameId: 0 }).catch(() => {});
-  }
+function serializeTabState(state: TabState) {
+  return {
+    goal: state.goal,
+    isActive: state.isActive,
+    currentStep: state.currentStep,
+    steps: [...state.steps],
+    lastPageContext: state.lastPageContext,
+    lastElements: state.lastElements,
+    status: state.status,
+    currentElementIndex: state.currentElementIndex,
+    currentConfidence: state.currentConfidence,
+    contentScriptReady: state.contentScriptReady,
+    lastError: state.lastError,
+  };
 }
 
-async function runGuidance(
-  request: GuidanceRequest,
-  taskGoal: string,
-  contextProvided: boolean,
-  lost: boolean
-): Promise<void> {
-  const { id: requestId, tabId, pageUrl } = request;
-  const target = { frameId: 0 };
-  const loaded = await chrome.tabs.sendMessage(tabId, { type: "PING" }, target)
-    .then((reply) => Boolean(reply?.ok), () => false);
-  if (activeRequest !== request) return;
-  if (!loaded) {
-    if (typeof chrome.scripting?.executeScript !== "function") {
-      throw new Error("Scripting permission is unavailable for this tab.");
-    }
-    await chrome.scripting.executeScript({ target: { tabId }, files: ["content/content-main.js"] });
-  }
-  if (activeRequest !== request) return;
-
-  const session = await loadSession();
-  if (activeRequest !== request) return;
-  const language = session?.language ?? "en";
-  let activated = await chrome.tabs.sendMessage(tabId, {
-    type: "GUIDANCE_START", requestId, pageUrl, language,
-  } satisfies ExtMessage, target).catch(() => null);
-  if (!activated?.ok && activeRequest === request) {
-    await new Promise((resolve) => setTimeout(resolve, 80));
-    activated = await chrome.tabs.sendMessage(tabId, {
-      type: "GUIDANCE_START", requestId, pageUrl, language,
-    } satisfies ExtMessage, target).catch(() => null);
-  }
-  if (activeRequest !== request) return;
-  if (!activated?.ok) throw new Error("The page did not activate the guidance overlay.");
-
-  const plan = await runAiPlanner({
-    taskGoal,
-    pageUrl,
-    contextProvided,
-    language,
-    ...(lost ? { lost: true, visitedPages: session?.nodes.slice(-5).map(node => node.origin) ?? [] } : {}),
-    guidePage: async () => {
-      if (activeRequest !== request) return null;
-      const reply = await chrome.tabs.sendMessage(tabId, {
-        type: "COLLECT_SNAPSHOT", requestId,
-      } satisfies ExtMessage, target).catch(() => null) as { snapshot?: ScrubbedSnapshot } | null;
-      return activeRequest === request ? reply?.snapshot ?? null : null;
-    },
-  });
-
-  await enqueue(async () => {
-    if (activeRequest !== request) return;
-    const tab = await chrome.tabs.get(tabId).catch(() => null);
-    if (!tab || activeRequest !== request || !urlsMatch(tab.url, pageUrl) || tab.pendingUrl) return;
-
-    let message: ExtMessage;
-    if (plan.needsContext && plan.clarifyingQuestion) {
-      await setContextQuestion(plan.clarifyingQuestion, requestId);
-      if (activeRequest !== request) return;
-      let popupOpened = false;
-      if (tab.active && tab.windowId !== undefined && typeof chrome.sidePanel?.open === "function") {
-        popupOpened = await chrome.sidePanel.open({ windowId: tab.windowId })
-          .then(() => true, () => false);
-      } else if (tab.active && typeof chrome.action?.openPopup === "function") {
-        popupOpened = await chrome.action.openPopup({ windowId: tab.windowId })
-          .then(() => true, () => false);
-      }
-      message = { type: "CONTEXT_REQUIRED", requestId, question: plan.clarifyingQuestion, popupOpened };
-    } else if (plan.error || plan.steps.length === 0) {
-      await publishFailure(request, {
-        message: plan.error ?? "No matching actionable steps found on this page.",
-        recovery: plan.recovery ?? "rescan",
-      });
-      return;
-    } else {
-      await saveGuidancePlan(plan, 0);
-      if (activeRequest !== request) return;
-      message = { type: "PLAN_READY", requestId, plan };
-    }
-    if (activeRequest === request) {
-      await chrome.tabs.sendMessage(tabId, message, target).catch(() => {});
-    }
-  });
+function isWebUrl(url?: string | null): boolean {
+  return typeof url === "string" && /^https?:\/\//i.test(url);
 }
 
-function stopOverlay(tabId: number): Promise<unknown> {
-  return chrome.tabs.sendMessage(tabId, { type: "TOGGLE_OFF" }, { frameId: 0 }).catch(() => {});
+function isRestrictedBrowserUrl(url?: string | null): boolean {
+  if (!url) return false;
+  return /^(chrome|chrome-extension|devtools|edge|about|view-source):/i.test(url);
 }
 
-function isInjectableUrl(url: string): boolean {
-  return url.startsWith("http://") || url.startsWith("https://");
-}
-
-function safeNormalizedHref(url: string): string {
+async function getActiveTab(): Promise<chrome.tabs.Tab | null> {
   try {
-    return new URL(url).href.replace(/#$/, "");
-  } catch {
-    return url.replace(/#$/, "");
-  }
-}
+    let tabs = await chrome.tabs.query({
+      active: true,
+      windowType: "normal",
+      lastFocusedWindow: true,
+    });
+    const httpTab = tabs?.find((t) => isWebUrl(t.url) && t.id !== undefined);
+    if (httpTab) return httpTab;
 
-function urlsMatch(a?: string, b?: string): boolean {
-  if (!a || !b) return false;
-  return a === b || safeNormalizedHref(a) === safeNormalizedHref(b);
-}
-
-async function getActiveWebTab(preferredTabId?: number): Promise<chrome.tabs.Tab | undefined> {
-  if (preferredTabId !== undefined && typeof chrome.tabs?.get === "function") {
-    const preferred = await chrome.tabs.get(preferredTabId).catch(() => null);
-    if (preferred && !preferred.url?.startsWith("chrome-extension://")) {
-      return preferred;
+    if (!tabs || tabs.length === 0) {
+      tabs = await chrome.tabs.query({ active: true, currentWindow: true });
     }
+    const currentHttp = tabs?.find((t) => isWebUrl(t.url) && t.id !== undefined);
+    if (currentHttp) return currentHttp;
+
+    const allActiveNormal = await chrome.tabs
+      .query({ active: true, windowType: "normal" })
+      .catch(() => [] as chrome.tabs.Tab[]);
+    const anyHttp = allActiveNormal?.find((t) => isWebUrl(t.url) && t.id !== undefined);
+    if (anyHttp) return anyHttp;
+
+    return tabs?.[0] ?? allActiveNormal?.[0] ?? null;
+  } catch (err) {
+    console.error("[PointFlow] Failed to get active tab:", err);
+    return null;
   }
-  const currentTabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
-  const candidate = currentTabs[0];
-  if (candidate && !candidate.url?.startsWith("chrome-extension://")) {
-    return candidate;
+}
+
+async function getActiveTabId(): Promise<number | null> {
+  const tab = await getActiveTab();
+  return tab?.id ?? null;
+}
+
+async function sendToContentScript(tabId: number, msg: Record<string, unknown>): Promise<unknown> {
+  if (typeof tabId !== "number" || tabId < 0) return null;
+  try {
+    return await chrome.tabs.sendMessage(tabId, msg);
+  } catch (err) {
+    console.warn(
+      `[PointFlow] Failed to reach content script in tab ${tabId}:`,
+      err instanceof Error ? err.message : err
+    );
+    return null;
   }
-  const normalTabs = await chrome.tabs.query({ active: true, windowType: "normal" }).catch(() => []);
-  const normalActive = normalTabs.find((t) => !t.url?.startsWith("chrome-extension://"));
-  if (normalActive) return normalActive;
-  const allNormal = await chrome.tabs.query({ windowType: "normal" }).catch(() => []);
-  return allNormal.find((t) => t.url && isInjectableUrl(t.url)) ?? candidate;
+}
+
+async function sendToSidePanel(msg: Record<string, unknown>): Promise<unknown> {
+  try {
+    return await chrome.runtime.sendMessage({
+      ...msg,
+      target: "sidepanel",
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (
+      !message.includes("Receiving end does not exist") &&
+      !message.includes("Could not establish connection")
+    ) {
+      console.warn("[PointFlow] Failed to send message to side panel:", err);
+    }
+    return null;
+  }
 }
 
 function configureSidePanel(): void {
   if (typeof chrome === "undefined" || !chrome.sidePanel?.setPanelBehavior) return;
-  void chrome.sidePanel
-    .setPanelBehavior({ openPanelOnActionClick: true })
-    .then(() => {
-      if (typeof chrome.action?.setPopup === "function") {
-        return chrome.action.setPopup({ popup: "" });
-      }
-      return undefined;
-    })
-    .catch(() => {});
-}
-
-async function setIcon(state: "green" | "blue"): Promise<void> {
-  await chrome.action.setIcon({
-    path: {
-      "16": `assets/icons/icon16-${state}.png`,
-      "48": `assets/icons/icon48-${state}.png`,
-      "128": `assets/icons/icon128-${state}.png`,
-    },
-  }).catch(() => {});
-}
-
-const BLOCKLIST_ALARM_NAME = "pw-blocklist-sync";
-
-function ensureBlocklistSyncAlarm(): void {
-  if (typeof chrome === "undefined" || !chrome.alarms) return;
-  void chrome.alarms.get(BLOCKLIST_ALARM_NAME, (existing) => {
-    if (!existing) {
-      chrome.alarms.create(BLOCKLIST_ALARM_NAME, { periodInMinutes: 24 * 60 });
-    }
-  });
-}
-
-if (typeof chrome !== "undefined" && chrome.alarms?.onAlarm) {
-  chrome.alarms.onAlarm.addListener((alarm) => {
-    if (alarm.name === BLOCKLIST_ALARM_NAME) {
-      void syncBlocklists().catch((err) => console.warn("[PointWise Blocklist]", err));
-    }
+  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch((err) => {
+    console.error("[PointFlow] Error configuring side panel behavior:", err);
   });
 }
 
@@ -409,55 +194,963 @@ configureSidePanel();
 
 chrome.runtime.onInstalled.addListener(() => {
   configureSidePanel();
-  void setIcon("blue");
-  ensureBlocklistSyncAlarm();
-  void syncBlocklists().catch(() => {});
 });
+
 chrome.runtime.onStartup.addListener(() => {
   configureSidePanel();
-  ensureBlocklistSyncAlarm();
-  void enqueue(async () => {
-    await clearSession();
-    await setIcon("blue");
-  });
+  void resetDiagnosticsState().catch(console.error);
 });
 
-chrome.webNavigation.onCommitted.addListener(({ tabId, frameId }) => {
-  if (frameId !== 0) return;
-  if (activeRequest?.tabId === tabId) activeRequest = undefined;
-  void enqueue(async () => {
-    const session = await loadSession();
-    if (session?.tabId !== tabId) return;
-    activeRequest = undefined;
-    await saveGuidanceRequest();
-  }).catch(console.error);
-});
+async function ensureContentScriptsInjected(tabId: number): Promise<boolean> {
+  try {
+    if (!chrome.scripting) return false;
 
-function handleNavigation({ tabId, frameId, url }: chrome.webNavigation.WebNavigationFramedCallbackDetails) {
-  if (frameId !== 0 || !isInjectableUrl(url)) return;
-  if (activeRequest?.tabId === tabId && !urlsMatch(activeRequest.pageUrl, url)) activeRequest = undefined;
+    await chrome.scripting
+      .insertCSS({
+        target: { tabId },
+        files: ["content/content-styles.css"],
+      })
+      .catch(() => {});
 
-  void enqueue(async () => {
-    const session = await loadSession();
-    if (!session?.on || !session.guiding || session.tabId !== tabId) return;
-    const tab = await chrome.tabs.get(tabId).catch(() => null);
-    if (!urlsMatch(tab?.url, url) || (tab?.pendingUrl && !urlsMatch(tab.pendingUrl, url))) return;
-    if (activeRequest?.tabId === tabId && urlsMatch(activeRequest.pageUrl, url)) return;
-    await pushNavigation(tabId, new URL(url).origin);
-    await startGuidance(tabId, url, session.taskGoal, Boolean(session.contextProvided));
-  }).catch(console.error);
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      files: [
+        "content/dom-extractor.js",
+        "content/ad-detector.js",
+        "content/element-highlighter.js",
+        "content/pointer-overlay.js",
+        "content/navigation-detector.js",
+        "content/content-main.js",
+      ],
+    });
+
+    return true;
+  } catch (err) {
+    console.warn(
+      `[PointFlow] Failed to inject content scripts into tab ${tabId}:`,
+      err instanceof Error ? err.message : err
+    );
+    return false;
+  }
 }
 
-chrome.webNavigation.onCompleted.addListener(handleNavigation);
-chrome.webNavigation.onHistoryStateUpdated.addListener(handleNavigation);
-chrome.webNavigation.onReferenceFragmentUpdated.addListener(handleNavigation);
+async function handleContentScriptReady(tabId: number) {
+  const state = getOrCreateTabState(tabId);
+  state.contentScriptReady = true;
+
+  const hasActiveGoal =
+    Boolean(state.goal) &&
+    (state.pendingGoal || (state.isActive && state.status !== "completed" && state.status !== "error"));
+
+  if (hasActiveGoal) {
+    state.pendingGoal = false;
+    state.status = "analyzing";
+
+    await sendToContentScript(tabId, {
+      type: "START_NAVIGATION",
+      goal: state.goal,
+      currentStep: state.currentStep,
+      steps: state.steps,
+    });
+
+    await sendToSidePanel({
+      type: "STATUS_UPDATE",
+      tabId,
+      ...serializeTabState(state),
+    });
+  }
+
+  return { success: true, tabId };
+}
+
+function mapConfidenceLevel(conf?: number): "high" | "medium" | "low" | undefined {
+  if (typeof conf !== "number") return undefined;
+  if (conf >= 0.7) return "high";
+  if (conf >= 0.45) return "medium";
+  return "low";
+}
+
+async function handleAnalyzePage(tabId: number, message: Record<string, unknown>) {
+  const state = getOrCreateTabState(tabId);
+  const pageContext = (message["pageContext"] as PointFlowPageContext | null) ?? null;
+  const elements = Array.isArray(message["elements"])
+    ? (message["elements"] as PointFlowElementDescriptor[])
+    : [];
+  const goal = typeof message["goal"] === "string" ? message["goal"] : undefined;
+  const navigationHistory = Array.isArray(message["navigationHistory"])
+    ? (message["navigationHistory"] as { text?: string; url?: string }[])
+    : undefined;
+
+  state.lastPageContext = pageContext;
+  state.lastElements = elements;
+  if (goal) state.goal = goal;
+
+  const activeGoal = state.goal;
+  if (!activeGoal) {
+    state.status = "idle";
+    return { success: false, error: "No active goal set for this tab." };
+  }
+
+  state.isActive = true;
+  state.status = "analyzing";
+  state.lastError = null;
+  if (!state.sessionStartedAt) {
+    state.sessionStartedAt = Date.now();
+  }
+
+  await sendToSidePanel({
+    type: "STATUS_UPDATE",
+    tabId,
+    ...serializeTabState(state),
+  });
+
+  const goalSnapshot = state.goal;
+  const urlSnapshot = pageContext?.url || "";
+  const startedAt = Date.now();
+
+  try {
+    const result: PointFlowAnalysisResult = await analyzePageForPointFlow({
+      goal: activeGoal,
+      pageContext,
+      elements,
+      ...(navigationHistory ? { navigationHistory } : {}),
+    });
+
+    const durationMs = Date.now() - startedAt;
+
+    // Stale-response guard if user stopped or navigated away during inference
+    const currentState = tabStates.get(tabId);
+    if (
+      !currentState ||
+      !currentState.isActive ||
+      currentState.goal !== goalSnapshot ||
+      (urlSnapshot && currentState.lastPageContext?.url !== urlSnapshot)
+    ) {
+      return { success: true, stale: true };
+    }
+
+    const plannerSource = result.plannerSource ?? "local";
+    const confValue =
+      result.type === "single" ? result.result.confidence : undefined;
+
+    await recordPlanOutcome(
+      {
+        source: plannerSource,
+        resultType: result.type,
+        ...(mapConfidenceLevel(confValue) ? { confidence: mapConfidenceLevel(confValue)! } : {}),
+      },
+      durationMs
+    );
+
+    switch (result.type) {
+      case "single": {
+        const { elementIndex, instruction, reason, confidence, autoClick } = result.result;
+        state.currentElementIndex = elementIndex;
+        state.currentConfidence = confidence;
+        state.status = "waiting";
+
+        await sendToContentScript(tabId, {
+          type: "HIGHLIGHT_ELEMENT",
+          elementIndex,
+          instruction,
+          reason: reason ?? "",
+          reasoning: reason ?? "",
+          confidence,
+          autoClick: Boolean(autoClick),
+        });
+
+        await sendToSidePanel({
+          type: "ANALYSIS_RESULT",
+          tabId,
+          result,
+          ...serializeTabState(state),
+        });
+        break;
+      }
+
+      case "multiple": {
+        state.currentElementIndex = null;
+        state.currentConfidence = null;
+        state.status = "waiting";
+
+        await sendToContentScript(tabId, {
+          type: "SHOW_CHOICES",
+          choices: result.result.choices,
+          instruction: result.result.instruction ?? "",
+          message: result.result.message ?? "",
+        });
+
+        await sendToSidePanel({
+          type: "ANALYSIS_RESULT",
+          tabId,
+          result,
+          ...serializeTabState(state),
+        });
+        break;
+      }
+
+      case "completed": {
+        state.currentElementIndex = null;
+        state.currentConfidence = null;
+        state.status = "completed";
+        state.isActive = false;
+        state.pendingGoal = false;
+        if (state.sessionStartedAt) {
+          await recordSessionEnded(Date.now() - state.sessionStartedAt);
+          state.sessionStartedAt = null;
+        }
+
+        await sendToContentScript(tabId, {
+          type: "NAVIGATION_COMPLETED",
+          message: result.result.message || "Goal completed",
+        });
+
+        await sendToSidePanel({
+          type: "GOAL_COMPLETED",
+          tabId,
+          message: result.result.message || "Goal completed!",
+          result,
+          ...serializeTabState(state),
+        });
+        break;
+      }
+
+      case "none": {
+        state.currentElementIndex = null;
+        state.currentConfidence = null;
+        state.status = "waiting";
+
+        await sendToSidePanel({
+          type: "ANALYSIS_RESULT",
+          tabId,
+          result,
+          ...serializeTabState(state),
+        });
+        break;
+      }
+    }
+
+    return { success: true, result, status: state.status };
+  } catch (err) {
+    const errorMessage = err instanceof Error ? err.message : "Failed to analyze page";
+    console.error("[PointFlow] Error analyzing page:", err);
+    state.status = "error";
+    state.lastError = errorMessage;
+
+    await recordPlanOutcome(
+      { source: "proxy", resultType: "none", error: true },
+      Date.now() - startedAt
+    );
+
+    await sendToSidePanel({
+      type: "ERROR",
+      tabId,
+      error: errorMessage,
+      ...serializeTabState(state),
+    });
+
+    return { success: false, error: errorMessage };
+  }
+}
+
+async function handleUserClicked(
+  tabId: number,
+  message: Record<string, unknown>,
+  sender: chrome.runtime.MessageSender
+) {
+  const state = getOrCreateTabState(tabId);
+  const elementIndex =
+    typeof message["elementIndex"] === "number" ? message["elementIndex"] : null;
+  const elementInfo = message["elementInfo"] ?? null;
+
+  state.currentStep += 1;
+  const stepRecord: StepRecord = {
+    step: state.currentStep,
+    elementIndex,
+    elementInfo,
+    url: sender?.tab?.url || state.lastPageContext?.url || null,
+    timestamp: Date.now(),
+  };
+
+  state.steps.push(stepRecord);
+  state.currentElementIndex = elementIndex;
+  state.currentConfidence = null;
+  state.status = "navigating";
+
+  await recordStepCompleted();
+
+  await sendToSidePanel({
+    type: "STEP_COMPLETED",
+    tabId,
+    step: stepRecord,
+    ...serializeTabState(state),
+  });
+
+  return {
+    success: true,
+    currentStep: state.currentStep,
+    step: stepRecord,
+  };
+}
+
+async function handleContentError(tabId: number, message: Record<string, unknown>) {
+  const state = getOrCreateTabState(tabId);
+  const rawErr = message["error"];
+  const errorMessage =
+    typeof rawErr === "string"
+      ? rawErr
+      : (rawErr as { message?: string } | undefined)?.message || "Unknown content script error";
+
+  state.status = "error";
+  state.lastError = errorMessage;
+
+  await sendToSidePanel({
+    type: "ERROR",
+    tabId,
+    error: errorMessage,
+    ...serializeTabState(state),
+  });
+
+  return { success: true };
+}
+
+async function handleSetGoal(message: Record<string, unknown>) {
+  const explicitTabId = typeof message["tabId"] === "number" ? message["tabId"] : null;
+  const activeTab =
+    explicitTabId !== null
+      ? (typeof chrome.tabs.get === "function"
+          ? await chrome.tabs.get(explicitTabId).catch(() => null)
+          : null)
+      : await getActiveTab();
+  const tabId = explicitTabId ?? activeTab?.id ?? null;
+
+  if (tabId === null) {
+    const error = "No active tab found.";
+    await sendToSidePanel({ type: "ERROR", error });
+    return { success: false, error };
+  }
+
+  const goal = typeof message["goal"] === "string" ? message["goal"].trim() : "";
+  if (!goal) {
+    return { success: false, error: "Goal cannot be empty." };
+  }
+
+  // If currently on a chrome://, edge://, about:blank, or extension page, offer matching websites
+  if (isRestrictedBrowserUrl(activeTab?.url)) {
+    const recRes = await recommendSites(goal, "en").catch(() => null);
+    const error =
+      recRes && recRes.results.length > 0
+        ? "This tab isn't a website yet. Pick a verified site below to open and start navigation."
+        : "Cannot access this browser page. Open a regular website or use Find Site.";
+    await sendToSidePanel({
+      type: "SITE_SUGGESTIONS",
+      tabId,
+      goal,
+      recommendations: recRes,
+      message: error,
+    });
+    return { success: false, tabId, needsWebsiteSelection: true, recommendations: recRes, error };
+  }
+
+  const state = resetTabState(tabId);
+  state.goal = goal;
+  state.isActive = true;
+  state.status = "analyzing";
+  state.pendingGoal = false;
+  state.sessionStartedAt = Date.now();
+
+  await sendToSidePanel({
+    type: "STATUS_UPDATE",
+    tabId,
+    ...serializeTabState(state),
+  });
+
+  let response = (await sendToContentScript(tabId, {
+    type: "START_NAVIGATION",
+    goal,
+  })) as { success?: boolean; error?: string } | null;
+
+  if (response === null) {
+    const injected = await ensureContentScriptsInjected(tabId);
+    if (injected) {
+      response = (await sendToContentScript(tabId, {
+        type: "START_NAVIGATION",
+        goal,
+      })) as { success?: boolean; error?: string } | null;
+    }
+  }
+
+  if (response === null) {
+    const recRes = await recommendSites(goal, "en").catch(() => null);
+    if (recRes && recRes.results.length > 0) {
+      state.status = "idle";
+      state.isActive = false;
+      state.sessionStartedAt = null;
+      await sendToSidePanel({
+        type: "SITE_SUGGESTIONS",
+        tabId,
+        goal,
+        recommendations: recRes,
+        message: "Cannot inject on this tab — open one of these verified websites instead.",
+      });
+      return {
+        success: false,
+        tabId,
+        needsWebsiteSelection: true,
+        recommendations: recRes,
+        error: "Cannot access this page.",
+      };
+    }
+
+    const error =
+      "Cannot access this page. Try navigating to a regular website (not a chrome:// or extension page) and try again.";
+    state.status = "error";
+    state.isActive = false;
+    state.sessionStartedAt = null;
+    state.lastError = error;
+
+    await sendToSidePanel({
+      type: "ERROR",
+      tabId,
+      error,
+      ...serializeTabState(state),
+    });
+
+    return { success: false, tabId, error };
+  }
+
+  if (response.success === false) {
+    const error = response.error || "Failed to start navigation on this page.";
+    state.status = "error";
+    state.isActive = false;
+    state.sessionStartedAt = null;
+    state.lastError = error;
+
+    await sendToSidePanel({
+      type: "ERROR",
+      tabId,
+      error,
+      ...serializeTabState(state),
+    });
+
+    return { success: false, tabId, error };
+  }
+
+  state.contentScriptReady = true;
+  state.pendingGoal = false;
+
+  return {
+    success: true,
+    tabId,
+    state: serializeTabState(state),
+  };
+}
+
+async function handleStopNavigation(message: Record<string, unknown>) {
+  const tabId =
+    typeof message["tabId"] === "number" ? message["tabId"] : await getActiveTabId();
+  if (tabId === null) {
+    return { success: false, error: "No active tab found." };
+  }
+
+  const prev = tabStates.get(tabId);
+  if (prev?.isActive && prev.sessionStartedAt) {
+    await recordSessionEnded(Date.now() - prev.sessionStartedAt);
+  }
+
+  await sendToContentScript(tabId, { type: "STOP_NAVIGATION" });
+
+  const state = resetTabState(tabId);
+
+  await sendToSidePanel({
+    type: "NAVIGATION_STOPPED",
+    tabId,
+    ...serializeTabState(state),
+  });
+
+  return {
+    success: true,
+    tabId,
+    state: serializeTabState(state),
+  };
+}
+
+async function handleAutoClick(message: Record<string, unknown>) {
+  const tabId =
+    typeof message["tabId"] === "number" ? message["tabId"] : await getActiveTabId();
+  if (tabId === null) {
+    return { success: false, error: "No active tab found." };
+  }
+
+  const state = getOrCreateTabState(tabId);
+  const elementIndex =
+    typeof message["elementIndex"] === "number"
+      ? message["elementIndex"]
+      : state.currentElementIndex;
+
+  if (elementIndex === null || elementIndex === undefined) {
+    return { success: false, error: "No current element index available for auto-click." };
+  }
+
+  const response = (await sendToContentScript(tabId, {
+    type: "AUTO_CLICK",
+    elementIndex,
+    ...(state.currentConfidence !== null ? { confidence: state.currentConfidence } : {}),
+  })) as { success?: boolean; clicked?: boolean; blocked?: boolean; reason?: string } | null;
+
+  if (response === null) {
+    return { success: false, error: "Failed to reach content script for auto-click." };
+  }
+
+  if (response.blocked || response.success === false) {
+    const reason = response.reason || "Auto-click was blocked for safety — please click it yourself.";
+    await sendToSidePanel({
+      type: "STATUS_UPDATE",
+      tabId,
+      status: "waiting",
+      message: reason,
+    });
+    return { success: false, blocked: Boolean(response.blocked), error: reason };
+  }
+
+  state.currentStep += 1;
+  state.status = "navigating";
+  await recordStepCompleted();
+
+  await sendToSidePanel({
+    type: "STEP_COMPLETED",
+    tabId,
+    ...serializeTabState(state),
+  });
+
+  return { success: true, tabId, elementIndex };
+}
+
+async function handleGetStatus(message: Record<string, unknown>) {
+  const [activeTab, settings] = await Promise.all([
+    typeof message["tabId"] === "number"
+      ? Promise.resolve({ id: message["tabId"] } as chrome.tabs.Tab)
+      : getActiveTab(),
+    loadExtensionSettings(),
+  ]);
+  const tabId = activeTab?.id ?? null;
+  const engineSummary = formatEngineSummary(settings);
+  const safeSettings = {
+    engineMode: settings.engineMode,
+    geminiModel: settings.geminiModel,
+  };
+
+  if (tabId === null) {
+    return {
+      success: false,
+      error: "No active tab found.",
+      state: createDefaultTabState(),
+      engineSummary,
+      settings: safeSettings,
+      isWebUrl: false,
+    };
+  }
+
+  const state = getOrCreateTabState(tabId);
+  const serialized = serializeTabState(state);
+  return {
+    success: true,
+    tabId,
+    isWebUrl: isWebUrl(activeTab?.url),
+    tabUrl: activeTab?.url ?? null,
+    ...serialized,
+    state: serialized,
+    engineSummary,
+    settings: safeSettings,
+  };
+}
+
+async function handleRecommendSites(message: Record<string, unknown>) {
+  const goal = typeof message["goal"] === "string" ? message["goal"].trim() : "";
+  const forceWebSearch = Boolean(message["forceWebSearch"]);
+  const result = await recommendSites(goal, "en", { forceWebSearch });
+  return {
+    ok: true,
+    success: true,
+    ...result,
+  };
+}
+
+async function handleOpenSiteForGuidance(message: Record<string, unknown>) {
+  const rawUrl = typeof message["url"] === "string" ? message["url"].trim() : "";
+  if (!isWebUrl(rawUrl)) {
+    return { ok: false, success: false, error: "Invalid website URL." };
+  }
+  const goal = typeof message["goal"] === "string" ? message["goal"].trim() : "";
+
+  const currentTabId = await getActiveTabId();
+  let targetTab: chrome.tabs.Tab | null = null;
+
+  if (currentTabId !== null && typeof chrome.tabs.update === "function") {
+    targetTab = await chrome.tabs.update(currentTabId, { url: rawUrl, active: true }).catch(() => null);
+  }
+  if (!targetTab && typeof chrome.tabs.create === "function") {
+    targetTab = await chrome.tabs.create({ url: rawUrl, active: true }).catch(() => null);
+  }
+
+  const targetTabId = targetTab?.id ?? currentTabId;
+  if (targetTabId === null) {
+    return { ok: false, success: false, error: "Could not open website tab." };
+  }
+
+  const state = resetTabState(targetTabId);
+  if (goal) {
+    state.goal = goal;
+    state.isActive = true;
+    state.pendingGoal = true;
+    state.status = "navigating";
+    state.sessionStartedAt = Date.now();
+    await sendToSidePanel({
+      type: "STATUS_UPDATE",
+      tabId: targetTabId,
+      message: `Opening ${new URL(rawUrl).hostname}...`,
+      ...serializeTabState(state),
+    });
+  }
+
+  return { ok: true, success: true, tabId: targetTabId, url: rawUrl };
+}
+
+async function readStorageBytes(area?: chrome.storage.StorageArea): Promise<number | null> {
+  if (!area || typeof area.getBytesInUse !== "function") return null;
+  try {
+    return await area.getBytesInUse(null);
+  } catch {
+    return null;
+  }
+}
+
+async function queryOffscreenDiagnostics(): Promise<OffscreenDiagnostics> {
+  const empty: OffscreenDiagnostics = {
+    active: false,
+    extractorLoaded: false,
+    crossEncoderLoaded: false,
+    inferenceCount: 0,
+    avgInferenceMs: null,
+    lastInferenceMs: null,
+    memory: null,
+  };
+  if (typeof chrome === "undefined" || typeof chrome.offscreen?.hasDocument !== "function") {
+    return empty;
+  }
+  const hasDoc = await chrome.offscreen.hasDocument().catch(() => false);
+  if (!hasDoc) return empty;
+
+  const reply = (await Promise.race([
+    chrome.runtime
+      .sendMessage({ type: "GET_OFFSCREEN_DIAGNOSTICS" } satisfies ExtMessage)
+      .catch(() => null),
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), 500)),
+  ])) as (OffscreenDiagnostics & { ok?: boolean }) | null;
+
+  if (!reply?.ok) {
+    return { ...empty, active: true };
+  }
+  return {
+    active: true,
+    extractorLoaded: Boolean(reply.extractorLoaded),
+    crossEncoderLoaded: Boolean(reply.crossEncoderLoaded),
+    inferenceCount: reply.inferenceCount ?? 0,
+    avgInferenceMs: reply.avgInferenceMs ?? null,
+    lastInferenceMs: reply.lastInferenceMs ?? null,
+    memory: reply.memory ?? null,
+  };
+}
+
+async function collectDiagnosticsSnapshot(): Promise<DiagnosticsSnapshot> {
+  const activeTabId = await getActiveTabId();
+  const activeState = activeTabId !== null ? tabStates.get(activeTabId) : undefined;
+  const anyActiveState =
+    activeState?.isActive
+      ? activeState
+      : Array.from(tabStates.values()).find((s) => s.isActive);
+
+  const [state, offscreen, localBytes, sessionBytes] = await Promise.all([
+    loadDiagnosticsState(),
+    queryOffscreenDiagnostics(),
+    readStorageBytes(typeof chrome !== "undefined" ? chrome.storage?.local : undefined),
+    readStorageBytes(typeof chrome !== "undefined" ? chrome.storage?.session : undefined),
+  ]);
+
+  const sessionOn = Boolean(anyActiveState?.isActive);
+  return {
+    state,
+    sessionOn,
+    sessionCreatedAt: sessionOn ? (anyActiveState?.sessionStartedAt ?? null) : null,
+    sessionGuiding: Boolean(
+      anyActiveState?.isActive &&
+        (anyActiveState.status === "analyzing" ||
+          anyActiveState.status === "waiting" ||
+          anyActiveState.status === "navigating")
+    ),
+    swMemory: readMemorySample(),
+    offscreen,
+    storageBytes: {
+      local: localBytes,
+      session: sessionBytes,
+    },
+    collectedAt: Date.now(),
+  };
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (!message || message.target === "sidepanel") return false;
+
+  const msgType = (message.type || message.action) as string | undefined;
+  if (!msgType) return false;
+
+  if (
+    msgType === "RANK_ELEMENTS" ||
+    msgType === "EMBED_TEXTS" ||
+    msgType === "GET_OFFSCREEN_DIAGNOSTICS"
+  ) {
+    return false;
+  }
+
+  void (async () => {
+    try {
+      const senderTabId = sender?.tab?.id ?? null;
+
+      switch (msgType) {
+        case "CONTENT_SCRIPT_READY": {
+          const tabId =
+            senderTabId ??
+            (typeof message.tabId === "number" ? message.tabId : await getActiveTabId());
+          if (tabId === null) {
+            sendResponse({ success: false, error: "Missing tabId for CONTENT_SCRIPT_READY." });
+            return;
+          }
+          sendResponse(await handleContentScriptReady(tabId));
+          break;
+        }
+
+        case "ANALYZE_PAGE": {
+          const tabId =
+            senderTabId ??
+            (typeof message.tabId === "number" ? message.tabId : await getActiveTabId());
+          if (tabId === null) {
+            sendResponse({ success: false, error: "Missing tabId for ANALYZE_PAGE." });
+            return;
+          }
+          sendResponse(await handleAnalyzePage(tabId, message));
+          break;
+        }
+
+        case "USER_CLICKED": {
+          const tabId =
+            senderTabId ??
+            (typeof message.tabId === "number" ? message.tabId : await getActiveTabId());
+          if (tabId === null) {
+            sendResponse({ success: false, error: "Missing tabId for USER_CLICKED." });
+            return;
+          }
+          sendResponse(await handleUserClicked(tabId, message, sender));
+          break;
+        }
+
+        case "CHOICE_SELECTED": {
+          const tabId =
+            senderTabId ??
+            (typeof message.tabId === "number" ? message.tabId : await getActiveTabId());
+          if (tabId === null) {
+            sendResponse({ success: false, error: "Missing tabId for CHOICE_SELECTED." });
+            return;
+          }
+          const state = getOrCreateTabState(tabId);
+          const elementIndex =
+            typeof message.elementIndex === "number" ? message.elementIndex : null;
+          const choice = (message.choice || {}) as Partial<PointFlowChoice>;
+          const instruction = choice.title
+            ? `Click "${choice.title}" to continue`
+            : "Click the selected element to continue";
+          const reason = choice.description || "";
+          const confidence = choice.confidence ?? 0.8;
+
+          state.currentElementIndex = elementIndex;
+          state.currentConfidence = confidence;
+          state.status = "waiting";
+
+          if (elementIndex !== null) {
+            await sendToContentScript(tabId, {
+              type: "HIGHLIGHT_ELEMENT",
+              elementIndex,
+              instruction,
+              reason,
+              confidence,
+            });
+          }
+
+          await sendToSidePanel({
+            type: "SHOW_INSTRUCTION",
+            tabId,
+            instruction,
+            reason,
+            confidence,
+          });
+
+          sendResponse({ success: true, elementIndex });
+          break;
+        }
+
+        case "ERROR": {
+          const tabId =
+            senderTabId ??
+            (typeof message.tabId === "number" ? message.tabId : await getActiveTabId());
+          if (tabId === null) {
+            sendResponse({ success: false, error: "Missing tabId for ERROR." });
+            return;
+          }
+          sendResponse(await handleContentError(tabId, message));
+          break;
+        }
+
+        case "SET_GOAL":
+          sendResponse(await handleSetGoal(message));
+          break;
+
+        case "STOP_NAVIGATION":
+          sendResponse(await handleStopNavigation(message));
+          break;
+
+        case "AUTO_CLICK":
+          sendResponse(await handleAutoClick(message));
+          break;
+
+        case "GET_STATUS":
+          sendResponse(await handleGetStatus(message));
+          break;
+
+        case "GET_MODEL_SETTINGS": {
+          const settings = await loadExtensionSettings();
+          sendResponse({
+            ok: true,
+            settings: {
+              engineMode: settings.engineMode,
+              geminiModel: settings.geminiModel,
+            },
+            engineSummary: formatEngineSummary(settings),
+          });
+          break;
+        }
+
+        case "SAVE_MODEL_SETTINGS": {
+          const settings = await saveExtensionSettings(message.settings ?? {});
+          const engineSummary = formatEngineSummary(settings);
+          await sendToSidePanel({
+            type: "MODEL_SETTINGS_UPDATED",
+            settings: {
+              engineMode: settings.engineMode,
+              geminiModel: settings.geminiModel,
+            },
+            engineSummary,
+          });
+          sendResponse({ ok: true, engineSummary });
+          break;
+        }
+
+        case "RECOMMEND_SITES": {
+          sendResponse(await handleRecommendSites(message));
+          break;
+        }
+
+        case "OPEN_SITE_FOR_GUIDANCE": {
+          sendResponse(await handleOpenSiteForGuidance(message));
+          break;
+        }
+
+        case "GET_DIAGNOSTICS": {
+          const snapshot = await collectDiagnosticsSnapshot();
+          sendResponse({ ok: true, snapshot });
+          break;
+        }
+
+        case "RESET_DIAGNOSTICS": {
+          await resetDiagnosticsState();
+          const snapshot = await collectDiagnosticsSnapshot();
+          sendResponse({ ok: true, snapshot });
+          break;
+        }
+
+        default:
+          sendResponse({ success: false, error: `Unknown message type: ${msgType}` });
+          break;
+      }
+    } catch (err) {
+      console.error(`[PointFlow] Unhandled error processing "${msgType}":`, err);
+      sendResponse({
+        success: false,
+        error: err instanceof Error ? err.message : "Internal background error",
+      });
+    }
+  })();
+
+  return true;
+});
 
 chrome.tabs.onRemoved.addListener((tabId) => {
-  if (activeRequest?.tabId === tabId) activeRequest = undefined;
-  void enqueue(async () => {
-    const session = await loadSession();
-    if (session?.tabId !== tabId) return;
-    await clearSession();
-    await setIcon("blue");
-  }).catch(console.error);
+  const prev = tabStates.get(tabId);
+  if (prev?.isActive && prev.sessionStartedAt) {
+    void recordSessionEnded(Date.now() - prev.sessionStartedAt);
+  }
+  tabStates.delete(tabId);
+});
+
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  void (async () => {
+    try {
+      const state = tabStates.get(tabId);
+      if (!state) return;
+
+      if (changeInfo.status === "loading") {
+        state.contentScriptReady = false;
+        if (state.isActive && state.goal) {
+          state.status = "navigating";
+          state.currentElementIndex = null;
+          state.currentConfidence = null;
+          await sendToSidePanel({
+            type: "PAGE_LOADING",
+            tabId,
+            url: changeInfo.url || tab?.url || null,
+            ...serializeTabState(state),
+          });
+        }
+      } else if (changeInfo.status === "complete") {
+        await sendToSidePanel({
+          type: "PAGE_LOADED",
+          tabId,
+          url: tab?.url || null,
+          title: tab?.title || null,
+          ...serializeTabState(state),
+        });
+        if (state.pendingGoal && state.goal && !state.contentScriptReady && isWebUrl(tab?.url)) {
+          const injected = await ensureContentScriptsInjected(tabId);
+          if (injected && state.pendingGoal) {
+            await handleContentScriptReady(tabId);
+          }
+        }
+      }
+    } catch (err) {
+      console.error(`[PointFlow] Error in tabs.onUpdated for tab ${tabId}:`, err);
+    }
+  })();
+});
+
+chrome.tabs.onActivated.addListener((activeInfo) => {
+  void (async () => {
+    try {
+      const state = getOrCreateTabState(activeInfo.tabId);
+      await sendToSidePanel({
+        type: "TAB_ACTIVATED",
+        tabId: activeInfo.tabId,
+        ...serializeTabState(state),
+      });
+    } catch (err) {
+      console.error("[PointFlow] Error in tabs.onActivated:", err);
+    }
+  })();
 });

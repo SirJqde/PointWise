@@ -1,0 +1,1061 @@
+{
+  "id": "pw_019",
+  "source_name": "github_docs_home",
+  "url": "https://docs.github.com/en",
+  "title": "GitHub Docs",
+  "elements": [
+    {
+      "selector": "a[href=\"#main-content\"]",
+      "role": "link",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en\"]",
+      "role": "link",
+      "label": "Github Home",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(5)",
+      "role": "button",
+      "label": "Search or ask Copilot",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(6)",
+      "role": "button",
+      "label": "Menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(7)",
+      "role": "button",
+      "label": "Search for anything...",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 176,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started\"]",
+      "role": "link",
+      "label": "Get started",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/migrations\"]",
+      "role": "link",
+      "label": "Migrations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/account-and-profile\"]",
+      "role": "link",
+      "label": "Account and profile",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/subscriptions-and-notifications\"]",
+      "role": "link",
+      "label": "Subscriptions & notifications",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 232,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/authentication\"]",
+      "role": "link",
+      "label": "Authentication",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/billing\"]",
+      "role": "link",
+      "label": "Billing and payments",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/site-policy\"]",
+      "role": "link",
+      "label": "Site policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/codespaces\"]",
+      "role": "link",
+      "label": "Codespaces",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/repositories\"]",
+      "role": "link",
+      "label": "Repositories",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pull-requests\"]",
+      "role": "link",
+      "label": "Pull requests",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/discussions\"]",
+      "role": "link",
+      "label": "GitHub Discussions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/integrations\"]",
+      "role": "link",
+      "label": "Integrations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot\"]",
+      "role": "link",
+      "label": "GitHub Copilot",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot/get-started/plans\"]",
+      "role": "link",
+      "label": "Plans",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot/how-tos/use-copilot-agents/cloud-agent\"]",
+      "role": "link",
+      "label": "Copilot cloud agent",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot/tutorials\"]",
+      "role": "link",
+      "label": "Tutorials",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot/tutorials/copilot-cookbook\"]",
+      "role": "link",
+      "label": "GitHub Copilot Cookbook",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot/tutorials/customization-library\"]",
+      "role": "link",
+      "label": "Customization library",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/copilot/how-tos/copilot-cli\"]",
+      "role": "link",
+      "label": "Copilot CLI",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/actions\"]",
+      "role": "link",
+      "label": "GitHub Actions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/packages\"]",
+      "role": "link",
+      "label": "GitHub Packages",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/pages\"]",
+      "role": "link",
+      "label": "GitHub Pages",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/code-security\"]",
+      "role": "link",
+      "label": "Security and code quality",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/code-security/how-tos/secure-your-secrets\"]",
+      "role": "link",
+      "label": "Secure your secrets",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/code-security/how-tos/find-and-fix-code-vulnerabilities\"]",
+      "role": "link",
+      "label": "Find and fix code vulnerabilities",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 264,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/code-security/how-tos/secure-your-supply-chain\"]",
+      "role": "link",
+      "label": "Secure your supply chain",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/code-security/how-tos/maintain-quality-code\"]",
+      "role": "link",
+      "label": "Maintain quality code",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/code-security/how-tos/secure-at-scale\"]",
+      "role": "link",
+      "label": "Secure at scale",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/github-cli\"]",
+      "role": "link",
+      "label": "GitHub CLI",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/get-started/using-github/github-mobile\"]",
+      "role": "link",
+      "label": "GitHub Mobile",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/desktop\"]",
+      "role": "link",
+      "label": "GitHub Desktop",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/issues\"]",
+      "role": "link",
+      "label": "GitHub Issues",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/issues/planning-and-tracking-with-projects\"]",
+      "role": "link",
+      "label": "Projects",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/search-github\"]",
+      "role": "link",
+      "label": "Search on GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/organizations\"]",
+      "role": "link",
+      "label": "Organizations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/enterprise-cloud@latest/admin/enterprise-onboarding\"]",
+      "role": "link",
+      "label": "Enterprise onboarding",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/enterprise-cloud@latest/admin\"]",
+      "role": "link",
+      "label": "Enterprise administrators",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/apps\"]",
+      "role": "link",
+      "label": "Apps",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/rest\"]",
+      "role": "link",
+      "label": "REST API",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/graphql\"]",
+      "role": "link",
+      "label": "GraphQL API",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/webhooks\"]",
+      "role": "link",
+      "label": "Webhooks",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/communities\"]",
+      "role": "link",
+      "label": "Building communities",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/sponsors\"]",
+      "role": "link",
+      "label": "GitHub Sponsors",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/education\"]",
+      "role": "link",
+      "label": "GitHub Education",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/nonprofit\"]",
+      "role": "link",
+      "label": "GitHub for Nonprofits",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/support\"]",
+      "role": "link",
+      "label": "GitHub Support",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/contributing\"]",
+      "role": "link",
+      "label": "Contribute to GitHub Docs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 200,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://codeql.github.com/docs\"]",
+      "role": "link",
+      "label": "CodeQL query writing",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://electronjs.org/docs/latest\"]",
+      "role": "link",
+      "label": "Electron",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://docs.npmjs.com/\"]",
+      "role": "link",
+      "label": "npm",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://wellarchitected.github.com/\"]",
+      "role": "link",
+      "label": "GitHub Well-Architected",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://github.com\"]",
+      "role": "link",
+      "label": "GitHub",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(61)",
+      "role": "button",
+      "label": "Back to top",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 88,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "input:nth-of-type(62)",
+      "role": "input",
+      "label": "survey-token",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "text"
+    },
+    {
+      "selector": "#survey-yes",
+      "role": "input",
+      "label": "Yes",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "radio"
+    },
+    {
+      "selector": "#survey-no",
+      "role": "input",
+      "label": "No",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "inputType": "radio"
+    },
+    {
+      "selector": "a[href=\"https://github.com/github/docs/blob/main/content/index.md\"]",
+      "role": "link",
+      "label": "Make a contribution",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#ask-community",
+      "role": "link",
+      "label": "Ask the GitHub community",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "#support",
+      "role": "link",
+      "label": "Contact support",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://services.github.com\"]",
+      "role": "link",
+      "label": "Expert services",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://github.blog\"]",
+      "role": "link",
+      "label": "Blog",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/site-policy/github-terms/github-terms-of-service\"]",
+      "role": "link",
+      "label": "Terms",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"/en/site-policy/privacy-policies/github-general-privacy-statement\"]",
+      "role": "link",
+      "label": "Privacy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.githubstatus.com/\"]",
+      "role": "link",
+      "label": "Status",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://github.com/pricing\"]",
+      "role": "link",
+      "label": "Pricing",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

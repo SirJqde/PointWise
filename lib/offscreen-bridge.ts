@@ -5,6 +5,7 @@
 // (site-recommender).
 // ============================================================
 
+import { recordSlmInference } from "./diagnostics.js";
 import type { ExtMessage } from "./types.js";
 
 const OFFSCREEN_URL = "offscreen.html";
@@ -80,9 +81,18 @@ export async function sendToOffscreen<T>(message: ExtMessage): Promise<T> {
 
 export async function embedTextsViaOffscreen(texts: string[]): Promise<number[][]> {
   if (texts.length === 0) return [];
-  const res = await sendToOffscreen<{ ok: true; embeddings: number[][] }>({
+  const startedAt = Date.now();
+  const res = await sendToOffscreen<{
+    ok: true;
+    embeddings: number[][];
+    telemetry?: { durationMs?: number };
+  }>({
     type: "EMBED_TEXTS",
     texts,
+  });
+  void recordSlmInference({
+    kind: "embed",
+    durationMs: res.telemetry?.durationMs ?? Date.now() - startedAt,
   });
   return res.embeddings;
 }

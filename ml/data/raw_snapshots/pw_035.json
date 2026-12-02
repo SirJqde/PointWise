@@ -1,0 +1,285 @@
+{
+  "id": "pw_035",
+  "source_name": "job_board_career_portal",
+  "url": "https://talentbridge.example.io/jobs/search",
+  "title": "TalentBridge Jobs - Search & Apply",
+  "elements": [
+    {
+      "selector": "a[href='/jobs']",
+      "role": "link",
+      "label": "Find Jobs",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 95,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Top navigation"
+    },
+    {
+      "selector": "a[href='/companies']",
+      "role": "link",
+      "label": "Company Reviews",
+      "tagName": "a",
+      "rect": {
+        "x": 132,
+        "y": 20,
+        "width": 145,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Top navigation"
+    },
+    {
+      "selector": "a[href='/applications']",
+      "role": "link",
+      "label": "My Applications",
+      "tagName": "a",
+      "rect": {
+        "x": 290,
+        "y": 20,
+        "width": 140,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Top navigation"
+    },
+    {
+      "selector": "input#job-title-search",
+      "role": "searchbox",
+      "label": "Job title, keywords, or company",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 95,
+        "width": 290,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Job search bar",
+      "inputType": "search"
+    },
+    {
+      "selector": "input#job-location-input",
+      "role": "textbox",
+      "label": "City, state, or remote",
+      "tagName": "input",
+      "rect": {
+        "x": 328,
+        "y": 95,
+        "width": 210,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Job search bar",
+      "inputType": "text"
+    },
+    {
+      "selector": "button#find-jobs-btn",
+      "role": "button",
+      "label": "Search jobs",
+      "tagName": "button",
+      "rect": {
+        "x": 552,
+        "y": 95,
+        "width": 130,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Job search bar"
+    },
+    {
+      "selector": "button#filter-remote-btn",
+      "role": "checkbox",
+      "label": "Remote work only",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 165,
+        "width": 165,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Filters"
+    },
+    {
+      "selector": "select#salary-filter",
+      "role": "combobox",
+      "label": "Minimum salary range",
+      "tagName": "select",
+      "rect": {
+        "x": 204,
+        "y": 165,
+        "width": 185,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Filters"
+    },
+    {
+      "selector": "select#experience-level",
+      "role": "combobox",
+      "label": "Experience level",
+      "tagName": "select",
+      "rect": {
+        "x": 404,
+        "y": 165,
+        "width": 175,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Filters"
+    },
+    {
+      "selector": "button#apply-now-btn",
+      "role": "button",
+      "label": "Apply now for Senior Frontend Engineer",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 255,
+        "width": 275,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Selected listing"
+    },
+    {
+      "selector": "button#save-job-btn",
+      "role": "button",
+      "label": "Save job to bookmarks",
+      "tagName": "button",
+      "rect": {
+        "x": 315,
+        "y": 255,
+        "width": 185,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Selected listing"
+    },
+    {
+      "selector": "input#upload-resume-pdf",
+      "role": "button",
+      "label": "Upload resume or CV (PDF/DOCX)",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 345,
+        "width": 265,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick application",
+      "inputType": "file",
+      "hasFileInput": true
+    },
+    {
+      "selector": "input#linkedin-url-input",
+      "role": "textbox",
+      "label": "Portfolio or LinkedIn profile URL",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 415,
+        "width": 310,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick application",
+      "inputType": "url"
+    },
+    {
+      "selector": "button#submit-app-btn",
+      "role": "button",
+      "label": "Submit job application",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 485,
+        "width": 205,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Quick application"
+    },
+    {
+      "selector": "button#create-alert-btn",
+      "role": "button",
+      "label": "Create email job alert",
+      "tagName": "button",
+      "rect": {
+        "x": 248,
+        "y": 485,
+        "width": 200,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Search tools"
+    },
+    {
+      "selector": "button#withdraw-app-btn",
+      "role": "button",
+      "label": "Withdraw submitted application",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 575,
+        "width": 240,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Application tracker"
+    },
+    {
+      "selector": "a#interview-prep",
+      "role": "link",
+      "label": "Read interview preparation tips",
+      "tagName": "a",
+      "rect": {
+        "x": 280,
+        "y": 575,
+        "width": 225,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Resources"
+    }
+  ]
+}

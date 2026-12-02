@@ -6,9 +6,36 @@
 (function () {
   'use strict';
 
-  // Prevent duplicate initialization if script is injected multiple times
-  if (window.PointFlowContentMain && window.PointFlowContentMain._initialized) {
+  const currentRuntimeId =
+    (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) || 'default';
+
+  // Prevent duplicate initialization for the same active extension runtime
+  if (
+    window.PointFlowContentMain &&
+    window.PointFlowContentMain._initialized &&
+    window.PointFlowContentMain._runtimeId === currentRuntimeId
+  ) {
     return;
+  }
+
+  if (window.PointFlowContentMain && typeof window.PointFlowContentMain.cleanup === 'function') {
+    try {
+      window.PointFlowContentMain.cleanup();
+    } catch (_err) {
+      // Ignore cleanup errors from an invalidated previous runtime
+    }
+    try {
+      if (
+        typeof chrome !== 'undefined' &&
+        chrome.runtime &&
+        chrome.runtime.onMessage &&
+        typeof window.PointFlowContentMain.onMessage === 'function'
+      ) {
+        chrome.runtime.onMessage.removeListener(window.PointFlowContentMain.onMessage);
+      }
+    } catch (_err) {
+      // Ignore listener removal errors from an invalidated context
+    }
   }
 
   const LOG_PREFIX = '[PointFlow ContentMain]';
@@ -794,6 +821,7 @@
 
   const PointFlowContentMain = {
     _initialized: true,
+    _runtimeId: currentRuntimeId,
     isActive: false,
     currentGoal: null,
     currentStep: 0,

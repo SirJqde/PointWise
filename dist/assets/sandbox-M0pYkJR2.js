@@ -1,4 +1,0 @@
-import{b as m}from"./ai-planner-C6TzzVY7.js";import{p as g,D as d,e as l,a as y}from"./settings-CkNHacVN.js";window.addEventListener("message",async s=>{var t,r,n;if(((t=s.data)==null?void 0:t.type)!=="SNAPSHOT_READY")return;const e=s.data.snapshot,o=s.data.taskGoal??"",i=s.data.apiKey??"";try{const a=await u(e,o,i);(r=s.source)==null||r.postMessage({type:"PLAN_READY",plan:a},{targetOrigin:"*"})}catch(a){console.error("[PointWise sandbox] Plan generation failed:",a),(n=s.source)==null||n.postMessage({type:"PLAN_ERROR",message:String(a)},{targetOrigin:"*"})}});async function u(s,e,o){var c,p;const i=`${m(e,s.url,!0)}
-
-Page Elements:
-${JSON.stringify(s.elements)}`,t=await g({model:d,payload:{messages:[{role:"user",content:i}],max_tokens:2048},...o?{apiKeyOverride:o}:{}});if(!t.ok)throw new Error(`AI API error ${t.status}`);const r=await t.json(),n=l((p=(c=r.choices)==null?void 0:c[0])==null?void 0:p.message)||"{}",a=y(n);return{taskGoal:e,steps:a.steps??[]}}

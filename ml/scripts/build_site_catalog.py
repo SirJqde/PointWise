@@ -27,9 +27,7 @@ ST_MODEL_MAP = {
 }
 
 TRANCO_ZIP_URL = "https://tranco-list.eu/top-1m.csv.zip"
-WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql"
 
-# Curated verified catalog spanning Indian & global gov portals, transit, banking, education, tech, travel, and shopping.
 SEED_SITES = [
     # Indian Government, Identity, Civic & Tax
     {
@@ -166,7 +164,7 @@ SEED_SITES = [
         "title": "BMTC — Bengaluru Metropolitan Transport Corporation",
         "category": "transport",
         "trust_tier": "VERIFIED_OFFICIAL",
-        "tags": ["bmtc bus pass student pass monthly pass bangalore bus route timings"],
+        "tags": ["bmtc bus pass student pass monthly pass bangalore bus route timings vayu vajra"],
     },
     {
         "domain": "ksrtc.in",
@@ -225,12 +223,12 @@ SEED_SITES = [
         "tags": ["company registration din llp filing corporate compliance"],
     },
     {
-        "domain": "onlineservices.nsdl.com",
-        "url": "https://www.onlineservices.nsdl.com",
-        "title": "Protean (NSDL) PAN Services",
+        "domain": "onlineservices.proteantech.in",
+        "url": "https://www.onlineservices.proteantech.in/paam/endUserRegisterContact.html",
+        "title": "Protean (formerly NSDL) PAN Services",
         "category": "government",
         "trust_tier": "ESTABLISHED",
-        "tags": ["apply new pan card pan correction reprint e-pan"],
+        "tags": ["apply new pan card pan correction reprint e-pan nsdl protean"],
     },
     {
         "domain": "cbse.gov.in",
@@ -262,7 +260,7 @@ SEED_SITES = [
         "title": "e-Shram Portal",
         "category": "government",
         "trust_tier": "VERIFIED_OFFICIAL",
-        "tags": ["eshram card registration unorganised worker social security"],
+        "tags": ["eshram card registration unorganised worker uan"],
     },
     {
         "domain": "pmkisan.gov.in",
@@ -272,7 +270,7 @@ SEED_SITES = [
         "trust_tier": "VERIFIED_OFFICIAL",
         "tags": ["pm kisan beneficiary status ekyc farmer installment"],
     },
-    # Global Government Services (US, UK, CA, AU, EU)
+    # Global Government Services (US, UK, CA, AU)
     {
         "domain": "usa.gov",
         "url": "https://www.usa.gov",
@@ -450,6 +448,14 @@ SEED_SITES = [
         "category": "developer",
         "trust_tier": "ESTABLISHED",
         "tags": ["git code repository pull request issues open source actions"],
+    },
+    {
+        "domain": "docs.github.com",
+        "url": "https://docs.github.com/en",
+        "title": "GitHub Documentation",
+        "category": "developer",
+        "trust_tier": "ESTABLISHED",
+        "tags": ["github docs pull requests actions copilot ssh authentication repositories"],
     },
     {
         "domain": "gitlab.com",
@@ -811,11 +817,11 @@ SEED_SITES = [
 def load_active_model_config() -> tuple[str, str]:
     if WEIGHTS_PATH.exists():
         data = json.loads(WEIGHTS_PATH.read_text(encoding="utf-8"))
-        onnx_id = data.get("model_id", "Xenova/all-MiniLM-L6-v2")
+        onnx_id = data.get("model_id", "Xenova/bge-small-en-v1.5")
         passage_prefix = data.get("passage_prefix", "")
-        st_id = ST_MODEL_MAP.get(onnx_id, "sentence-transformers/all-MiniLM-L6-v2")
+        st_id = ST_MODEL_MAP.get(onnx_id, "BAAI/bge-small-en-v1.5")
         return st_id, passage_prefix
-    return "sentence-transformers/all-MiniLM-L6-v2", ""
+    return "BAAI/bge-small-en-v1.5", ""
 
 
 def quantize_int8(vec: np.ndarray) -> tuple[list[int], float]:
@@ -827,109 +833,18 @@ def quantize_int8(vec: np.ndarray) -> tuple[list[int], float]:
     return q.tolist(), round(scale, 8)
 
 
-def fetch_wikidata_p856(limit: int = 80) -> list[dict]:
-    query = f"""
-    SELECT DISTINCT ?itemLabel ?website WHERE {{
-      VALUES ?type {{ wd:Q327333 wd:Q178790 wd:Q3918 }}
-      ?item wdt:P31 ?type ;
-            wdt:P856 ?website .
-      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
-    }}
-    LIMIT {limit}
-    """
-    req = urllib.request.Request(
-        WIKIDATA_SPARQL_URL + "?format=json&query=" + urllib.parse.quote(query),
-        headers={"User-Agent": "PointWiseCatalogBuilder/0.2"},
-    )
-    entries: list[dict] = []
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        for row in data.get("results", {}).get("bindings", []):
-            url = row.get("website", {}).get("value", "").strip()
-            title = row.get("itemLabel", {}).get("value", "").strip()
-            if not url.startswith("https://") or not title:
-                continue
-            host = urllib.parse.urlparse(url).hostname or ""
-            host = host.lower().removeprefix("www.")
-            if not host or "." not in host:
-                continue
-            tier = (
-                "VERIFIED_OFFICIAL"
-                if host.endswith((".gov", ".gov.in", ".nic.in", ".gov.uk", ".edu", ".ac.in"))
-                else "ESTABLISHED"
-            )
-            entries.append({
-                "domain": host,
-                "url": url.rstrip("/"),
-                "title": title,
-                "category": "public_institution",
-                "trust_tier": tier,
-                "tags": [f"official website {title.lower()}"],
-            })
-    return entries
-
-
-def build_tranco_list(seed_domains: list[str], limit: int = 50000, fetch_remote: bool = True) -> list[str]:
-    domains: list[str] = []
-    seen: set[str] = set()
-
-    if fetch_remote:
-        try:
-            print(f"Downloading Tranco top list from {TRANCO_ZIP_URL}...")
-            req = urllib.request.Request(TRANCO_ZIP_URL, headers={"User-Agent": "PointWise/0.2"})
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                raw_zip = resp.read()
-            with zipfile.ZipFile(io.BytesIO(raw_zip)) as zf:
-                csv_name = zf.namelist()[0]
-                with zf.open(csv_name) as f:
-                    reader = csv.reader(io.TextIOWrapper(f, encoding="utf-8"))
-                    for row in reader:
-                        if len(row) < 2:
-                            continue
-                        dom = row[1].strip().lower()
-                        if dom and dom not in seen:
-                            seen.add(dom)
-                            domains.append(dom)
-                        if len(domains) >= limit:
-                            break
-            print(f"Fetched {len(domains)} Tranco domains.")
-        except Exception as err:
-            print(f"[warn] Could not fetch Tranco list ({err}); falling back to seed domains.")
-
-    for dom in seed_domains:
-        d = dom.lower().removeprefix("www.")
-        if d and d not in seen:
-            seen.add(d)
-            domains.append(d)
-
-    return domains
-
-
 def main():
-    parser = argparse.ArgumentParser(description="Build PointWise site catalog & Tranco 50K JSON")
-    parser.add_argument("--no-remote", action="store_true", help="Skip downloading Tranco/Wikidata")
-    parser.add_argument("--tranco-limit", type=int, default=50000)
+    parser = argparse.ArgumentParser(description="Build PointWise verified site catalog")
+    parser.add_argument("--no-remote", action="store_true", help="Use cached local model only")
     args = parser.parse_args()
 
     sites = list(SEED_SITES)
-    seen_domains = {s["domain"].lower() for s in sites}
-
-    if not args.no_remote:
-        try:
-            wd_sites = fetch_wikidata_p856(limit=80)
-            added = 0
-            for item in wd_sites:
-                if item["domain"] not in seen_domains:
-                    seen_domains.add(item["domain"])
-                    sites.append(item)
-                    added += 1
-            print(f"Added {added} verified institutions from Wikidata P856.")
-        except Exception as err:
-            print(f"[warn] Skipping Wikidata P856 fetch: {err}")
-
     st_model_id, passage_prefix = load_active_model_config()
-    print(f"Encoding {len(sites)} catalog sites with {st_model_id}...")
-    encoder = SentenceTransformer(st_model_id, device="cpu", local_files_only=args.no_remote)
+    print(f"Encoding {len(sites)} verified catalog sites with {st_model_id}...")
+    try:
+        encoder = SentenceTransformer(st_model_id, device="cpu", local_files_only=True)
+    except Exception:
+        encoder = SentenceTransformer(st_model_id, device="cpu", local_files_only=args.no_remote)
 
     texts = [
         f"{passage_prefix}{s['title']} | {s['category']} | {' '.join(s['tags'])}"
@@ -940,16 +855,18 @@ def main():
     catalog_entries = []
     for site, vec in zip(sites, embeddings):
         q_vec, scale = quantize_int8(vec)
-        catalog_entries.append({
-            "domain": site["domain"],
-            "url": site["url"],
-            "title": site["title"],
-            "category": site["category"],
-            "trust_tier": site["trust_tier"],
-            "tags": site["tags"],
-            "embedding_scale": scale,
-            "embedding": q_vec,
-        })
+        catalog_entries.append(
+            {
+                "domain": site["domain"],
+                "url": site["url"],
+                "title": site["title"],
+                "category": site["category"],
+                "trust_tier": site["trust_tier"],
+                "tags": site["tags"],
+                "embedding_scale": scale,
+                "embedding": q_vec,
+            }
+        )
 
     CATALOG_OUT.parent.mkdir(parents=True, exist_ok=True)
     CATALOG_OUT.write_text(
@@ -958,16 +875,21 @@ def main():
     )
     print(f"Wrote {len(catalog_entries)} entries -> {CATALOG_OUT} ({CATALOG_OUT.stat().st_size / 1024:.1f} KB)")
 
-    tranco_domains = build_tranco_list(
-        [s["domain"] for s in sites],
-        limit=args.tranco_limit,
-        fetch_remote=not args.no_remote,
-    )
-    TRANCO_OUT.write_text(
-        json.dumps(tranco_domains, separators=(",", ":")),
-        encoding="utf-8",
-    )
-    print(f"Wrote {len(tranco_domains)} domains -> {TRANCO_OUT} ({TRANCO_OUT.stat().st_size / 1024:.1f} KB)")
+    # Ensure every catalog domain is represented in existing Tranco top 50k set
+    existing_tranco = []
+    if TRANCO_OUT.exists():
+        existing_tranco = json.loads(TRANCO_OUT.read_text(encoding="utf-8"))
+    seen = set(existing_tranco)
+    added_tranco = 0
+    for s in sites:
+        dom = s["domain"].lower().removeprefix("www.")
+        if dom not in seen:
+            seen.add(dom)
+            existing_tranco.append(dom)
+            added_tranco += 1
+    if added_tranco > 0 or not TRANCO_OUT.exists():
+        TRANCO_OUT.write_text(json.dumps(existing_tranco, separators=(",", ":")), encoding="utf-8")
+    print(f"Verified Tranco list: {len(existing_tranco)} domains (+{added_tranco} synced from catalog)")
 
 
 if __name__ == "__main__":

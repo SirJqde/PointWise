@@ -1,0 +1,348 @@
+{
+  "id": "pw_029",
+  "source_name": "flight_travel_booking",
+  "url": "https://skyroute.example.com/flights",
+  "title": "SkyRoute Airlines - Book Flights, Check-In & Trips",
+  "elements": [
+    {
+      "selector": "a[href='/book']",
+      "role": "link",
+      "label": "Book",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 72,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Main menu"
+    },
+    {
+      "selector": "a[href='/trips']",
+      "role": "link",
+      "label": "My Trips",
+      "tagName": "a",
+      "rect": {
+        "x": 110,
+        "y": 20,
+        "width": 88,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Main menu"
+    },
+    {
+      "selector": "a[href='/checkin']",
+      "role": "link",
+      "label": "Check-in",
+      "tagName": "a",
+      "rect": {
+        "x": 214,
+        "y": 20,
+        "width": 88,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Main menu"
+    },
+    {
+      "selector": "a[href='/status']",
+      "role": "link",
+      "label": "Flight Status",
+      "tagName": "a",
+      "rect": {
+        "x": 316,
+        "y": 20,
+        "width": 110,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Main menu"
+    },
+    {
+      "selector": "select#trip-type",
+      "role": "combobox",
+      "label": "Trip type (Round trip or One way)",
+      "tagName": "select",
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 175,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search"
+    },
+    {
+      "selector": "input#from-airport",
+      "role": "textbox",
+      "label": "From city or airport",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 150,
+        "width": 235,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search",
+      "inputType": "text"
+    },
+    {
+      "selector": "input#to-airport",
+      "role": "textbox",
+      "label": "To destination city or airport",
+      "tagName": "input",
+      "rect": {
+        "x": 272,
+        "y": 150,
+        "width": 235,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search",
+      "inputType": "text"
+    },
+    {
+      "selector": "button#swap-airports",
+      "role": "button",
+      "label": "Swap origin and destination",
+      "tagName": "button",
+      "rect": {
+        "x": 248,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search"
+    },
+    {
+      "selector": "input#depart-date",
+      "role": "textbox",
+      "label": "Departure date",
+      "tagName": "input",
+      "rect": {
+        "x": 520,
+        "y": 150,
+        "width": 160,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search",
+      "inputType": "date"
+    },
+    {
+      "selector": "input#return-date",
+      "role": "textbox",
+      "label": "Return date",
+      "tagName": "input",
+      "rect": {
+        "x": 692,
+        "y": 150,
+        "width": 160,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search",
+      "inputType": "date"
+    },
+    {
+      "selector": "select#cabin-class",
+      "role": "combobox",
+      "label": "Cabin class and passengers",
+      "tagName": "select",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 225,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search"
+    },
+    {
+      "selector": "button#search-flights-btn",
+      "role": "button",
+      "label": "Search flights",
+      "tagName": "button",
+      "rect": {
+        "x": 265,
+        "y": 212,
+        "width": 180,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Flight search"
+    },
+    {
+      "selector": "button#filter-nonstop",
+      "role": "checkbox",
+      "label": "Nonstop flights only",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 305,
+        "width": 185,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Filters"
+    },
+    {
+      "selector": "button#filter-baggage",
+      "role": "checkbox",
+      "label": "Free checked bag included",
+      "tagName": "button",
+      "rect": {
+        "x": 224,
+        "y": 305,
+        "width": 215,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Filters"
+    },
+    {
+      "selector": "select#sort-flights",
+      "role": "combobox",
+      "label": "Sort flights by price or duration",
+      "tagName": "select",
+      "rect": {
+        "x": 455,
+        "y": 305,
+        "width": 210,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Results header"
+    },
+    {
+      "selector": "button#online-checkin-btn",
+      "role": "button",
+      "label": "Check in online for flight",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 410,
+        "width": 215,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Manage travel"
+    },
+    {
+      "selector": "button#select-seat-btn",
+      "role": "button",
+      "label": "Choose or change seat",
+      "tagName": "button",
+      "rect": {
+        "x": 254,
+        "y": 410,
+        "width": 195,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Manage travel"
+    },
+    {
+      "selector": "button#boarding-pass-btn",
+      "role": "button",
+      "label": "Download boarding pass",
+      "tagName": "button",
+      "rect": {
+        "x": 464,
+        "y": 410,
+        "width": 200,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Manage travel"
+    },
+    {
+      "selector": "button#cancel-flight-btn",
+      "role": "button",
+      "label": "Cancel or change booking",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 495,
+        "width": 210,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Booking options"
+    },
+    {
+      "selector": "a#baggage-rules",
+      "role": "link",
+      "label": "Checked baggage fees and limits",
+      "tagName": "a",
+      "rect": {
+        "x": 250,
+        "y": 495,
+        "width": 235,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Travel information"
+    },
+    {
+      "selector": "a#miles-account",
+      "role": "link",
+      "label": "Sign in to frequent flyer account",
+      "tagName": "a",
+      "rect": {
+        "x": 810,
+        "y": 20,
+        "width": 220,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    }
+  ]
+}

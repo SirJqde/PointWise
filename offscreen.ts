@@ -24,6 +24,7 @@ import {
   scoreCandidate,
   type RankerWeights,
 } from "./lib/ranker-features.js";
+import { readMemorySample, type OffscreenDiagnostics } from "./lib/diagnostics.js";
 import type { ExtMessage, SnapshotElement, Step } from "./lib/types.js";
 
 export interface RankedCandidate {
@@ -38,6 +39,11 @@ const WEIGHTS = weightsJson as RankerWeights;
 let extractorPromise: Promise<FeatureExtractionPipeline> | null = null;
 let crossEncoderPromise: Promise<{ tokenizer: PreTrainedTokenizer; model: PreTrainedModel }> | null = null;
 let crossEncoderUnavailable = false;
+let extractorLoaded = false;
+let crossEncoderLoaded = false;
+let offscreenInferenceCount = 0;
+let offscreenTotalInferenceMs = 0;
+let offscreenLastInferenceMs: number | null = null;
 
 function configureOfflineRuntime(): void {
   env.allowLocalModels = true;
@@ -63,10 +69,15 @@ async function getExtractor(): Promise<FeatureExtractionPipeline> {
       dtype: (WEIGHTS.dtype as "q8" | "fp32" | "fp16" | "q4" | undefined) ?? "q8",
       local_files_only: true,
     });
-    extractorPromise = loader.catch((err) => {
-      extractorPromise = null;
-      throw err;
-    });
+    extractorPromise = loader
+      .then((ext) => {
+        extractorLoaded = true;
+        return ext;
+      })
+      .catch((err) => {
+        extractorPromise = null;
+        throw err;
+      });
   }
   return extractorPromise;
 }
@@ -107,7 +118,10 @@ async function getCrossEncoder(): Promise<{ tokenizer: PreTrainedTokenizer; mode
         local_files_only: true,
       }),
     ])
-      .then(([tokenizer, model]) => ({ tokenizer, model }))
+      .then(([tokenizer, model]) => {
+        crossEncoderLoaded = true;
+        return { tokenizer, model };
+      })
       .catch((err) => {
         crossEncoderUnavailable = true;
         crossEncoderPromise = null;
@@ -143,12 +157,26 @@ async function scoreCrossEncoder(taskGoal: string, passages: string[]): Promise<
   return probs;
 }
 
+function recordOffscreenTiming(durationMs: number): number {
+  const rounded = Math.max(0, Math.round(durationMs));
+  offscreenInferenceCount += 1;
+  offscreenTotalInferenceMs += rounded;
+  offscreenLastInferenceMs = rounded;
+  return rounded;
+}
+
 async function rankSnapshotElements(
   taskGoal: string,
   elements: SnapshotElement[]
-): Promise<RankedCandidate[]> {
-  if (elements.length === 0) return [];
+): Promise<{
+  ranked: RankedCandidate[];
+  telemetry: { durationMs: number; crossEncoderUsed: boolean };
+}> {
+  if (elements.length === 0) {
+    return { ranked: [], telemetry: { durationMs: 0, crossEncoderUsed: false } };
+  }
 
+  const startedAt = performance.now();
   const queryText = `${WEIGHTS.query_prefix ?? ""}${taskGoal}`;
   const rawSemanticTexts = elements.map((el) => buildSemanticText(el));
   const elementTexts = rawSemanticTexts.map(
@@ -184,6 +212,7 @@ async function rankSnapshotElements(
 
   scored.sort((a, b) => b.score - a.score);
 
+  let crossEncoderUsed = false;
   const topK = Math.min(WEIGHTS.cross_encoder_top_k ?? 8, scored.length);
   const alpha = WEIGHTS.cross_encoder_alpha ?? 0.45;
   if (WEIGHTS.cross_encoder_id && topK > 0 && alpha > 0) {
@@ -192,6 +221,7 @@ async function rankSnapshotElements(
       .map((item) => buildCrossEncoderText(item.element));
     const crossProbs = await scoreCrossEncoder(taskGoal, topPassages);
     if (crossProbs) {
+      crossEncoderUsed = true;
       for (let i = 0; i < scored.length; i++) {
         const candidate = scored[i];
         if (!candidate) continue;
@@ -202,13 +232,32 @@ async function rankSnapshotElements(
     }
   }
 
-  return scored;
+  const durationMs = recordOffscreenTiming(performance.now() - startedAt);
+  return { ranked: scored, telemetry: { durationMs, crossEncoderUsed } };
 }
 
 chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) => {
+  if (msg?.type === "GET_OFFSCREEN_DIAGNOSTICS") {
+    const diag: OffscreenDiagnostics & { ok: true } = {
+      ok: true,
+      active: true,
+      extractorLoaded,
+      crossEncoderLoaded,
+      inferenceCount: offscreenInferenceCount,
+      avgInferenceMs:
+        offscreenInferenceCount > 0
+          ? Math.round(offscreenTotalInferenceMs / offscreenInferenceCount)
+          : null,
+      lastInferenceMs: offscreenLastInferenceMs,
+      memory: readMemorySample(),
+    };
+    sendResponse(diag);
+    return false;
+  }
+
   if (msg?.type === "RANK_ELEMENTS") {
     rankSnapshotElements(msg.taskGoal, msg.elements)
-      .then((ranked) => sendResponse({ ok: true, ranked }))
+      .then(({ ranked, telemetry }) => sendResponse({ ok: true, ranked, telemetry }))
       .catch((err) => {
         console.error("[PointWise Offscreen]", err);
         sendResponse({
@@ -220,8 +269,12 @@ chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) =>
   }
 
   if (msg?.type === "EMBED_TEXTS") {
+    const startedAt = performance.now();
     embedTexts(msg.texts)
-      .then((embeddings) => sendResponse({ ok: true, embeddings }))
+      .then((embeddings) => {
+        const durationMs = recordOffscreenTiming(performance.now() - startedAt);
+        sendResponse({ ok: true, embeddings, telemetry: { durationMs } });
+      })
       .catch((err) => {
         console.error("[PointWise Offscreen]", err);
         sendResponse({

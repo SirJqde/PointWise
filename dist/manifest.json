@@ -1,47 +1,62 @@
 {
   "manifest_version": 3,
-  "name": "PointWise",
-  "version": "0.2.0",
-  "description": "AI-powered ghost cursor that highlights the next action on any website. Privacy-first.",
+  "name": "PointFlow - AI Website Navigator",
+  "description": "Navigate any website with natural language using local ONNX SLM and proxy AI fallback.",
+  "version": "1.0.0",
   "permissions": [
     "activeTab",
-    "scripting",
+    "tabs",
+    "sidePanel",
     "storage",
-    "declarativeNetRequest",
-    "webNavigation",
-    "offscreen",
-    "alarms",
-    "sidePanel"
+    "scripting",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "side_panel": {
-    "default_path": "popup/popup.html"
-  },
-  "host_permissions": [
-    "http://*/*",
-    "https://*/*"
-  ],
-  "action": {
-    "default_popup": "popup/popup.html",
-    "default_icon": {
-      "16": "assets/icons/icon16-blue.png",
-      "48": "assets/icons/icon48-blue.png",
-      "128": "assets/icons/icon128-blue.png"
-    },
-    "default_title": "PointWise"
+    "default_path": "sidepanel/sidepanel.html"
   },
   "background": {
     "service_worker": "service-worker-loader.js",
     "type": "module"
   },
-  "content_scripts": [],
-  "sandbox": {
-    "pages": [
-      "sandbox/sandbox.html"
-    ]
+  "content_scripts": [
+    {
+      "js": [
+        "assets/dom-extractor.js-CimxqzEo.js",
+        "assets/ad-detector.js-pZ9wM4jW.js",
+        "assets/element-highlighter.js-S1cYeEQK.js",
+        "assets/pointer-overlay.js-BfxRTr_V.js",
+        "assets/navigation-detector.js-sV84z8Ny.js",
+        "assets/content-main.js-CebHHLqo.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "content/content-styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "PointFlow",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'",
-    "sandbox": "sandbox allow-scripts; script-src 'self'; object-src 'none'"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
   },
   "web_accessible_resources": [
     {
@@ -49,10 +64,15 @@
         "<all_urls>"
       ],
       "resources": [
-        "sandbox/sandbox.html",
-        "assets/cursor.svg",
+        "content/content-styles.css",
         "models/*",
-        "ort/*"
+        "ort/*",
+        "assets/dom-extractor.js-CimxqzEo.js",
+        "assets/ad-detector.js-pZ9wM4jW.js",
+        "assets/element-highlighter.js-S1cYeEQK.js",
+        "assets/pointer-overlay.js-BfxRTr_V.js",
+        "assets/navigation-detector.js-sV84z8Ny.js",
+        "assets/content-main.js-CebHHLqo.js"
       ],
       "use_dynamic_url": false
     }

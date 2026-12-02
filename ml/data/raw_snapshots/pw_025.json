@@ -1,0 +1,1509 @@
+{
+  "id": "pw_025",
+  "source_name": "bmtc_passes",
+  "url": "https://mybmtc.karnataka.gov.in/50/daily-weekly-monthly-passes/en",
+  "title": "Daily Weekly Monthly Passes | Bengaluru Metropolitan Transport Corporation | Government of Karnataka",
+  "elements": [
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/back/index\"]",
+      "role": "link",
+      "label": "Opens in a new window",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 168,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/50/daily-weekly-monthly-passes/kn\"]",
+      "role": "link",
+      "label": "\u0c95\u0ca8\u0ccd\u0ca8\u0ca1",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 52,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#main-content\"]",
+      "role": "link",
+      "label": "Skip to main content",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 84,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#cmsTopbarSearch",
+      "role": "input",
+      "label": "Search this website...",
+      "tagName": "input",
+      "rect": {
+        "x": 24,
+        "y": 116,
+        "width": 220,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "inputType": "search"
+    },
+    {
+      "selector": "button:nth-of-type(5)",
+      "role": "button",
+      "label": "Search",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 148,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"javascript:void(0);\"]",
+      "role": "link",
+      "label": "Screen Reader",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 180,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#fontDecrease",
+      "role": "button",
+      "label": "A- Decrease text size",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 212,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#fontReset",
+      "role": "button",
+      "label": "A Reset text size",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 244,
+        "width": 136,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#fontIncrease",
+      "role": "button",
+      "label": "A+ Increase text size",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 276,
+        "width": 168,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#cmsNightToggle",
+      "role": "button",
+      "label": "Night mode",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 308,
+        "width": 80,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#kicA11yTrigger",
+      "role": "button",
+      "label": "Accessibility Tools",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 340,
+        "width": 152,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#kicA11yClose",
+      "role": "button",
+      "label": "Close",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 372,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yHighContrast",
+      "role": "button",
+      "label": "High Contrast",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 404,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yNormalContrast",
+      "role": "button",
+      "label": "Normal Contrast",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 436,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yHighlightLinks",
+      "role": "button",
+      "label": "Highlight Links",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 468,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yInvert",
+      "role": "button",
+      "label": "Invert Colour",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11ySaturation",
+      "role": "button",
+      "label": "Saturation",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 532,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yTextSpacing",
+      "role": "button",
+      "label": "Text Spacing",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 564,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yLineHeight",
+      "role": "button",
+      "label": "Line Height",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 596,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yHideImages",
+      "role": "button",
+      "label": "Hide Images",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 628,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yBigCursor",
+      "role": "button",
+      "label": "Big Cursor",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 660,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yPauseMotion",
+      "role": "button",
+      "label": "Pause Animations",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 692,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "#a11yReset",
+      "role": "button",
+      "label": "Reset All",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 724,
+        "width": 72,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(24)",
+      "role": "button",
+      "label": "Open menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 756,
+        "width": 72,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/en\"]",
+      "role": "link",
+      "label": "Home",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 788,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/10/complaints/en\"]",
+      "role": "button",
+      "label": "Complaints",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 820,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://crm.mybmtc.com\"]",
+      "role": "link",
+      "label": "New Complaint",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 852,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://crm.mybmtc.com/All_module\"]",
+      "role": "link",
+      "label": "Public Grievance Dashboard",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 884,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/7/recruitment/en\"]",
+      "role": "link",
+      "label": "Recruitment",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 916,
+        "width": 88,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#top\"]",
+      "role": "button",
+      "label": "Services.",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 948,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/105/casual-contract/en\"]",
+      "role": "link",
+      "label": "Casual Contract",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 980,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://mfs.mybmtc.com/indexmfs.php\"]",
+      "role": "link",
+      "label": "Metro Feeder Live Tracking",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1012,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/uploads/media_to_upload1765527688.pdf\"]",
+      "role": "link",
+      "label": "Metro Feeder Service (PDF, 288.65 KB)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1044,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/uploads/Vayuvajra%20Form-3%2027_1786534401.pdf\"]",
+      "role": "link",
+      "label": "Vajra Services Timetable (PDF, 74.48 KB)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1076,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/112/chartered-services/en\"]",
+      "role": "link",
+      "label": "Chartered Services",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1108,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/108/passenger-bus-fares/en\"]",
+      "role": "link",
+      "label": "Passenger bus fares",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1140,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/106/advertisement-and-filmy-contract-fare/en\"]",
+      "role": "link",
+      "label": "Advertisement and Filmy Contract Fare",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1172,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://lms.mybmtc.com/BusBooking/\"]",
+      "role": "link",
+      "label": "Contract Basis Bus",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1204,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://kias.mybmtc.com\"]",
+      "role": "link",
+      "label": "Airport Services",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1236,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/uploads/media_to_upload1746860294.pdf\"]",
+      "role": "link",
+      "label": "Vayuvajra Services Main Bus Stop Wise Fare (PDF, 78.13 KB)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1268,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/storage/pdf-files/wonderlaeng(3).pdf\"]",
+      "role": "link",
+      "label": "Wonderla Services (PDF, 40.77 KB)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1300,
+        "width": 264,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/uploads/Vayuvajra%20Form-3%20@17_1789716606.pdf\"]",
+      "role": "link",
+      "label": "Airport Services timetable (PDF, 82.2 KB)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1332,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=1912%7CBengaluru%20Rounds&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 4 (KBS-Bng City Rounds)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1364,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=5050%7CKempegowda%20Bus%20Station&toCity=5301%7CDivya%20Darshana%203&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 3 (KBS-Art of Living)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1396,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=5050%7CKempegowda%20Bus%20Station&toCity=2923%7CDivya%20Darshana%202%20Kbs-ghati&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 2 (KBS-Ghati)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1428,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=5311%7CDivya%20Darshana%201d%20Wtf-isha&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 1D (WFTTMC- Isha)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1460,
+        "width": 272,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=5310%7CDivya%20Darshana%201c%20Mrbs-isha&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 1C (MRBS- Isha)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1492,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=5306%7CDivya%20Darshana%206%20Jain%20Temple-devanahalli&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 6 (KBS-Jain Temple DVN)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1524,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=5309%7CDivya%20Darshana%201b%20Csb-isha&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 1B (CSB- Isha)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1556,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=5307%7CDivya%20Darshana%205%20Begur-c.tirupathi&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 5 (CSB-Chikkatirupati)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1588,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=5050%7CKempegowda%20Bus%20Station&toCity=5179%7CDivya%20Darshana%201%20Kbs-isha&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 1 (KBS-Isha )",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1620,
+        "width": 240,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ksrtc.in/search?mode=oneway&fromCity=368%7CBengaluru&toCity=5308%7CDivya%20Darshana%201a%20Bsk-isha&departDate=26-07-2025&stationInFromCity=&stationInToCity=&IsSingleLady=0\"]",
+      "role": "link",
+      "label": "Divya Darshana - 1A (BSK- Isha)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1652,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/13/department-application-login/en\"]",
+      "role": "button",
+      "label": "Department Application Login",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1684,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://outlook.office365.com/owa/mybmtc.com\"]",
+      "role": "link",
+      "label": "e-mail login",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1716,
+        "width": 96,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://ems.mybmtc.com/BMTC/login.php\"]",
+      "role": "link",
+      "label": "Employee Management System",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1748,
+        "width": 208,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://eofficesbc.karnataka.gov.in/\"]",
+      "role": "link",
+      "label": "e-office",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1780,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/3/rti/en\"]",
+      "role": "button",
+      "label": "RTI",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1812,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://rtionline.karnataka.gov.in/index.php?lan=E\"]",
+      "role": "link",
+      "label": "Online RTI",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1844,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/4/rti-4%281%29a/en\"]",
+      "role": "link",
+      "label": "RTI 4(1)A",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1876,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/5/rti-4%281%29-b/en\"]",
+      "role": "link",
+      "label": "RTI 4(1) B",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1908,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/storage/pdf-files/RTIPIOENGupdated04-6-24.pdf\"]",
+      "role": "link",
+      "label": "List of PIO-APIO-AA (PDF, 100.76 KB)",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 1940,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(63)",
+      "role": "button",
+      "label": "More menus",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 1972,
+        "width": 80,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(64)",
+      "role": "button",
+      "label": "Close menu",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2004,
+        "width": 80,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/feedback/en\"]",
+      "role": "link",
+      "label": "Feedback",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2036,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://www.nvda-project.org/\"]",
+      "role": "link",
+      "label": "http://www.nvda-project.org/",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2068,
+        "width": 224,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.freedomscientific.com/products/software/jaws/\"]",
+      "role": "link",
+      "label": "http://www.freedomscientific.com",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2100,
+        "width": 256,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://www.gwmicro.com/\"]",
+      "role": "link",
+      "label": "http://www.gwmicro.com",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2132,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://www.satogo.com/\"]",
+      "role": "link",
+      "label": "http://www.satogo.com/",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2164,
+        "width": 176,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://webinsight.cs.washington.edu/\"]",
+      "role": "link",
+      "label": "http://webinsight.cs.washington.edu/",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2196,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "button:nth-of-type(111)",
+      "role": "button",
+      "label": "Close",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 2228,
+        "width": 60,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"http://crm.mybmtc.com/\"]",
+      "role": "link",
+      "label": "Feedback",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2260,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.instagram.com/bmtc_official?utm_source=qr&igsh=OGI3ZGl6dG04NHQ=\"]",
+      "role": "link",
+      "label": "Instagram",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2292,
+        "width": 72,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://x.com/BMTC_BENGALURU\"]",
+      "role": "link",
+      "label": "Twitter",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2324,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.facebook.com/share/1DhknqRPyx/\"]",
+      "role": "link",
+      "label": "facebook",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2356,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/website-policies/en\"]",
+      "role": "link",
+      "label": "Website Policies",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2388,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/copyright-policy/en\"]",
+      "role": "link",
+      "label": "Copyright Policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2420,
+        "width": 128,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/hyperlinking-policy/en\"]",
+      "role": "link",
+      "label": "Hyperlinking Policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2452,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/security-policy/en\"]",
+      "role": "link",
+      "label": "Security Policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2484,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/terms-and-conditions/en\"]",
+      "role": "link",
+      "label": "Terms & Conditions",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2516,
+        "width": 144,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/privacy-policy/en\"]",
+      "role": "link",
+      "label": "Privacy Policy",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2548,
+        "width": 112,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/sitemap/en\"]",
+      "role": "link",
+      "label": "Sitemap",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2580,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://ceg.karnataka.gov.in/guidelines/kn\"]",
+      "role": "link",
+      "label": "Guidelines",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2612,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/9/contact-us/en\"]",
+      "role": "link",
+      "label": "Contact Us",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2644,
+        "width": 80,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/archive/en\"]",
+      "role": "link",
+      "label": "Archives",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2676,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"#cookie-settings\"]",
+      "role": "link",
+      "label": "Cookie Settings",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2708,
+        "width": 120,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.india.gov.in\"]",
+      "role": "link",
+      "label": "National Portal of India",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2740,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.karnataka.gov.in\"]",
+      "role": "link",
+      "label": "Government of Karnataka",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2772,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.mygov.in\"]",
+      "role": "link",
+      "label": "MyGov",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2804,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.myscheme.gov.in\"]",
+      "role": "link",
+      "label": "myScheme",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2836,
+        "width": 64,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://pgportal.gov.in\"]",
+      "role": "link",
+      "label": "CPGRAMS - Grievance",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2868,
+        "width": 152,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://data.gov.in\"]",
+      "role": "link",
+      "label": "Open Government Data",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2900,
+        "width": 160,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://digitalindia.gov.in\"]",
+      "role": "link",
+      "label": "Digital India",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2932,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.meity.gov.in\"]",
+      "role": "link",
+      "label": "MeitY",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2964,
+        "width": 60,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/visitor-statistics/en\"]",
+      "role": "link",
+      "label": "Statistics - visitor statistics",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 2996,
+        "width": 248,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://mybmtc.karnataka.gov.in/lineage/en\"]",
+      "role": "link",
+      "label": "This website belongs to Bengaluru Metropolitan Transport Corporation (BMTC), Government of Karnataka.",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3028,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.meity.gov.in/\"]",
+      "role": "link",
+      "label": "Ministry of Electronics and Information Technology",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3060,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://digitalindia.gov.in/\"]",
+      "role": "link",
+      "label": "Digital India",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3092,
+        "width": 104,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://data.gov.in/\"]",
+      "role": "link",
+      "label": "Open Government Data Platform India",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3124,
+        "width": 280,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.india.gov.in/\"]",
+      "role": "link",
+      "label": "National Portal of India",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3156,
+        "width": 192,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    },
+    {
+      "selector": "a[href=\"https://www.pmindia.gov.in/en/\"]",
+      "role": "link",
+      "label": "Prime Minister of India",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 3188,
+        "width": 184,
+        "height": 24
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false
+    }
+  ]
+}

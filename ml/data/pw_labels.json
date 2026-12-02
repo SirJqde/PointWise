@@ -1,98 +1,1042 @@
 [
-  { "snapshot_file": "pw_001.json", "task_goal": "Search Wikipedia for quantum computing", "target_index": 0 },
-  { "snapshot_file": "pw_001.json", "task_goal": "Donate to Wikipedia", "target_index": 3 },
-  { "snapshot_file": "pw_001.json", "task_goal": "Log in to my Wikipedia account", "target_index": 5 },
-  { "snapshot_file": "pw_001.json", "task_goal": "Save this Wikipedia article", "target_index": 10 },
-
-  { "snapshot_file": "pw_002.json", "task_goal": "Search Python documentation", "target_index": 0 },
-  { "snapshot_file": "pw_002.json", "task_goal": "Download Python installer", "target_index": 12 },
-  { "snapshot_file": "pw_002.json", "task_goal": "Read Python documentation", "target_index": 13 },
-  { "snapshot_file": "pw_002.json", "task_goal": "Find PyTorch package information", "target_index": 56 },
-  { "snapshot_file": "pw_002.json", "task_goal": "Explore scikit-learn library", "target_index": 58 },
-
-  { "snapshot_file": "pw_003.json", "task_goal": "Browse HTML documentation", "target_index": 0 },
-  { "snapshot_file": "pw_003.json", "task_goal": "View CSS guides", "target_index": 1 },
-  { "snapshot_file": "pw_003.json", "task_goal": "Open JavaScript reference", "target_index": 2 },
-  { "snapshot_file": "pw_003.json", "task_goal": "Explore Web APIs documentation", "target_index": 3 },
-  { "snapshot_file": "pw_003.json", "task_goal": "Learn web development", "target_index": 5 },
-
-  { "snapshot_file": "pw_004.json", "task_goal": "See newest Hacker News posts", "target_index": 1 },
-  { "snapshot_file": "pw_004.json", "task_goal": "Browse Ask HN discussions", "target_index": 4 },
-  { "snapshot_file": "pw_004.json", "task_goal": "View Hacker News job listings", "target_index": 6 },
-  { "snapshot_file": "pw_004.json", "task_goal": "Submit a new post to Hacker News", "target_index": 7 },
-  { "snapshot_file": "pw_004.json", "task_goal": "Sign in to Hacker News", "target_index": 8 },
-
-  { "snapshot_file": "pw_005.json", "task_goal": "Search repositories on GitHub", "target_index": 4 },
-  { "snapshot_file": "pw_005.json", "task_goal": "Check GitHub pricing plans", "target_index": 6 },
-  { "snapshot_file": "pw_005.json", "task_goal": "Sign in to GitHub", "target_index": 7 },
-  { "snapshot_file": "pw_005.json", "task_goal": "Browse GitHub Topics", "target_index": 10 },
-  { "snapshot_file": "pw_005.json", "task_goal": "See trending repositories on GitHub", "target_index": 11 },
-
-  { "snapshot_file": "pw_006.json", "task_goal": "Search W3Schools tutorials", "target_index": 4 },
-  { "snapshot_file": "pw_006.json", "task_goal": "Sign in to W3Schools account", "target_index": 7 },
-  { "snapshot_file": "pw_006.json", "task_goal": "Enter my first name in the form", "target_index": 12 },
-  { "snapshot_file": "pw_006.json", "task_goal": "Enter my last name in the form", "target_index": 13 },
-  { "snapshot_file": "pw_006.json", "task_goal": "Open Python tutorial", "target_index": 22 },
-  { "snapshot_file": "pw_006.json", "task_goal": "Submit the HTML form", "target_index": 72 },
-
-  { "snapshot_file": "pw_007.json", "task_goal": "Enter phone number for pizza order", "target_index": 1 },
-  { "snapshot_file": "pw_007.json", "task_goal": "Enter email address for order confirmation", "target_index": 2 },
-  { "snapshot_file": "pw_007.json", "task_goal": "Select large pizza size", "target_index": 5 },
-  { "snapshot_file": "pw_007.json", "task_goal": "Add cheese topping", "target_index": 7 },
-  { "snapshot_file": "pw_007.json", "task_goal": "Submit the food order", "target_index": 12 },
-
-  { "snapshot_file": "pw_008.json", "task_goal": "Enter username to sign in", "target_index": 0 },
-  { "snapshot_file": "pw_008.json", "task_goal": "Click Login to submit credentials", "target_index": 1 },
-
-  { "snapshot_file": "pw_009.json", "task_goal": "Choose a file to upload", "target_index": 0 },
-  { "snapshot_file": "pw_009.json", "task_goal": "Submit and upload selected file", "target_index": 1 },
-
-  { "snapshot_file": "pw_010.json", "task_goal": "Choose Option 1 from the dropdown", "target_index": 0 },
-
-  { "snapshot_file": "pw_011.json", "task_goal": "Reject optional analytics cookies", "target_index": 1 },
-  { "snapshot_file": "pw_011.json", "task_goal": "Search GOV.UK for services", "target_index": 4 },
-  { "snapshot_file": "pw_011.json", "task_goal": "Apply for benefits on GOV.UK", "target_index": 19 },
-  { "snapshot_file": "pw_011.json", "task_goal": "Check driving and transport services", "target_index": 25 },
-  { "snapshot_file": "pw_011.json", "task_goal": "Apply for a UK passport", "target_index": 53 },
-
-  { "snapshot_file": "pw_012.json", "task_goal": "Search USAGov for government services", "target_index": 1 },
-  { "snapshot_file": "pw_012.json", "task_goal": "Find government benefits", "target_index": 2 },
-  { "snapshot_file": "pw_012.json", "task_goal": "Complete the FAFSA student aid application", "target_index": 12 },
-  { "snapshot_file": "pw_012.json", "task_goal": "Get or renew a US passport", "target_index": 13 },
-  { "snapshot_file": "pw_012.json", "task_goal": "Find federal income tax filing information", "target_index": 32 },
-
-  { "snapshot_file": "pw_013.json", "task_goal": "Search npm packages", "target_index": 2 },
-  { "snapshot_file": "pw_013.json", "task_goal": "Read npm documentation", "target_index": 8 },
-  { "snapshot_file": "pw_013.json", "task_goal": "Sign in to npm account", "target_index": 11 },
-
-  { "snapshot_file": "pw_014.json", "task_goal": "Choose student bus pass category", "target_index": 0 },
-  { "snapshot_file": "pw_014.json", "task_goal": "Enter applicant full name", "target_index": 1 },
-  { "snapshot_file": "pw_014.json", "task_goal": "Enter school or college institution code", "target_index": 2 },
-  { "snapshot_file": "pw_014.json", "task_goal": "Upload student ID card document", "target_index": 3 },
-  { "snapshot_file": "pw_014.json", "task_goal": "Apply online for bus pass", "target_index": 4 },
-  { "snapshot_file": "pw_014.json", "task_goal": "Track existing bus pass application", "target_index": 7 },
-
-  { "snapshot_file": "pw_015.json", "task_goal": "Enter origin railway station", "target_index": 0 },
-  { "snapshot_file": "pw_015.json", "task_goal": "Enter destination city or station", "target_index": 1 },
-  { "snapshot_file": "pw_015.json", "task_goal": "Pick journey travel date", "target_index": 2 },
-  { "snapshot_file": "pw_015.json", "task_goal": "Select Tatkal or General ticket quota", "target_index": 3 },
-  { "snapshot_file": "pw_015.json", "task_goal": "Search available trains", "target_index": 4 },
-  { "snapshot_file": "pw_015.json", "task_goal": "Check train PNR status", "target_index": 5 },
-
-  { "snapshot_file": "pw_016.json", "task_goal": "Enter driving licence number", "target_index": 0 },
-  { "snapshot_file": "pw_016.json", "task_goal": "Upload medical certificate Form 1A", "target_index": 1 },
-  { "snapshot_file": "pw_016.json", "task_goal": "Proceed to renew driving licence", "target_index": 2 },
-  { "snapshot_file": "pw_016.json", "task_goal": "Check driving licence application status", "target_index": 4 },
-
-  { "snapshot_file": "pw_017.json", "task_goal": "Search for products in store", "target_index": 0 },
-  { "snapshot_file": "pw_017.json", "task_goal": "Select mouse color", "target_index": 2 },
-  { "snapshot_file": "pw_017.json", "task_goal": "Add product to shopping cart", "target_index": 3 },
-  { "snapshot_file": "pw_017.json", "task_goal": "Buy this item immediately", "target_index": 4 },
-  { "snapshot_file": "pw_017.json", "task_goal": "Open shopping cart", "target_index": 6 },
-
-  { "snapshot_file": "pw_018.json", "task_goal": "Update profile display name", "target_index": 0 },
-  { "snapshot_file": "pw_018.json", "task_goal": "Upload new profile photo", "target_index": 1 },
-  { "snapshot_file": "pw_018.json", "task_goal": "Change preferred language", "target_index": 2 },
-  { "snapshot_file": "pw_018.json", "task_goal": "Save profile settings changes", "target_index": 3 },
-  { "snapshot_file": "pw_018.json", "task_goal": "Open billing settings", "target_index": 6 }
+  {
+    "snapshot_file": "pw_001.json",
+    "task_goal": "Search Wikipedia for quantum computing",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_001.json",
+    "task_goal": "Donate to Wikipedia",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_001.json",
+    "task_goal": "Log in to my Wikipedia account",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_001.json",
+    "task_goal": "Save this Wikipedia article",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_002.json",
+    "task_goal": "Search Python documentation",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_002.json",
+    "task_goal": "Download Python installer",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_002.json",
+    "task_goal": "Read Python documentation",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_002.json",
+    "task_goal": "Find PyTorch package information",
+    "target_index": 56
+  },
+  {
+    "snapshot_file": "pw_002.json",
+    "task_goal": "Explore scikit-learn library",
+    "target_index": 58
+  },
+  {
+    "snapshot_file": "pw_003.json",
+    "task_goal": "Browse HTML documentation",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_003.json",
+    "task_goal": "View CSS guides",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_003.json",
+    "task_goal": "Open JavaScript reference",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_003.json",
+    "task_goal": "Explore Web APIs documentation",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_003.json",
+    "task_goal": "Learn web development",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_004.json",
+    "task_goal": "See newest Hacker News posts",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_004.json",
+    "task_goal": "Browse Ask HN discussions",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_004.json",
+    "task_goal": "View Hacker News job listings",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_004.json",
+    "task_goal": "Submit a new post to Hacker News",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_004.json",
+    "task_goal": "Sign in to Hacker News",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_005.json",
+    "task_goal": "Search repositories on GitHub",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_005.json",
+    "task_goal": "Check GitHub pricing plans",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_005.json",
+    "task_goal": "Sign in to GitHub",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_005.json",
+    "task_goal": "Browse GitHub Topics",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_005.json",
+    "task_goal": "See trending repositories on GitHub",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_006.json",
+    "task_goal": "Search W3Schools tutorials",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_006.json",
+    "task_goal": "Sign in to W3Schools account",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_006.json",
+    "task_goal": "Enter my first name in the form",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_006.json",
+    "task_goal": "Enter my last name in the form",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_006.json",
+    "task_goal": "Open Python tutorial",
+    "target_index": 22
+  },
+  {
+    "snapshot_file": "pw_006.json",
+    "task_goal": "Submit the HTML form",
+    "target_index": 72
+  },
+  {
+    "snapshot_file": "pw_007.json",
+    "task_goal": "Enter phone number for pizza order",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_007.json",
+    "task_goal": "Enter email address for order confirmation",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_007.json",
+    "task_goal": "Select large pizza size",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_007.json",
+    "task_goal": "Add cheese topping",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_007.json",
+    "task_goal": "Submit the food order",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_008.json",
+    "task_goal": "Enter username to sign in",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_008.json",
+    "task_goal": "Click Login to submit credentials",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_009.json",
+    "task_goal": "Choose a file to upload",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_009.json",
+    "task_goal": "Submit and upload selected file",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_010.json",
+    "task_goal": "Choose Option 1 from the dropdown",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_011.json",
+    "task_goal": "Reject optional analytics cookies",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_011.json",
+    "task_goal": "Search GOV.UK for services",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_011.json",
+    "task_goal": "Apply for benefits on GOV.UK",
+    "target_index": 19
+  },
+  {
+    "snapshot_file": "pw_011.json",
+    "task_goal": "Check driving and transport services",
+    "target_index": 25
+  },
+  {
+    "snapshot_file": "pw_011.json",
+    "task_goal": "Apply for a UK passport",
+    "target_index": 53
+  },
+  {
+    "snapshot_file": "pw_012.json",
+    "task_goal": "Search USAGov for government services",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_012.json",
+    "task_goal": "Find government benefits",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_012.json",
+    "task_goal": "Complete the FAFSA student aid application",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_012.json",
+    "task_goal": "Get or renew a US passport",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_012.json",
+    "task_goal": "Find federal income tax filing information",
+    "target_index": 32
+  },
+  {
+    "snapshot_file": "pw_013.json",
+    "task_goal": "Search npm packages",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_013.json",
+    "task_goal": "Read npm documentation",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_013.json",
+    "task_goal": "Sign in to npm account",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_014.json",
+    "task_goal": "Choose student bus pass category",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_014.json",
+    "task_goal": "Enter applicant full name",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_014.json",
+    "task_goal": "Enter school or college institution code",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_014.json",
+    "task_goal": "Upload student ID card document",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_014.json",
+    "task_goal": "Apply online for bus pass",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_014.json",
+    "task_goal": "Track existing bus pass application",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_015.json",
+    "task_goal": "Enter origin railway station",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_015.json",
+    "task_goal": "Enter destination city or station",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_015.json",
+    "task_goal": "Pick journey travel date",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_015.json",
+    "task_goal": "Select Tatkal or General ticket quota",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_015.json",
+    "task_goal": "Search available trains",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_015.json",
+    "task_goal": "Check train PNR status",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_016.json",
+    "task_goal": "Enter driving licence number",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_016.json",
+    "task_goal": "Upload medical certificate Form 1A",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_016.json",
+    "task_goal": "Proceed to renew driving licence",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_016.json",
+    "task_goal": "Check driving licence application status",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_017.json",
+    "task_goal": "Search for products in store",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_017.json",
+    "task_goal": "Select mouse color",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_017.json",
+    "task_goal": "Add product to shopping cart",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_017.json",
+    "task_goal": "Buy this item immediately",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_017.json",
+    "task_goal": "Open shopping cart",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_018.json",
+    "task_goal": "Update profile display name",
+    "target_index": 0
+  },
+  {
+    "snapshot_file": "pw_018.json",
+    "task_goal": "Upload new profile photo",
+    "target_index": 1
+  },
+  {
+    "snapshot_file": "pw_018.json",
+    "task_goal": "Change preferred language",
+    "target_index": 2
+  },
+  {
+    "snapshot_file": "pw_018.json",
+    "task_goal": "Save profile settings changes",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_018.json",
+    "task_goal": "Open billing settings",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Search GitHub documentation",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Get started with GitHub docs",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Learn about GitHub authentication",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Manage billing and payments",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Read GitHub Copilot documentation",
+    "target_index": 17
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Learn about GitHub Actions",
+    "target_index": 24
+  },
+  {
+    "snapshot_file": "pw_019.json",
+    "task_goal": "Browse GitHub REST API docs",
+    "target_index": 43
+  },
+  {
+    "snapshot_file": "pw_020.json",
+    "task_goal": "Learn what GitHub is",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_020.json",
+    "task_goal": "How to create a new repository",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_020.json",
+    "task_goal": "Read the Hello World guide",
+    "target_index": 20
+  },
+  {
+    "snapshot_file": "pw_020.json",
+    "task_goal": "Understand the GitHub flow",
+    "target_index": 21
+  },
+  {
+    "snapshot_file": "pw_020.json",
+    "task_goal": "Get started with Git",
+    "target_index": 40
+  },
+  {
+    "snapshot_file": "pw_020.json",
+    "task_goal": "Learn how to store secrets safely",
+    "target_index": 46
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "Learn about pull requests",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "Read the pull request quickstart",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "How to create a pull request",
+    "target_index": 27
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "How to open a draft pull request",
+    "target_index": 30
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "Request a pull request review",
+    "target_index": 34
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "How to approve a pull request",
+    "target_index": 42
+  },
+  {
+    "snapshot_file": "pw_021.json",
+    "task_goal": "How to resolve merge conflicts",
+    "target_index": 47
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "GitHub Actions quickstart guide",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "Learn about workflows in GitHub Actions",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "Configure environment variables in Actions",
+    "target_index": 14
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "Learn about dependency caching",
+    "target_index": 22
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "Set up self-hosted runners",
+    "target_index": 27
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "Manage secrets in GitHub Actions",
+    "target_index": 34
+  },
+  {
+    "snapshot_file": "pw_022.json",
+    "task_goal": "How to trigger a workflow",
+    "target_index": 49
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "Read repository quickstart",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "How to create a new repository",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "How to clone a repository",
+    "target_index": 16
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "How to delete a repository",
+    "target_index": 20
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "Invite collaborators to a repository",
+    "target_index": 25
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "Add a license to a repository",
+    "target_index": 32
+  },
+  {
+    "snapshot_file": "pw_023.json",
+    "task_goal": "Change repository visibility settings",
+    "target_index": 47
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Go to the main page",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Browse Wikipedia guides",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Contact Wikipedia support",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Learn how to edit pages",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Upload images or media",
+    "target_index": 14
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Search Wikipedia articles",
+    "target_index": 17
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Donate to Wikipedia",
+    "target_index": 20
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Create a new account",
+    "target_index": 21
+  },
+  {
+    "snapshot_file": "pw_024.json",
+    "task_goal": "Log in to my account",
+    "target_index": 22
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "Search BMTC website",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "File or view BMTC complaints",
+    "target_index": 25
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "Track Metro Feeder buses live",
+    "target_index": 31
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "Check passenger bus fares",
+    "target_index": 35
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "View airport bus services",
+    "target_index": 38
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "Submit an online RTI request",
+    "target_index": 57
+  },
+  {
+    "snapshot_file": "pw_025.json",
+    "task_goal": "Submit feedback to BMTC",
+    "target_index": 63
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Pay my electricity or utility bill online",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Transfer funds between accounts",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Temporarily freeze or lock my lost debit card",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Download monthly bank statement PDF",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Report or dispute an unauthorized charge",
+    "target_index": 15
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Search transactions by merchant name",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Set up or change automatic bill payments",
+    "target_index": 14
+  },
+  {
+    "snapshot_file": "pw_026.json",
+    "task_goal": "Open a new savings account",
+    "target_index": 17
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Book a doctor appointment",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Refill my active prescription",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Check my blood test and lab results",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Message my primary physician",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Download vaccination or immunization record",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Upload my new health insurance card photo",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Pay my hospital or clinic bill",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_027.json",
+    "task_goal": "Search for a specialist doctor",
+    "target_index": 15
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Turn on two-factor authentication for my account",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Create a new API token",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Invite a teammate by email",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Manage billing or change workspace plan",
+    "target_index": 14
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Rotate webhook signing secret",
+    "target_index": 16
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Download past billing invoices",
+    "target_index": 15
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Permanently delete the project",
+    "target_index": 19
+  },
+  {
+    "snapshot_file": "pw_028.json",
+    "task_goal": "Check workspace security audit logs",
+    "target_index": 20
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Enter my departure airport",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Enter my arrival destination city",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Pick my flight departure date",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Find available flights",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Show only direct nonstop flights",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Complete online flight check-in",
+    "target_index": 15
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Choose my airplane seat",
+    "target_index": 16
+  },
+  {
+    "snapshot_file": "pw_029.json",
+    "task_goal": "Get or download my boarding pass",
+    "target_index": 17
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Track where my shipped package is",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Start a return or item replacement",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Update my delivery shipping address",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Type in my coupon or promo code",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Apply entered discount code",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Finish checkout and place my order",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Cancel my recent store order",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_030.json",
+    "task_goal": "Print return shipping label",
+    "target_index": 16
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Enroll or register for classes this semester",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Withdraw or drop a course",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Check my exam schedule and room numbers",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Download my official grade transcript",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Pay university tuition balance",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Apply for student dormitory housing",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Look up courses by department or instructor",
+    "target_index": 12
+  },
+  {
+    "snapshot_file": "pw_031.json",
+    "task_goal": "Schedule an appointment with my academic advisor",
+    "target_index": 14
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Start filing my yearly income tax return",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Verify my tax return using OTP",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Check where my tax refund is",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Download annual tax statement or Form 26AS",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Link my national tax ID card",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Estimate taxes with the tax calculator",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Upload tax deduction receipt file",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_032.json",
+    "task_goal": "Update bank account for tax refund",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Submit a new insurance claim",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Check status of my insurance claim",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Upload accident damage photos",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Renew my motor vehicle policy",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Download my insurance policy PDF",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Update beneficiary or nominee information",
+    "target_index": 8
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Find cashless hospitals in network",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_033.json",
+    "task_goal": "Call or request emergency roadside help",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Upgrade or switch to a family plan",
+    "target_index": 4
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Change my credit card or payment method",
+    "target_index": 5
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Cancel my streaming subscription",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Check past subscription charges and bills",
+    "target_index": 7
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Set a parental lock PIN for kids",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Change default subtitle language",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_034.json",
+    "task_goal": "Log out of all TVs and connected devices",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Search open jobs by role or company",
+    "target_index": 3
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Filter for remote-only jobs",
+    "target_index": 6
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Apply for the selected engineer job",
+    "target_index": 9
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Upload my PDF resume or CV",
+    "target_index": 11
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Submit my completed job application",
+    "target_index": 13
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Bookmark or save this job posting",
+    "target_index": 10
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Set up job alert notifications",
+    "target_index": 14
+  },
+  {
+    "snapshot_file": "pw_035.json",
+    "task_goal": "Withdraw my existing job application",
+    "target_index": 15
+  }
 ]

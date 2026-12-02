@@ -1,0 +1,264 @@
+{
+  "id": "pw_034",
+  "source_name": "streaming_subscription_account",
+  "url": "https://streamhub.example.tv/account/membership",
+  "title": "Membership & Billing - StreamHub",
+  "elements": [
+    {
+      "selector": "a[href='/browse']",
+      "role": "link",
+      "label": "Back to Browse",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 20,
+        "width": 125,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Header"
+    },
+    {
+      "selector": "a[href='/account']",
+      "role": "link",
+      "label": "Membership",
+      "tagName": "a",
+      "rect": {
+        "x": 165,
+        "y": 20,
+        "width": 110,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account menu"
+    },
+    {
+      "selector": "a[href='/profiles']",
+      "role": "link",
+      "label": "Profiles & Parental Controls",
+      "tagName": "a",
+      "rect": {
+        "x": 290,
+        "y": 20,
+        "width": 210,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account menu"
+    },
+    {
+      "selector": "a[href='/devices']",
+      "role": "link",
+      "label": "Manage Devices",
+      "tagName": "a",
+      "rect": {
+        "x": 515,
+        "y": 20,
+        "width": 130,
+        "height": 32
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account menu"
+    },
+    {
+      "selector": "button#change-plan-btn",
+      "role": "button",
+      "label": "Switch subscription plan tier",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 120,
+        "width": 235,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Plan details: Standard HD"
+    },
+    {
+      "selector": "button#update-payment-btn",
+      "role": "button",
+      "label": "Update credit card payment method",
+      "tagName": "button",
+      "rect": {
+        "x": 275,
+        "y": 120,
+        "width": 260,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Payment info"
+    },
+    {
+      "selector": "button#cancel-membership-btn",
+      "role": "button",
+      "label": "Cancel membership",
+      "tagName": "button",
+      "rect": {
+        "x": 550,
+        "y": 120,
+        "width": 175,
+        "height": 42
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Plan details: Standard HD"
+    },
+    {
+      "selector": "a#billing-history-link",
+      "role": "link",
+      "label": "View billing and invoice history",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 210,
+        "width": 240,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Payment info"
+    },
+    {
+      "selector": "button#redeem-gift-btn",
+      "role": "button",
+      "label": "Redeem gift card or promo pin",
+      "tagName": "button",
+      "rect": {
+        "x": 280,
+        "y": 210,
+        "width": 235,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Payment info"
+    },
+    {
+      "selector": "button#parental-pin-btn",
+      "role": "button",
+      "label": "Set parental control PIN lock",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 300,
+        "width": 230,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Kids & safety"
+    },
+    {
+      "selector": "select#subtitle-lang",
+      "role": "combobox",
+      "label": "Default audio and subtitle language",
+      "tagName": "select",
+      "rect": {
+        "x": 270,
+        "y": 300,
+        "width": 250,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Playback settings"
+    },
+    {
+      "selector": "select#video-quality",
+      "role": "combobox",
+      "label": "Streaming data usage quality",
+      "tagName": "select",
+      "rect": {
+        "x": 24,
+        "y": 390,
+        "width": 230,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Playback settings"
+    },
+    {
+      "selector": "button#manage-downloads-btn",
+      "role": "button",
+      "label": "View offline downloaded titles",
+      "tagName": "button",
+      "rect": {
+        "x": 270,
+        "y": 390,
+        "width": 235,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Mobile downloads"
+    },
+    {
+      "selector": "button#signout-all-tvs",
+      "role": "button",
+      "label": "Sign out of all TVs and devices",
+      "tagName": "button",
+      "rect": {
+        "x": 24,
+        "y": 480,
+        "width": 245,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Security"
+    },
+    {
+      "selector": "button#transfer-profile-btn",
+      "role": "button",
+      "label": "Transfer profile to a new account",
+      "tagName": "button",
+      "rect": {
+        "x": 285,
+        "y": 480,
+        "width": 255,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Profiles"
+    },
+    {
+      "selector": "a#help-center-stream",
+      "role": "link",
+      "label": "Contact streaming support",
+      "tagName": "a",
+      "rect": {
+        "x": 24,
+        "y": 880,
+        "width": 200,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Footer"
+    }
+  ]
+}

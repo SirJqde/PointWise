@@ -1,0 +1,346 @@
+{
+  "id": "pw_028",
+  "source_name": "saas_cloud_security_settings",
+  "url": "https://console.cloudstack.example.io/settings/security",
+  "title": "Workspace & Security Settings - CloudStack",
+  "elements": [
+    {
+      "selector": "a[href='/overview']",
+      "role": "link",
+      "label": "Project Overview",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 90,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "a[href='/deployments']",
+      "role": "link",
+      "label": "Deployments",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 130,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "a[href='/settings/general']",
+      "role": "link",
+      "label": "General Settings",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 170,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "a[href='/settings/members']",
+      "role": "link",
+      "label": "Team Members",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 210,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "a[href='/settings/billing']",
+      "role": "link",
+      "label": "Billing & Plans",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 250,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "a[href='/settings/tokens']",
+      "role": "link",
+      "label": "API Tokens",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 290,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "a[href='/settings/webhooks']",
+      "role": "link",
+      "label": "Webhooks",
+      "tagName": "a",
+      "rect": {
+        "x": 20,
+        "y": 330,
+        "width": 180,
+        "height": 34
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Sidebar"
+    },
+    {
+      "selector": "button#enable-2fa-btn",
+      "role": "button",
+      "label": "Enable two-factor authentication (2FA)",
+      "tagName": "button",
+      "rect": {
+        "x": 250,
+        "y": 120,
+        "width": 275,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account security"
+    },
+    {
+      "selector": "button#recovery-codes-btn",
+      "role": "button",
+      "label": "Download 2FA backup recovery codes",
+      "tagName": "button",
+      "rect": {
+        "x": 545,
+        "y": 120,
+        "width": 260,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Account security"
+    },
+    {
+      "selector": "button#create-api-token",
+      "role": "button",
+      "label": "Generate new API access token",
+      "tagName": "button",
+      "rect": {
+        "x": 250,
+        "y": 210,
+        "width": 240,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Developer credentials"
+    },
+    {
+      "selector": "button#revoke-sessions-btn",
+      "role": "button",
+      "label": "Sign out all active devices",
+      "tagName": "button",
+      "rect": {
+        "x": 510,
+        "y": 210,
+        "width": 220,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Active sessions"
+    },
+    {
+      "selector": "input#invite-email-input",
+      "role": "textbox",
+      "label": "Teammate email address",
+      "tagName": "input",
+      "rect": {
+        "x": 250,
+        "y": 310,
+        "width": 260,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Invite collaborators",
+      "inputType": "email"
+    },
+    {
+      "selector": "select#invite-role-select",
+      "role": "combobox",
+      "label": "Select workspace role",
+      "tagName": "select",
+      "rect": {
+        "x": 524,
+        "y": 310,
+        "width": 150,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Invite collaborators"
+    },
+    {
+      "selector": "button#send-invite-btn",
+      "role": "button",
+      "label": "Send team invitation",
+      "tagName": "button",
+      "rect": {
+        "x": 690,
+        "y": 310,
+        "width": 170,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Invite collaborators"
+    },
+    {
+      "selector": "button#upgrade-plan-btn",
+      "role": "button",
+      "label": "Change subscription plan",
+      "tagName": "button",
+      "rect": {
+        "x": 250,
+        "y": 410,
+        "width": 210,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Billing & usage"
+    },
+    {
+      "selector": "a#view-invoices-link",
+      "role": "link",
+      "label": "Download past invoices",
+      "tagName": "a",
+      "rect": {
+        "x": 475,
+        "y": 410,
+        "width": 180,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Billing & usage"
+    },
+    {
+      "selector": "button#rotate-webhook-btn",
+      "role": "button",
+      "label": "Rotate webhook signing secret",
+      "tagName": "button",
+      "rect": {
+        "x": 250,
+        "y": 500,
+        "width": 245,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Webhook security"
+    },
+    {
+      "selector": "input#webhook-url",
+      "role": "textbox",
+      "label": "Webhook endpoint URL",
+      "tagName": "input",
+      "rect": {
+        "x": 250,
+        "y": 555,
+        "width": 320,
+        "height": 38
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Webhook configuration",
+      "inputType": "url"
+    },
+    {
+      "selector": "button#save-settings-btn",
+      "role": "button",
+      "label": "Save configuration changes",
+      "tagName": "button",
+      "rect": {
+        "x": 250,
+        "y": 625,
+        "width": 210,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": true,
+      "disabled": false,
+      "context": "Form actions"
+    },
+    {
+      "selector": "button#delete-project-btn",
+      "role": "button",
+      "label": "Delete this project permanently",
+      "tagName": "button",
+      "rect": {
+        "x": 250,
+        "y": 880,
+        "width": 235,
+        "height": 40
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Danger zone"
+    },
+    {
+      "selector": "a#audit-logs-link",
+      "role": "link",
+      "label": "View security audit logs",
+      "tagName": "a",
+      "rect": {
+        "x": 505,
+        "y": 880,
+        "width": 195,
+        "height": 36
+      },
+      "visible": true,
+      "inViewport": false,
+      "disabled": false,
+      "context": "Compliance"
+    }
+  ]
+}

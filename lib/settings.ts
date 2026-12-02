@@ -1,50 +1,52 @@
 // ============================================================
-// PointWise — Extension Settings (chrome.storage.local)
-// Stores Web Search API, Domain Verification keys, and AI Proxy
-// fallback toggles. No Gemini API key is ever stored on the client.
+// PointFlow — Model & Proxy Settings (chrome.storage.local)
+// Retains model mode selection, proxy model choice, and proxy
+// server URL. No API keys are stored on the extension client.
 // ============================================================
 
 import { AI_PROXY_URL, DEFAULT_GEMINI_FALLBACK_MODEL } from "./gemini-client.js";
-import type { SearchProvider } from "./site-recommender.js";
+import type { EngineMode, ModelSettingsPayload } from "./types.js";
 
-export type SearchProviderPreference = "auto" | SearchProvider;
+export type { EngineMode };
 
-export interface ExtensionSettings {
-  searchProvider: SearchProviderPreference;
-  searchApiKey: string;
-  searchProxyUrl: string;
-  preferWebSearchApi: boolean;
-  gsbApiKey: string;
-  oprApiKey: string;
-  enableGeminiFallback: boolean;
-  aiProxyUrl: string;
-  geminiModel: string;
-}
+export interface ExtensionSettings extends ModelSettingsPayload {}
+
+export const PROXY_MODEL_OPTIONS = [
+  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash Lite (Recommended)" },
+  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash" },
+  { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen" },
+  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash" },
+  { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite" },
+  { id: "google/gemini-2.5-flash", label: "Gemini 2.5 Flash (Auto-Routed)" },
+  { id: "openrouter/free", label: "OpenRouter Free (Auto)" },
+  { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B (Free)" },
+  { id: "qwen/qwen-2.5-72b-instruct:free", label: "Qwen 2.5 72B (Free)" },
+  { id: "mistralai/mistral-small-3.1-24b-instruct:free", label: "Mistral Small 3.1 24B (Free)" },
+  { id: "google/gemma-3-27b-it:free", label: "Gemma 3 27B (Free)" },
+  { id: "openai/gpt-4o-mini", label: "GPT-4o Mini" },
+  { id: "anthropic/claude-3.5-haiku", label: "Claude 3.5 Haiku" },
+] as const;
 
 export const SETTINGS_STORAGE_KEYS = [
-  "pw_search_config",
-  "pw_search_provider",
-  "pw_search_api_key",
-  "pw_search_proxy_url",
-  "pw_prefer_web_search",
-  "pw_gsb_api_key",
-  "pw_opr_api_key",
+  "pw_engine_mode",
   "pw_enable_gemini_fallback",
   "pw_ai_proxy_url",
   "pw_gemini_model",
 ] as const;
 
 export const DEFAULT_EXTENSION_SETTINGS: ExtensionSettings = {
-  searchProvider: "auto",
-  searchApiKey: "",
-  searchProxyUrl: "",
-  preferWebSearchApi: false,
-  gsbApiKey: "",
-  oprApiKey: "",
-  enableGeminiFallback: true,
+  engineMode: "hybrid",
   aiProxyUrl: AI_PROXY_URL,
   geminiModel: DEFAULT_GEMINI_FALLBACK_MODEL,
 };
+
+function normalizeEngineMode(rawMode: unknown, legacyFallbackFlag: unknown): EngineMode {
+  if (rawMode === "hybrid" || rawMode === "local" || rawMode === "proxy") {
+    return rawMode;
+  }
+  if (legacyFallbackFlag === false) return "local";
+  return "hybrid";
+}
 
 export async function loadExtensionSettings(): Promise<ExtensionSettings> {
   if (typeof chrome === "undefined" || !chrome.storage?.local) {
@@ -53,25 +55,12 @@ export async function loadExtensionSettings(): Promise<ExtensionSettings> {
 
   return new Promise((resolve) => {
     chrome.storage.local.get([...SETTINGS_STORAGE_KEYS], (items) => {
-      const cfg = items?.["pw_search_config"] as
-        | { provider?: SearchProvider; apiKey?: string; proxyUrl?: string }
-        | undefined;
-      const rawProvider =
-        cfg?.provider ?? (items?.["pw_search_provider"] as SearchProviderPreference | undefined);
-      const searchProvider: SearchProviderPreference =
-        rawProvider === "tavily" || rawProvider === "brave" || rawProvider === "proxy"
-          ? rawProvider
-          : "auto";
-
-      const fallbackFlag = items?.["pw_enable_gemini_fallback"];
+      const engineMode = normalizeEngineMode(
+        items?.["pw_engine_mode"],
+        items?.["pw_enable_gemini_fallback"]
+      );
       resolve({
-        searchProvider,
-        searchApiKey: String(cfg?.apiKey ?? items?.["pw_search_api_key"] ?? "").trim(),
-        searchProxyUrl: String(cfg?.proxyUrl ?? items?.["pw_search_proxy_url"] ?? "").trim(),
-        preferWebSearchApi: Boolean(items?.["pw_prefer_web_search"]),
-        gsbApiKey: String(items?.["pw_gsb_api_key"] ?? "").trim(),
-        oprApiKey: String(items?.["pw_opr_api_key"] ?? "").trim(),
-        enableGeminiFallback: fallbackFlag === undefined ? true : Boolean(fallbackFlag),
+        engineMode,
         aiProxyUrl: String(items?.["pw_ai_proxy_url"] ?? "").trim() || AI_PROXY_URL,
         geminiModel:
           String(items?.["pw_gemini_model"] ?? "").trim() || DEFAULT_GEMINI_FALLBACK_MODEL,
@@ -85,35 +74,18 @@ export async function saveExtensionSettings(
 ): Promise<ExtensionSettings> {
   const current = await loadExtensionSettings();
   const next: ExtensionSettings = {
-    ...current,
-    ...partial,
-    searchApiKey: (partial.searchApiKey ?? current.searchApiKey).trim(),
-    searchProxyUrl: (partial.searchProxyUrl ?? current.searchProxyUrl).trim(),
-    gsbApiKey: (partial.gsbApiKey ?? current.gsbApiKey).trim(),
-    oprApiKey: (partial.oprApiKey ?? current.oprApiKey).trim(),
-    enableGeminiFallback: partial.enableGeminiFallback ?? current.enableGeminiFallback,
+    engineMode: normalizeEngineMode(partial.engineMode ?? current.engineMode, undefined),
     aiProxyUrl: (partial.aiProxyUrl ?? current.aiProxyUrl).trim() || AI_PROXY_URL,
     geminiModel:
       (partial.geminiModel ?? current.geminiModel).trim() || DEFAULT_GEMINI_FALLBACK_MODEL,
   };
 
   if (typeof chrome !== "undefined" && chrome.storage?.local) {
-    const searchConfig: Record<string, string> = {};
-    if (next.searchProvider !== "auto") searchConfig["provider"] = next.searchProvider;
-    if (next.searchApiKey) searchConfig["apiKey"] = next.searchApiKey;
-    if (next.searchProxyUrl) searchConfig["proxyUrl"] = next.searchProxyUrl;
-
     await new Promise<void>((resolve) => {
       chrome.storage.local.set(
         {
-          pw_search_config: searchConfig,
-          pw_search_provider: next.searchProvider === "auto" ? "" : next.searchProvider,
-          pw_search_api_key: next.searchApiKey,
-          pw_search_proxy_url: next.searchProxyUrl,
-          pw_prefer_web_search: next.preferWebSearchApi,
-          pw_gsb_api_key: next.gsbApiKey,
-          pw_opr_api_key: next.oprApiKey,
-          pw_enable_gemini_fallback: next.enableGeminiFallback,
+          pw_engine_mode: next.engineMode,
+          pw_enable_gemini_fallback: next.engineMode !== "local",
           pw_ai_proxy_url: next.aiProxyUrl,
           pw_gemini_model: next.geminiModel,
         },
@@ -123,4 +95,14 @@ export async function saveExtensionSettings(
   }
 
   return next;
+}
+
+export function formatEngineSummary(settings: ExtensionSettings): string {
+  const modelOpt = PROXY_MODEL_OPTIONS.find((m) => m.id === settings.geminiModel);
+  const shortModel = modelOpt
+    ? modelOpt.label.replace(/\s*\(.*?\)\s*/g, "")
+    : settings.geminiModel;
+  if (settings.engineMode === "local") return "Local SLM (Offline)";
+  if (settings.engineMode === "proxy") return `Proxy · ${shortModel}`;
+  return `Local SLM + ${shortModel}`;
 }
