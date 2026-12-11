@@ -302,3 +302,124 @@ test("handleChildTabCreated follows official .gov.in popup tab and closeExtensio
   assert.equal(highlights[highlights.length - 1].cleared, true);
 });
 
+test("blockingCover fast-path and decisionCache skip redundant model inference calls", async () => {
+  let decideCalls = 0;
+  let coverActive = true;
+  const storage = createStorage(null);
+  const tabController = {
+    async getActiveTab() {
+      return { id: 90, url: "https://sevasindhuservices.karnataka.gov.in/home", title: "Seva Sindhu" };
+    },
+    async openTab(url) {
+      return { id: 90, url, title: "Seva Sindhu" };
+    },
+    async focusTab() {},
+    async waitForTabLoad() {},
+    async scanDom() {
+      if (coverActive) {
+        return {
+          url: "https://sevasindhuservices.karnataka.gov.in/home",
+          title: "Seva Sindhu",
+          headings: ["Services"],
+          breadcrumbs: [],
+          blockingCover: { closeTargetId: "pw-99", label: "Close" },
+          elements: [
+            { id: "pw-99", tag: "button", label: "Close" },
+            { id: "pw-1", tag: "a", label: "Apply for BMTC Bus Pass" }
+          ]
+        };
+      }
+      return {
+        url: "https://sevasindhuservices.karnataka.gov.in/home",
+        title: "Seva Sindhu",
+        headings: ["Services"],
+        breadcrumbs: [],
+        elements: [{ id: "pw-1", tag: "a", label: "Apply for BMTC Bus Pass" }]
+      };
+    },
+    async highlightTarget() {},
+    async clearHighlight() {}
+  };
+
+  const manager = new SessionManager({
+    storage,
+    sitesDb,
+    tabController,
+    getModelProvider: async () => ({
+      id: "spy-model",
+      kind: "local",
+      async init() {},
+      async assessQuery() {
+        return { sufficient: true, clarifiedContext: {}, questions: [] };
+      },
+      async rankOfficialSites() {
+        return [];
+      },
+      async createActionPlan() {
+        return {
+          title: "Plan",
+          summary: "Steps",
+          steps: [
+            { stepNumber: 1, title: "Step 1", description: "Open BMTC" },
+            { stepNumber: 2, title: "Step 2", description: "Submit" }
+          ]
+        };
+      },
+      async decideNextAction() {
+        decideCalls += 1;
+        return { status: "guide", targetId: "pw-1", actionType: "click", instruction: "Click Apply" };
+      }
+    })
+  });
+
+  await manager.setMode(UI_MODES.CURRENT_SITE);
+  await manager.submitQuery("apply for bmtc pass");
+  let snap = await manager.confirmPlan();
+
+  assert.equal(decideCalls, 0, "blockingCover must skip model inference");
+  assert.equal(snap.currentGuide.targetId, "pw-99");
+  assert.equal(snap.currentStepIndex, 0);
+
+  coverActive = false;
+  await manager.handleUserInteraction({ tabId: 90, pwId: "pw-99", tag: "button", label: "Close", eventKind: "click" });
+  snap = await manager.getSnapshot();
+  assert.equal(snap.currentStepIndex, 0, "Dismissing blocker must not skip Step 1");
+  assert.equal(decideCalls, 1);
+
+  await manager.handleTabActivated(999, "https://www.google.com/");
+  await manager.handleTabActivated(90, "https://sevasindhuservices.karnataka.gov.in/home");
+  assert.equal(decideCalls, 1, "Unchanged DOM on return must hit decisionCache");
+});
+
+test("navigation link click debounce is cancelled when tab enters loading state", async () => {
+  let decideCalls = 0;
+  const { manager } = createTestHarness({
+    initialTab: { id: 91, url: "https://sevasindhuservices.karnataka.gov.in/home", title: "Seva Sindhu" },
+    modelOverrides: {
+      async decideNextAction() {
+        decideCalls += 1;
+        return { status: "guide", targetId: "pw-1", actionType: "click", instruction: "Click Apply" };
+      }
+    }
+  });
+
+  await manager.setMode(UI_MODES.CURRENT_SITE);
+  await manager.submitQuery("apply for bmtc pass");
+  await manager.answerClarification({ passType: "Student Pass" });
+  await manager.confirmPlan();
+  assert.equal(decideCalls, 1);
+
+  await manager.handleUserInteraction({
+    tabId: 91,
+    pwId: "pw-1",
+    tag: "a",
+    href: "/bmtc-form",
+    label: "Apply for BMTC Bus Pass",
+    eventKind: "click"
+  });
+  await manager.handleTabUpdated(91, { status: "loading" }, { url: "https://sevasindhuservices.karnataka.gov.in/bmtc-form" });
+  await new Promise((r) => setTimeout(r, 220));
+  assert.equal(decideCalls, 1, "Pending old-page scan must be cancelled on navigation loading");
+});
+
+
