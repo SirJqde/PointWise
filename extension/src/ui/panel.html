@@ -9,84 +9,131 @@
 <body>
   <div class="pw-app" id="pw-app">
     <header class="pw-header">
-      <div class="pw-brand">
-        <img src="../../icons/icon48.png" alt="PointWise" class="pw-logo" />
-        <div>
-          <h1 class="pw-title">PointWise</h1>
-          <p class="pw-subtitle">Privacy-first Gov Portal Guide</p>
+      <div class="pw-topbar">
+        <div class="pw-brand">
+          <span class="pw-mark" aria-hidden="true"></span>
+          <span class="pw-brand-text">PointWise</span>
         </div>
-      </div>
-      <div class="pw-header-controls">
-        <button id="pw-settings-btn" class="pw-icon-btn" title="Model & API Settings" aria-label="Settings">
-          ⚙
-        </button>
-        <label class="pw-switch" title="Turn PointWise On or Off">
-          <input type="checkbox" id="pw-enable-toggle" role="switch" checked />
-          <span class="pw-slider"></span>
-        </label>
+        <div class="pw-header-controls">
+          <label class="pw-switch" title="Turn PointWise on or off">
+            <input type="checkbox" id="pw-enable-toggle" role="switch" aria-label="Enable PointWise" disabled />
+            <span class="pw-slider" aria-hidden="true"></span>
+            <span id="pw-enable-label" class="pw-switch-state">On</span>
+          </label>
+          <button
+            id="pw-settings-btn"
+            class="pw-icon-btn"
+            type="button"
+            aria-label="Model settings"
+            title="Model settings"
+            aria-expanded="false"
+            aria-controls="pw-settings-drawer"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <section id="pw-settings-drawer" class="pw-card pw-settings hidden">
-      <div class="pw-card-head">
-        <h2>Model Settings</h2>
-        <button id="pw-settings-close" class="pw-link-btn">Close</button>
+    <div class="pw-body">
+      <section id="pw-settings-drawer" class="pw-card pw-settings hidden" aria-labelledby="pw-settings-title">
+        <div class="pw-card-head">
+          <h2 id="pw-settings-title">Model settings</h2>
+          <button id="pw-settings-close" type="button" class="pw-link-btn">Close</button>
+        </div>
+        <form id="pw-settings-form" class="pw-settings-form">
+          <label class="pw-field">
+            <span>Reasoning provider</span>
+            <select id="pw-provider-select">
+              <option value="gemini">Gemini API</option>
+              <option value="slm-local">Local SLM (Drop-in Slot)</option>
+            </select>
+          </label>
+          <label class="pw-field" id="pw-apikey-wrap">
+            <span>Gemini API key <small id="pw-apikey-status">(not set)</small></span>
+            <input type="password" id="pw-apikey-input" autocomplete="off" placeholder="Enter key to set or replace" />
+          </label>
+          <label class="pw-field hidden" id="pw-endpoint-wrap">
+            <span>Local model endpoint</span>
+            <input type="text" id="pw-endpoint-input" spellcheck="false" placeholder="Optional local runtime URL" />
+          </label>
+          <label class="pw-field">
+            <span>Model name</span>
+            <input type="text" id="pw-model-input" spellcheck="false" required />
+          </label>
+          <div class="pw-row-actions">
+            <button id="pw-settings-save" type="submit" class="pw-btn pw-btn-primary">Save settings</button>
+            <button id="pw-settings-cancel" type="button" class="pw-btn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="pw-off-banner" class="pw-banner pw-banner-off hidden" role="status">
+        <strong>PointWise is off.</strong>
+        <span id="pw-off-detail">Switch it on above to get step-by-step guidance.</span>
       </div>
-      <label class="pw-field">
-        <span>Reasoning Provider</span>
-        <select id="pw-provider-select">
-          <option value="gemini">Gemini API (Current Endpoint)</option>
-          <option value="slm-local">Local SLM (Drop-in Slot)</option>
-        </select>
-      </label>
-      <label class="pw-field" id="pw-apikey-wrap">
-        <span>Gemini API Key <small id="pw-apikey-status">(Not set)</small></span>
-        <input type="password" id="pw-apikey-input" placeholder="Paste Gemini API key..." />
-      </label>
-      <label class="pw-field">
-        <span>Model Name</span>
-        <input type="text" id="pw-model-input" value="gemini-3.8-flash" />
-      </label>
-      <div class="pw-row-actions">
-        <button id="pw-settings-save" class="pw-btn pw-btn-primary">Save Settings</button>
+
+      <div id="pw-tabs" class="pw-tabs" role="tablist" aria-label="Guidance mode">
+        <button id="tab-current" type="button" class="pw-tab" role="tab" data-mode="current_site" aria-controls="pw-mode-panel" disabled>
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="15" height="13" rx="2.2" />
+            <line x1="2.5" y1="7.5" x2="17.5" y2="7.5" />
+          </svg>
+          <span>Current Website</span>
+        </button>
+        <button id="tab-search" type="button" class="pw-tab" role="tab" data-mode="search_site" aria-controls="pw-mode-panel" disabled>
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="8.7" cy="8.7" r="5.2" />
+            <line x1="12.6" y1="12.6" x2="17" y2="17" />
+          </svg>
+          <span>Search Website</span>
+        </button>
       </div>
-    </section>
 
-    <div id="pw-off-banner" class="pw-banner pw-banner-muted hidden">
-      PointWise is currently <strong>OFF</strong>. Switch it on above to get step-by-step guidance.
-    </div>
+      <section id="pw-mode-panel" role="tabpanel" aria-label="Task guidance">
+        <div id="pw-site-pill" class="pw-site-pill hidden"></div>
+        <form id="pw-query-form" class="pw-query-box">
+          <label for="pw-query-input" class="pw-query-title">What would you like to do?</label>
+          <textarea
+            id="pw-query-input"
+            rows="3"
+            placeholder="e.g. Apply for a student bus pass in Bengaluru"
+            required
+            disabled
+          ></textarea>
+          <button type="submit" id="pw-query-submit" class="pw-btn pw-btn-primary" disabled>
+            <span>Guide me</span>
+            <span class="pw-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </section>
 
-    <div class="pw-tabs" role="tablist">
-      <button id="tab-current" class="pw-tab" role="tab" data-mode="current_site">
-        Current Website
-      </button>
-      <button id="tab-search" class="pw-tab active" role="tab" data-mode="search_site">
-        Search Website
-      </button>
-    </div>
-
-    <div id="pw-site-pill" class="pw-site-pill"></div>
-
-    <form id="pw-query-form" class="pw-query-box">
-      <textarea
-        id="pw-query-input"
-        rows="2"
-        placeholder="Ask what you want to do, e.g. I want to apply for a BMTC bus pass"
-      ></textarea>
-      <div class="pw-query-actions">
-        <span class="pw-privacy-hint">No auto-click or auto-typing</span>
-        <button type="submit" id="pw-query-submit" class="pw-btn pw-btn-primary">Guide Me</button>
+      <div id="pw-busy" class="pw-busy hidden" role="status" aria-live="polite">
+        <span class="pw-spinner" aria-hidden="true"></span>
+        <span id="pw-busy-text">Preparing your guidance&hellip;</span>
       </div>
-    </form>
 
-    <div id="pw-busy" class="pw-busy hidden">
-      <span class="pw-spinner"></span>
-      <span>Thinking on verified guidance…</span>
+      <div id="pw-error" class="pw-banner pw-banner-error hidden" role="alert">
+        <div class="pw-error-row">
+          <span id="pw-error-text"></span>
+          <button id="pw-error-settings-btn" type="button" class="pw-link-btn pw-error-link hidden">Open Settings</button>
+        </div>
+      </div>
+
+      <main id="pw-stage" class="pw-stage" aria-live="polite"></main>
+
+      <footer id="pw-footer" class="pw-footer">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <rect x="3" y="7" width="10" height="7" rx="1.5" />
+          <path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" />
+        </svg>
+        <span>You stay in control &mdash; no auto-clicking or auto-typing.</span>
+      </footer>
     </div>
-
-    <div id="pw-error" class="pw-banner pw-banner-error hidden"></div>
-
-    <main id="pw-stage" class="pw-stage"></main>
   </div>
   <script type="module" src="./panel.js"></script>
 </body>

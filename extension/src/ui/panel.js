@@ -1,405 +1,669 @@
 import { SESSION_STATES, UI_MODES } from "../contracts/messages.js";
 import { createUiBridge } from "./bridge-client.js";
 
-const bridge = createUiBridge();
-
-const el = {
-  enableToggle: document.getElementById("pw-enable-toggle"),
-  settingsBtn: document.getElementById("pw-settings-btn"),
-  settingsDrawer: document.getElementById("pw-settings-drawer"),
-  settingsClose: document.getElementById("pw-settings-close"),
-  providerSelect: document.getElementById("pw-provider-select"),
-  apiKeyWrap: document.getElementById("pw-apikey-wrap"),
-  apiKeyStatus: document.getElementById("pw-apikey-status"),
-  apiKeyInput: document.getElementById("pw-apikey-input"),
-  modelInput: document.getElementById("pw-model-input"),
-  settingsSave: document.getElementById("pw-settings-save"),
-  offBanner: document.getElementById("pw-off-banner"),
-  tabCurrent: document.getElementById("tab-current"),
-  tabSearch: document.getElementById("tab-search"),
-  sitePill: document.getElementById("pw-site-pill"),
-  queryForm: document.getElementById("pw-query-form"),
-  queryInput: document.getElementById("pw-query-input"),
-  querySubmit: document.getElementById("pw-query-submit"),
-  busy: document.getElementById("pw-busy"),
-  error: document.getElementById("pw-error"),
-  stage: document.getElementById("pw-stage")
+const PRIMARY_BTN = "pw-btn pw-btn-primary";
+const ACTION_LABELS = {
+  click: "Click",
+  input: "Type into",
+  select: "Choose in",
+  navigate_back: "Go back using",
+  read: "Review"
+};
+const SENSITIVITY_MESSAGES = {
+  captcha: {
+    title: "Manual check · CAPTCHA",
+    body: "Complete the human verification check yourself on the website."
+  },
+  otp: {
+    title: "Manual privacy step · OTP",
+    body: "Enter your one-time verification code directly on the website. PointWise never reads or types it."
+  },
+  payment: {
+    title: "Manual privacy step · Payment",
+    body: "Enter your payment details yourself on the official portal."
+  },
+  legal: {
+    title: "Manual review · Declaration",
+    body: "Read the terms or declaration carefully and confirm it yourself."
+  },
+  sensitive: {
+    title: "Manual privacy step · Sensitive field",
+    body: "Enter sensitive personal information directly on the website."
+  }
 };
 
-let latestState = null;
-
-function esc(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+export function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
-function renderSitePill(state) {
-  if (state.mode === UI_MODES.CURRENT_SITE) {
-    const host = state.activeTab?.hostname || "No active webpage";
-    const badge = state.activeTab?.isOfficialGov
-      ? `<span class="pw-badge pw-badge-gov">Official .gov.in/.nic.in</span>`
-      : `<span class="pw-badge pw-badge-neutral">Current Tab</span>`;
-    el.sitePill.innerHTML = `<span>Site: <strong>${esc(host)}</strong></span>${badge}`;
-  } else {
-    el.sitePill.innerHTML = `<span>Mode: <strong>Find Official Website &amp; Guide</strong></span><span class="pw-badge pw-badge-gov">Verified DB</span>`;
-  }
+function button(id, label, style = "pw-btn") {
+  return `<button type="button" id="${id}" class="${style}">${label}</button>`;
 }
 
-function renderClarifying(state) {
-  const answers = {};
-  const blocks = state.clarifyingQuestions
-    .map((q) => {
-      const chips = (q.options || [])
-        .map(
-          (opt) =>
-            `<button type="button" class="pw-chip" data-qid="${esc(q.id)}" data-opt="${esc(opt)}">${esc(opt)}</button>`
-        )
-        .join("");
-      return `
-        <div class="pw-field">
-          <span>${esc(q.prompt)}</span>
-          ${chips ? `<div class="pw-chips">${chips}</div>` : ""}
-          <input type="text" data-qinput="${esc(q.id)}" placeholder="Or type your answer..." />
-        </div>
-      `;
-    })
-    .join("");
+const resetBtn = (label) => button("pw-reset-btn", label);
 
-  el.stage.innerHTML = `
-    <div class="pw-card">
-      <h3>More Context Needed</h3>
-      ${blocks}
-      <div class="pw-row-actions">
-        <button id="pw-clarify-submit" class="pw-btn pw-btn-primary">Continue</button>
-        <button id="pw-reset-btn" class="pw-btn">Cancel</button>
-      </div>
-    </div>
-  `;
-
-  el.stage.querySelectorAll(".pw-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const qid = chip.dataset.qid;
-      const opt = chip.dataset.opt;
-      answers[qid] = opt;
-      const input = Array.from(el.stage.querySelectorAll("[data-qinput]")).find((n) => n.dataset.qinput === qid);
-      if (input) input.value = opt;
-      el.stage.querySelectorAll(".pw-chip").forEach((c) => {
-        if (c.dataset.qid === qid) c.classList.remove("selected");
-      });
-      chip.classList.add("selected");
-    });
-  });
-
-  el.stage.querySelector("#pw-clarify-submit")?.addEventListener("click", () => {
-    el.stage.querySelectorAll("[data-qinput]").forEach((inp) => {
-      if (inp.value.trim()) answers[inp.dataset.qinput] = inp.value.trim();
-    });
-    bridge.answerClarification(answers).catch(showError);
-  });
-
-  el.stage.querySelector("#pw-reset-btn")?.addEventListener("click", () => {
-    el.queryInput.value = "";
-    bridge.resetTask().catch(showError);
-  });
-}
-
-function renderSiteList(state) {
-  const items = (state.candidateSites || [])
-    .map((site) => {
-      const badge = site.verifiedLive
-        ? `<span class="pw-badge pw-badge-gov">Verified Live Official</span>`
-        : `<span class="pw-badge pw-badge-gov">Verified Official DB</span>`;
-      return `
-        <button type="button" class="pw-site-item" data-site-id="${esc(site.id)}">
-          <div class="pw-card-head">
-            <span class="pw-site-name">${esc(site.name)}</span>
-            ${badge}
-          </div>
-          <div class="pw-site-url">${esc(site.url)}</div>
-          <div class="pw-site-desc">${esc(site.reason || site.description)}</div>
-        </button>
-      `;
-    })
-    .join("");
-
-  el.stage.innerHTML = `
-    <div class="pw-card">
-      <div class="pw-card-head">
-        <h3>Official Websites Found</h3>
-        <button id="pw-reset-btn" class="pw-link-btn">Reset</button>
-      </div>
-      <div class="pw-site-list">${items || "<p>No matching official portals found.</p>"}</div>
-    </div>
-  `;
-
-  el.stage.querySelectorAll("[data-site-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      bridge.selectSite(btn.dataset.siteId).catch(showError);
-    });
-  });
-  el.stage.querySelector("#pw-reset-btn")?.addEventListener("click", () => {
-    el.queryInput.value = "";
-    bridge.resetTask().catch(showError);
-  });
-}
-
-function renderPlanConfirmation(state) {
-  const stepsHtml = (state.plan?.steps || [])
-    .map((s) => `<li><strong>${esc(s.title)}</strong>: ${esc(s.description)}</li>`)
-    .join("");
-
-  el.stage.innerHTML = `
-    <div class="pw-card">
-      <h3>${esc(state.plan?.title || "Step Summary")}</h3>
-      <p>${esc(state.plan?.summary || "")}</p>
-      <ol class="pw-steps">${stepsHtml}</ol>
-      <div class="pw-row-actions">
-        <button id="pw-confirm-plan" class="pw-btn pw-btn-primary">Confirm &amp; Start</button>
-        <button id="pw-cancel-plan" class="pw-btn">Back</button>
-      </div>
-    </div>
-  `;
-
-  el.stage.querySelector("#pw-confirm-plan")?.addEventListener("click", () => {
-    bridge.confirmPlan().catch(showError);
-  });
-  el.stage.querySelector("#pw-cancel-plan")?.addEventListener("click", () => {
-    bridge.cancelPlan().catch(showError);
-  });
-}
-
-function renderGuiding(state) {
-  const isRecovery = state.status === SESSION_STATES.OFF_TRACK_ON_SITE;
-  const steps = state.plan?.steps || [];
-  const currentNum = state.currentStepIndex + 1;
-  const stepsHtml = steps
-    .map((s, idx) => {
-      const cls =
-        idx < state.currentStepIndex ? "pw-step-done" : idx === state.currentStepIndex ? "pw-step-active" : "";
-      return `<li class="${cls}">${esc(s.title)}</li>`;
-    })
-    .join("");
-
-  el.stage.innerHTML = `
-    <div class="pw-card ${isRecovery ? "pw-card-warn" : ""}">
-      <div class="pw-card-head">
-        <h3>${isRecovery ? "Return to Previous Step" : `Step ${currentNum} of ${Math.max(1, steps.length)}`}</h3>
-        <span class="pw-badge ${isRecovery ? "pw-badge-warn" : "pw-badge-gov"}">
-          ${isRecovery ? "Off Track" : "Guiding"}
-        </span>
-      </div>
-      ${isRecovery && state.recovery?.offTrackReason ? `<p><strong>${esc(state.recovery.offTrackReason)}</strong></p>` : ""}
-      <p>${esc(state.currentGuide?.instruction || "Inspect the highlighted option on the page.")}</p>
-      ${
-        state.currentGuide?.sensitivity && state.currentGuide.sensitivity !== "normal"
-          ? `<div class="pw-banner pw-banner-muted"><strong>Privacy Step (${esc(state.currentGuide.sensitivity.toUpperCase())}):</strong> Complete this sensitive input yourself.</div>`
-          : ""
-      }
-      ${
-        state.currentGuide?.targetLabel
-          ? `<div class="pw-privacy-hint">Target element: <strong>${esc(state.currentGuide.targetLabel)}</strong></div>`
-          : ""
-      }
-      <div class="pw-row-actions">
-        <button id="pw-rescan-btn" class="pw-btn">Re-scan / Next Step</button>
-        <button id="pw-reset-btn" class="pw-btn">Stop</button>
-      </div>
-    </div>
-    <div class="pw-card">
-      <h3>Task Steps</h3>
-      <ol class="pw-steps">${stepsHtml}</ol>
-    </div>
-  `;
-
-  el.stage.querySelector("#pw-rescan-btn")?.addEventListener("click", () => {
-    bridge.advanceStep().catch(showError);
-  });
-  el.stage.querySelector("#pw-reset-btn")?.addEventListener("click", () => {
-    el.queryInput.value = "";
-    bridge.resetTask().catch(showError);
-  });
-}
-
-function renderAway(state) {
-  el.stage.innerHTML = `
-    <div class="pw-card pw-card-warn">
-      <div class="pw-card-head">
-        <h3>Task Paused</h3>
-        <span class="pw-badge pw-badge-warn">Memory Saved</span>
-      </div>
-      <p>${esc(state.recovery?.offTrackReason || "You navigated away from the active website.")}</p>
-      <div class="pw-row-actions">
-        <button id="pw-return-btn" class="pw-btn pw-btn-warn">Return to Official Page</button>
-        <button id="pw-reset-btn" class="pw-btn">Cancel Task</button>
-      </div>
-    </div>
-  `;
-
-  el.stage.querySelector("#pw-return-btn")?.addEventListener("click", () => {
-    bridge.returnToTask().catch(showError);
-  });
-  el.stage.querySelector("#pw-reset-btn")?.addEventListener("click", () => {
-    el.queryInput.value = "";
-    bridge.resetTask().catch(showError);
-  });
-}
-
-function renderCompleted(state) {
-  el.stage.innerHTML = `
-    <div class="pw-card pw-card-success">
-      <h3>Task Completed</h3>
-      <p>You have finished <strong>${esc(state.plan?.title || "your guided task")}</strong>. Would you like to start another task or close PointWise?</p>
-      <div class="pw-row-actions">
-        <button id="pw-new-task-btn" class="pw-btn pw-btn-primary">New Task</button>
-        <button id="pw-close-ext-btn" class="pw-btn">Close Extension</button>
-      </div>
-    </div>
-  `;
-
-  el.stage.querySelector("#pw-new-task-btn")?.addEventListener("click", () => {
-    el.queryInput.value = "";
-    bridge.resetTask().catch(showError);
-  });
-  el.stage.querySelector("#pw-close-ext-btn")?.addEventListener("click", async () => {
-    await bridge.closeExtension().catch(() => {});
-    window.close();
-  });
-}
-
-function showError(err) {
-  el.error.textContent = err?.message || String(err);
-  el.error.classList.remove("hidden");
-}
-
-function render(state) {
-  latestState = state;
-  el.enableToggle.checked = Boolean(state.enabled);
-  el.offBanner.classList.toggle("hidden", Boolean(state.enabled));
-
-  el.tabCurrent.classList.toggle("active", state.mode === UI_MODES.CURRENT_SITE);
-  el.tabSearch.classList.toggle("active", state.mode === UI_MODES.SEARCH_SITE);
-  el.queryInput.disabled = !state.enabled || state.busy;
-  el.querySubmit.disabled = !state.enabled || state.busy;
-
-  if (document.activeElement !== el.queryInput && state.query && !el.queryInput.value) {
-    el.queryInput.value = state.query;
-  }
-
-  if (el.settingsDrawer.classList.contains("hidden")) {
-    el.providerSelect.value = state.settingsMeta?.provider || "gemini";
-    el.modelInput.value = state.settingsMeta?.modelName || "gemini-3.8-flash";
-    el.apiKeyWrap.classList.toggle("hidden", el.providerSelect.value !== "gemini");
-  }
-  if (el.apiKeyStatus) {
-    el.apiKeyStatus.textContent = state.settingsMeta?.hasApiKey ? "(Saved locally)" : "(Not set)";
-  }
-
-  renderSitePill(state);
-  el.busy.classList.toggle("hidden", !state.busy);
-
-  if (state.error) {
-    el.error.textContent = state.error;
-    el.error.classList.remove("hidden");
-  } else {
-    el.error.classList.add("hidden");
-  }
-
-  if (!state.enabled) {
-    el.stage.innerHTML = "";
-    return;
-  }
-
+export function busyLabelFor(state) {
+  if (!state) return "Connecting to PointWise…";
   switch (state.status) {
-    case SESSION_STATES.CLARIFYING:
-      renderClarifying(state);
-      break;
     case SESSION_STATES.SELECTING_SITE:
-      renderSiteList(state);
-      break;
+      return "Opening official portal and building plan…";
+    case SESSION_STATES.PLANNING:
+      return "Building your step-by-step plan…";
+    case SESSION_STATES.GUIDING:
+      return "Scanning page for your next step…";
+    case SESSION_STATES.OFF_TRACK_ON_SITE:
+      return "Finding the best way back to your task…";
+    case SESSION_STATES.CLARIFYING:
+      return "Processing your details…";
+    default:
+      return "Preparing your guidance…";
+  }
+}
+
+function examples(mode) {
+  const prompts =
+    mode === UI_MODES.CURRENT_SITE
+      ? ["Find the application form", "Check my application status"]
+      : ["Apply for a student bus pass", "Renew my driving licence", "Find an income certificate"];
+  return `<section class="pw-examples">
+    <h3>Try a task</h3>
+    ${prompts
+      .map(
+        (prompt) =>
+          `<button type="button" class="pw-example" data-example="${escapeHtml(prompt)}">
+            <span>${escapeHtml(prompt)}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>`
+      )
+      .join("")}
+  </section>`;
+}
+
+function clarifications(state) {
+  if (!state.clarifyingQuestions.length && state.busy) return "";
+
+  const fields = state.clarifyingQuestions.length
+    ? state.clarifyingQuestions
+        .map((question, index) => {
+          const chips = (question.options || [])
+            .map(
+              (option) =>
+                `<button type="button" class="pw-chip" aria-pressed="false" data-opt="${escapeHtml(option)}">${escapeHtml(option)}</button>`
+            )
+            .join("");
+          return `<div class="pw-field">
+            <label for="pw-answer-${index}">${escapeHtml(question.prompt)}</label>
+            ${chips ? `<div class="pw-chips">${chips}</div>` : ""}
+            <input id="pw-answer-${index}" data-qinput="${escapeHtml(question.id)}" type="text" placeholder="Type your answer" required />
+          </div>`;
+        })
+        .join("")
+    : `<div class="pw-field">
+        <label for="pw-answer-free">Please share a bit more detail</label>
+        <input id="pw-answer-free" data-qinput="__free__" type="text" placeholder="e.g. City, state, or document type" required />
+      </div>`;
+
+  return `<form id="pw-clarifications" class="pw-card">
+    <h3>A few details first</h3>
+    ${fields}
+    <div class="pw-row-actions">
+      <button id="pw-clarify-submit" class="${PRIMARY_BTN}" type="submit">Continue</button>
+      ${resetBtn("Cancel")}
+    </div>
+  </form>`;
+}
+
+function siteList(state) {
+  const sites = state.candidateSites
+    .map((site) => {
+      const badgeClass = site.verifiedLive ? "pw-badge-gov" : "pw-badge-wine";
+      const badgeText = site.verifiedLive ? "Verified live" : "Official domain";
+      const metaParts = [site.state, site.category].filter(Boolean);
+      const description = site.reason && site.description && site.reason !== site.description
+        ? `${site.reason} — ${site.description}`
+        : site.reason || site.description || "";
+      return `<button type="button" class="pw-site-item" data-site-id="${escapeHtml(site.id)}">
+        <span class="pw-card-head">
+          <strong class="pw-site-name">${escapeHtml(site.name)}</strong>
+          <span class="pw-badge ${badgeClass}">${badgeText}</span>
+        </span>
+        <span class="pw-site-url">${escapeHtml(site.url)}</span>
+        ${metaParts.length ? `<span class="pw-site-meta">${escapeHtml(metaParts.join(" · "))}</span>` : ""}
+        ${description ? `<span class="pw-site-desc">${escapeHtml(description)}</span>` : ""}
+      </button>`;
+    })
+    .join("");
+
+  return `<section class="pw-card">
+    <div class="pw-card-head">
+      <h3>Choose an official website</h3>
+      ${button("pw-reset-btn", "Reset", "pw-link-btn")}
+    </div>
+    <div class="pw-site-list">
+      ${sites || "<p>No matching portals found. Try describing your service or state differently.</p>"}
+    </div>
+  </section>`;
+}
+
+function planPreview(state) {
+  const plan = state.plan;
+  const items = (plan?.steps || [])
+    .map(
+      (step) =>
+        `<li>
+          <div><strong>${escapeHtml(step.title)}</strong></div>
+          ${step.description ? `<p class="pw-step-desc">${escapeHtml(step.description)}</p>` : ""}
+        </li>`
+    )
+    .join("");
+
+  const siteBadge = state.selectedSite?.domain || state.selectedSite?.name;
+
+  return `<section class="pw-card">
+    <div class="pw-card-head">
+      <h3>${escapeHtml(plan?.title || "Your plan")}</h3>
+      ${siteBadge ? `<span class="pw-badge pw-badge-wine">${escapeHtml(siteBadge)}</span>` : ""}
+    </div>
+    ${plan?.summary ? `<p>${escapeHtml(plan.summary)}</p>` : ""}
+    <ol class="pw-steps">${items}</ol>
+    <div class="pw-row-actions">
+      ${button("pw-confirm-plan", "Confirm &amp; start", PRIMARY_BTN)}
+      ${button("pw-cancel-plan", "Cancel")}
+    </div>
+  </section>`;
+}
+
+export function privacyBannerFor(sensitivity) {
+  if (!sensitivity || sensitivity === "normal") return "";
+  const copy = SENSITIVITY_MESSAGES[sensitivity] || SENSITIVITY_MESSAGES.sensitive;
+  return `<div class="pw-banner pw-banner-privacy" role="note">
+    <strong>${escapeHtml(copy.title)}</strong>
+    <span>${escapeHtml(copy.body)}</span>
+  </div>`;
+}
+
+function guideView(state) {
+  const recovery = state.status === SESSION_STATES.OFF_TRACK_ON_SITE;
+  const steps = state.plan?.steps || [];
+  const current = steps.length ? Math.min(Math.max(0, state.currentStepIndex), steps.length - 1) : 0;
+  const guide = state.currentGuide;
+  const actionWord = ACTION_LABELS[guide?.actionType] || "Follow";
+
+  const checklist = steps
+    .map((step, index) => {
+      const cls = index === current ? "pw-step-active" : index < current ? "pw-step-done" : "";
+      const aria = index === current ? ' aria-current="step"' : "";
+      const desc = index === current && step.description ? `<p class="pw-step-desc">${escapeHtml(step.description)}</p>` : "";
+      return `<li class="${cls}"${aria}><div>${escapeHtml(step.title)}</div>${desc}</li>`;
+    })
+    .join("");
+
+  const targetBlock = guide?.targetLabel
+    ? `<div class="pw-target-row">
+        <span>${escapeHtml(actionWord)}:</span>
+        <span class="pw-target-pill">${escapeHtml(guide.targetLabel)}</span>
+      </div>`
+    : guide
+      ? `<p class="pw-privacy-hint">Inspect the page and follow the guidance above, then continue.</p>`
+      : "";
+
+  const headerBadge = recovery
+    ? `<span class="pw-badge pw-badge-warn">Off track</span>`
+    : steps.length
+      ? `<span class="pw-badge pw-badge-wine">Step ${current + 1} of ${steps.length}</span>`
+      : "";
+
+  return `<section class="pw-card ${recovery ? "pw-card-warn" : ""}">
+    <div class="pw-card-head">
+      <h3>${recovery ? "Return to your task" : "Your next step"}</h3>
+      ${headerBadge}
+    </div>
+    ${
+      !recovery && steps.length
+        ? `<progress class="pw-progress" value="${current + 1}" max="${steps.length}" aria-label="Step ${current + 1} of ${steps.length}"></progress>`
+        : ""
+    }
+    ${
+      recovery
+        ? `<div class="pw-banner pw-banner-privacy">
+            <strong>${escapeHtml(state.recovery?.offTrackReason || "You moved away from the planned path.")}</strong>
+            ${state.recovery?.lastValidTitle ? `<span>Goal: return to ${escapeHtml(state.recovery.lastValidTitle)}</span>` : ""}
+          </div>`
+        : ""
+    }
+    ${
+      guide?.instruction || guide?.targetLabel
+        ? `<div class="pw-guide-callout">
+            ${guide?.instruction ? `<p class="pw-guide-instruction">${escapeHtml(guide.instruction)}</p>` : ""}
+            ${targetBlock}
+          </div>`
+        : `<p class="pw-privacy-hint">Analyzing the active page for your next step…</p>`
+    }
+    ${privacyBannerFor(guide?.sensitivity)}
+    <div class="pw-row-actions">
+      ${button("pw-rescan-btn", "Next step", PRIMARY_BTN)}
+      ${resetBtn("Stop task")}
+    </div>
+  </section>
+  ${
+    steps.length
+      ? `<section class="pw-card">
+          <div class="pw-card-head">
+            <h3>Task checklist</h3>
+            ${state.selectedSite?.domain ? `<span class="pw-badge">${escapeHtml(state.selectedSite.domain)}</span>` : ""}
+          </div>
+          <ol class="pw-steps">${checklist}</ol>
+        </section>`
+      : ""
+  }`;
+}
+
+function awayView(state) {
+  const steps = state.plan?.steps || [];
+  const stepLabel = steps.length ? `Step ${Math.min(state.currentStepIndex + 1, steps.length)} of ${steps.length}` : "";
+  const portalName = state.selectedSite?.name || state.recovery?.lastValidTitle || "";
+
+  return `<section class="pw-card pw-card-warn">
+    <div class="pw-card-head">
+      <h3>Task paused · progress saved</h3>
+      ${stepLabel ? `<span class="pw-badge pw-badge-warn">${stepLabel}</span>` : ""}
+    </div>
+    <p>${escapeHtml(state.recovery?.offTrackReason || "You navigated away from the official page. Your progress is saved in memory.")}</p>
+    ${
+      state.plan?.title || portalName
+        ? `<div class="pw-guide-callout">
+            ${state.plan?.title ? `<p class="pw-guide-instruction">${escapeHtml(state.plan.title)}</p>` : ""}
+            ${portalName ? `<p class="pw-privacy-hint">Portal: ${escapeHtml(portalName)}</p>` : ""}
+          </div>`
+        : ""
+    }
+    <div class="pw-row-actions">
+      ${button("pw-return-btn", "Return to Official Page", PRIMARY_BTN)}
+      ${resetBtn("Cancel")}
+    </div>
+  </section>`;
+}
+
+function completedView(state) {
+  return `<section class="pw-card pw-card-success">
+    <div class="pw-card-head">
+      <h3>Task complete</h3>
+      <span class="pw-badge pw-badge-gov">Finished</span>
+    </div>
+    ${
+      state.plan?.title
+        ? `<p>You have completed <strong>${escapeHtml(state.plan.title)}</strong>${state.selectedSite?.name ? ` on ${escapeHtml(state.selectedSite.name)}` : ""}.</p>`
+        : `<p>All guided steps are complete. Start a new task anytime or close PointWise.</p>`
+    }
+    <div class="pw-row-actions">
+      ${button("pw-new-task-btn", "New Task", PRIMARY_BTN)}
+      ${button("pw-close-ext-btn", "Close Extension")}
+    </div>
+  </section>`;
+}
+
+export function stageView(state) {
+  if (!state.enabled) return "";
+  switch (state.status) {
+    case SESSION_STATES.IDLE:
+      return state.busy ? "" : examples(state.mode);
+    case SESSION_STATES.CLARIFYING:
+      return clarifications(state);
+    case SESSION_STATES.SELECTING_SITE:
+      return siteList(state);
+    case SESSION_STATES.PLANNING:
+      return state.busy
+        ? ""
+        : `<section class="pw-card">
+            <h3>Planning steps</h3>
+            <p>Preparing your step-by-step plan.</p>
+            <div class="pw-row-actions">${resetBtn("Cancel")}</div>
+          </section>`;
     case SESSION_STATES.CONFIRMING_PLAN:
-      renderPlanConfirmation(state);
-      break;
+      return planPreview(state);
     case SESSION_STATES.GUIDING:
     case SESSION_STATES.OFF_TRACK_ON_SITE:
-      renderGuiding(state);
-      break;
+      return guideView(state);
     case SESSION_STATES.AWAY_FROM_SITE:
-      renderAway(state);
-      break;
+      return awayView(state);
     case SESSION_STATES.COMPLETED:
-      renderCompleted(state);
-      break;
+      return completedView(state);
+    case SESSION_STATES.ERROR:
+      return `<div class="pw-row-actions">${resetBtn("Start over")}</div>`;
     default:
-      el.stage.innerHTML = `
-        <div class="pw-card">
-          <p class="pw-privacy-hint">
-            Enter your goal above. PointWise verifies official Indian government sites, confirms steps with you, and highlights each option without clicking or typing.
-          </p>
-        </div>
-      `;
+      return "";
   }
 }
 
-el.enableToggle.addEventListener("change", () => {
-  bridge.setEnabled(el.enableToggle.checked).catch(showError);
-});
+export function initPanel({ doc = globalThis.document, win = globalThis.window, bridgeClient = createUiBridge() } = {}) {
+  const bridge = bridgeClient;
+  const byId = (id) => doc.getElementById(id);
 
-el.tabCurrent.addEventListener("click", () => {
-  bridge.setMode(UI_MODES.CURRENT_SITE).catch(showError);
-});
+  const stage = byId("pw-stage");
+  const query = byId("pw-query-input");
+  const querySubmit = byId("pw-query-submit");
+  const toggle = byId("pw-enable-toggle");
+  const enableLabel = byId("pw-enable-label");
+  const tabs = [byId("tab-current"), byId("tab-search")];
+  const drawer = byId("pw-settings-drawer");
+  const settingsButton = byId("pw-settings-btn");
+  const settingsForm = byId("pw-settings-form");
+  const provider = byId("pw-provider-select");
+  const apiKey = byId("pw-apikey-input");
+  const apiKeyStatus = byId("pw-apikey-status");
+  const model = byId("pw-model-input");
+  const endpoint = byId("pw-endpoint-input");
+  const saveButton = byId("pw-settings-save");
+  const busyRow = byId("pw-busy");
+  const busyText = byId("pw-busy-text");
+  const errorBanner = byId("pw-error");
+  const errorText = byId("pw-error-text");
+  const errorSettingsBtn = byId("pw-error-settings-btn");
 
-el.tabSearch.addEventListener("click", () => {
-  bridge.setMode(UI_MODES.SEARCH_SITE).catch(showError);
-});
+  let snapshot = null;
+  let pending = false;
+  let renderedStage = "";
 
-el.queryForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  bridge.submitQuery(el.queryInput.value).catch(showError);
-});
-
-el.queryInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    bridge.submitQuery(el.queryInput.value).catch(showError);
+  function showError(message) {
+    const text = message || "";
+    errorText.textContent = text;
+    errorBanner.classList.toggle("hidden", !text);
+    const needsSettings = /api key|settings|slm/i.test(text);
+    errorSettingsBtn.classList.toggle("hidden", !text || !needsSettings);
   }
-});
 
-el.settingsBtn.addEventListener("click", () => {
-  el.settingsDrawer.classList.toggle("hidden");
-});
+  function updateControls() {
+    const locked = !snapshot || pending || snapshot.busy;
+    const taskLocked = locked || !snapshot.enabled;
+    toggle.disabled = !snapshot || pending;
+    settingsButton.disabled = !snapshot;
+    tabs.forEach((tab) => {
+      tab.disabled = taskLocked;
+    });
+    query.disabled = taskLocked;
+    querySubmit.disabled = taskLocked;
+    saveButton.disabled = locked;
+    busyRow.classList.toggle(
+      "hidden",
+      !(pending || (snapshot?.enabled && (snapshot.busy || snapshot.status === SESSION_STATES.PLANNING)))
+    );
+    busyText.textContent = busyLabelFor(snapshot);
+    doc.body.dataset.busy = String(Boolean(snapshot?.busy || pending));
 
-el.settingsClose.addEventListener("click", () => {
-  el.settingsDrawer.classList.add("hidden");
-});
-
-el.providerSelect.addEventListener("change", () => {
-  const isGemini = el.providerSelect.value === "gemini";
-  el.apiKeyWrap.classList.toggle("hidden", !isGemini);
-  if (isGemini && el.modelInput.value === "local-slm") {
-    el.modelInput.value = "gemini-3.8-flash";
-  } else if (!isGemini && el.modelInput.value.startsWith("gemini")) {
-    el.modelInput.value = "local-slm";
+    stage.querySelectorAll("button, input, textarea, select").forEach((control) => {
+      control.disabled = control.id === "pw-reconnect-btn" ? pending : taskLocked;
+    });
   }
-});
 
-el.settingsSave.addEventListener("click", async () => {
-  const payload = {
-    provider: el.providerSelect.value,
-    modelName: el.modelInput.value.trim()
+  function render(state) {
+    const newTask = Boolean(snapshot) && snapshot.query !== state.query;
+    if (!snapshot || snapshot.query !== state.query) {
+      query.value = state.query || "";
+    }
+    snapshot = state;
+
+    doc.body.dataset.status = state.status;
+    doc.body.dataset.enabled = String(state.enabled);
+
+    toggle.checked = state.enabled;
+    enableLabel.textContent = state.enabled ? "On" : "Off";
+    byId("pw-off-banner").classList.toggle("hidden", state.enabled);
+    byId("pw-off-detail").textContent = "Switch it on above to get step-by-step guidance.";
+    byId("pw-tabs").classList.toggle("hidden", !state.enabled);
+    byId("pw-mode-panel").classList.toggle("hidden", !state.enabled);
+    byId("pw-footer").classList.toggle("hidden", !state.enabled);
+
+    apiKeyStatus.textContent = state.settingsMeta?.hasApiKey ? "(saved)" : "(not set)";
+
+    for (const tab of tabs) {
+      const selected = state.mode === tab.dataset.mode;
+      tab.classList.toggle("active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected) {
+        byId("pw-mode-panel").setAttribute("aria-labelledby", tab.id);
+      }
+    }
+
+    const sitePill = byId("pw-site-pill");
+    sitePill.classList.toggle("hidden", state.mode !== UI_MODES.CURRENT_SITE);
+    const host = state.activeTab?.hostname || "";
+    const official = Boolean(state.activeTab?.isOfficialGov);
+    const badgeClass = official ? "pw-badge-gov" : host ? "pw-badge-warn" : "";
+    const badgeLabel = official ? "Official .gov.in" : host ? "Not verified" : "No page";
+    sitePill.innerHTML = `<span class="pw-site-host" title="${escapeHtml(state.activeTab?.title || "")}">${escapeHtml(host || "No active webpage")}</span>
+      <span class="pw-badge ${badgeClass}">${badgeLabel}</span>`;
+
+    showError(
+      !state.enabled
+        ? ""
+        : state.error || (state.status === SESSION_STATES.ERROR ? "Something went wrong. Please try again." : "")
+    );
+
+    const html = stageView(state);
+    if (html !== renderedStage || newTask) {
+      stage.innerHTML = html;
+      renderedStage = html;
+    }
+
+    updateControls();
+  }
+
+  async function command(action) {
+    if (pending) return false;
+    pending = true;
+    updateControls();
+    try {
+      const state = await action();
+      render(state);
+      return !state.error;
+    } catch (error) {
+      showError(error.message || String(error));
+      return false;
+    } finally {
+      pending = false;
+      updateControls();
+    }
+  }
+
+  function submitQuery(event) {
+    event.preventDefault();
+    if (query.disabled) return;
+    const text = query.value.trim();
+    if (!text) {
+      query.setCustomValidity("Enter a task to get started.");
+      query.reportValidity();
+      return;
+    }
+    command(() => bridge.submitQuery(text));
+  }
+
+  query.addEventListener("input", () => query.setCustomValidity(""));
+  byId("pw-query-form").addEventListener("submit", submitQuery);
+  query.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      submitQuery(event);
+    }
+  });
+
+  toggle.addEventListener("change", () => {
+    if (!snapshot) return;
+    const enabled = toggle.checked;
+    toggle.checked = snapshot.enabled;
+    command(() => bridge.setEnabled(enabled));
+  });
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => command(() => bridge.setMode(tab.dataset.mode)));
+    tab.addEventListener("keydown", async (event) => {
+      const targets = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 };
+      const next = tabs[targets[event.key]];
+      if (!next) return;
+      event.preventDefault();
+      if (await command(() => bridge.setMode(next.dataset.mode))) next.focus();
+    });
+  });
+
+  function displayProviderFields() {
+    const gemini = provider.value === "gemini";
+    byId("pw-apikey-wrap").classList.toggle("hidden", !gemini);
+    byId("pw-endpoint-wrap").classList.toggle("hidden", gemini);
+  }
+
+  function openSettings() {
+    if (!snapshot) return;
+    const settings = snapshot.settingsMeta;
+    provider.value = settings.provider || "gemini";
+    model.value = settings.modelName || (provider.value === "gemini" ? "gemini-3.8-flash" : "local-slm");
+    endpoint.value = settings.slmEndpoint || "";
+    apiKey.value = "";
+    apiKeyStatus.textContent = settings.hasApiKey ? "(saved)" : "(not set)";
+    displayProviderFields();
+    drawer.classList.remove("hidden");
+    doc.body.dataset.settingsOpen = "true";
+    settingsButton.setAttribute("aria-expanded", "true");
+    provider.focus();
+  }
+
+  function closeSettings() {
+    apiKey.value = "";
+    drawer.classList.add("hidden");
+    doc.body.dataset.settingsOpen = "false";
+    settingsButton.setAttribute("aria-expanded", "false");
+    settingsButton.focus();
+  }
+
+  settingsButton.addEventListener("click", () => (drawer.classList.contains("hidden") ? openSettings() : closeSettings()));
+  byId("pw-settings-close").addEventListener("click", closeSettings);
+  byId("pw-settings-cancel").addEventListener("click", closeSettings);
+  errorSettingsBtn.addEventListener("click", () => {
+    if (drawer.classList.contains("hidden")) openSettings();
+  });
+
+  doc.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !drawer.classList.contains("hidden")) closeSettings();
+  });
+
+  provider.addEventListener("change", () => {
+    displayProviderFields();
+    if (!snapshot) return;
+    model.value =
+      provider.value === snapshot.settingsMeta.provider
+        ? snapshot.settingsMeta.modelName
+        : provider.value === "gemini"
+          ? "gemini-3.8-flash"
+          : "local-slm";
+  });
+
+  settingsForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const cleanModel = model.value.trim() || (provider.value === "gemini" ? "gemini-3.8-flash" : "local-slm");
+    model.value = cleanModel;
+    const payload = { provider: provider.value, modelName: cleanModel };
+    if (payload.provider === "gemini" && apiKey.value.trim()) {
+      payload.geminiApiKey = apiKey.value.trim();
+    }
+    if (payload.provider === "slm-local") {
+      payload.slmEndpoint = endpoint.value.trim();
+    }
+    if (await command(() => bridge.updateSettings(payload))) {
+      closeSettings();
+    }
+  });
+
+  function updateChips(field, value) {
+    field.querySelectorAll(".pw-chip").forEach((chip) => {
+      const selected = chip.dataset.opt === value;
+      chip.classList.toggle("selected", selected);
+      chip.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  stage.addEventListener("input", (event) => {
+    if (event.target.matches("[data-qinput]")) {
+      event.target.setCustomValidity("");
+      updateChips(event.target.closest(".pw-field"), event.target.value);
+    }
+  });
+
+  stage.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (event.target.id !== "pw-clarifications") return;
+    const inputs = Array.from(stage.querySelectorAll("[data-qinput]"));
+    for (const input of inputs) {
+      if (!input.value.trim()) {
+        input.setCustomValidity("Please provide an answer.");
+        input.reportValidity();
+        return;
+      }
+    }
+    if (inputs.length === 1 && inputs[0].dataset.qinput === "__free__") {
+      command(() => bridge.answerClarification(inputs[0].value.trim()));
+      return;
+    }
+    const answers = Object.fromEntries(inputs.map((input) => [input.dataset.qinput, input.value.trim()]));
+    command(() => bridge.answerClarification(answers));
+  });
+
+  const stageActions = {
+    "pw-reset-btn": () => bridge.resetTask(),
+    "pw-new-task-btn": () => bridge.resetTask(),
+    "pw-return-btn": () => bridge.returnToTask(),
+    "pw-confirm-plan": () => bridge.confirmPlan(),
+    "pw-cancel-plan": () => bridge.cancelPlan(),
+    "pw-rescan-btn": () => bridge.advanceStep(),
+    "pw-close-ext-btn": () => bridge.closeExtension(),
+    "pw-reconnect-btn": () => bridge.getState()
   };
-  if (el.apiKeyInput.value.trim()) {
-    payload.geminiApiKey = el.apiKeyInput.value.trim();
+
+  stage.addEventListener("click", async (event) => {
+    const target = event.target.closest("button");
+    if (!target || target.disabled) return;
+
+    if (target.dataset.example) {
+      query.value = target.dataset.example;
+      query.setCustomValidity("");
+      query.focus();
+    } else if (target.hasAttribute("data-opt")) {
+      const field = target.closest(".pw-field");
+      const input = field?.querySelector("input");
+      if (input) {
+        input.value = target.dataset.opt;
+        input.setCustomValidity("");
+        updateChips(field, input.value);
+      }
+    } else if (target.dataset.siteId) {
+      await command(() => bridge.selectSite(target.dataset.siteId));
+    } else if (Object.hasOwn(stageActions, target.id)) {
+      const ok = await command(stageActions[target.id]);
+      if (ok && target.id === "pw-close-ext-btn") {
+        win.close();
+      }
+      if (ok && (target.id === "pw-reset-btn" || target.id === "pw-new-task-btn")) {
+        query.value = "";
+        query.focus();
+      }
+    }
+  });
+
+  async function initialize() {
+    const connected = await command(() => {
+      bridge.subscribe(render);
+      return bridge.getState();
+    });
+    if (!connected && !snapshot) {
+      renderedStage = button("pw-reconnect-btn", "Reconnect", PRIMARY_BTN);
+      stage.innerHTML = renderedStage;
+    }
   }
-  await bridge.updateSettings(payload).catch(showError);
-  el.apiKeyInput.value = "";
-  el.settingsDrawer.classList.add("hidden");
-});
 
-bridge.subscribe((snapshot) => {
-  render(snapshot);
-});
+  initialize();
+}
 
-bridge.getState().then(render).catch(showError);
+if (typeof document !== "undefined" && document.getElementById("pw-app")) {
+  initPanel();
+}
