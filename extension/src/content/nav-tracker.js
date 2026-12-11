@@ -5,9 +5,22 @@
   let listenersRegistered = false;
   let mutationObserver = null;
   let mutationTimer = null;
+  let lastDomSignature = "";
 
   const INTERACTIVE_QUERY =
     "a[href], button, input, select, textarea, summary, [role='button'], [role='link'], [role='menuitem'], [role='tab'], [role='checkbox'], [role='radio'], [role='switch'], [role='combobox'], [onclick], [ng-click], [data-bs-toggle], [data-pw-id]";
+
+  function getInteractiveSignature() {
+    const nodes = document.querySelectorAll(INTERACTIVE_QUERY);
+    let sig = `${location.pathname}|${nodes.length}|`;
+    const cap = Math.min(nodes.length, 45);
+    for (let i = 0; i < cap; i += 1) {
+      const n = nodes[i];
+      if (n.closest("#pointwise-overlay-root, [data-pointwise-ui]")) continue;
+      sig += `${n.tagName}:${(n.textContent || "").trim().slice(0, 18)}|`;
+    }
+    return sig;
+  }
 
   function sendEvent(type, payload) {
     if (!trackingEnabled) return;
@@ -43,6 +56,7 @@
       pwId: el.getAttribute("data-pw-id") || "",
       tag,
       type: inputType,
+      href: tag === "a" ? el.getAttribute("href") || "" : "",
       label
     };
   }
@@ -93,8 +107,11 @@
       clearTimeout(mutationTimer);
       mutationTimer = setTimeout(() => {
         if (!trackingEnabled) return;
+        const sig = getInteractiveSignature();
+        if (sig === lastDomSignature) return;
+        lastDomSignature = sig;
         sendEvent("pw:content:page_mutated", { url: location.href });
-      }, 500);
+      }, 450);
     });
     mutationObserver.observe(document.body, {
       childList: true,
@@ -106,6 +123,9 @@
 
   function setTrackingEnabled(flag) {
     trackingEnabled = Boolean(flag);
+    if (trackingEnabled) {
+      lastDomSignature = getInteractiveSignature();
+    }
     if (trackingEnabled && !listenersRegistered) {
       listenersRegistered = true;
       document.addEventListener("click", onClick, true);

@@ -1,4 +1,22 @@
 const OFFICIAL_SUFFIXES = ["gov.in", "nic.in"];
+const CACHE_TTL_MS = 10 * 60 * 1000;
+const reachabilityCache = new Map();
+const directoryCache = new Map();
+
+function readCache(cache, key) {
+  const entry = cache.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.ts > CACHE_TTL_MS) {
+    cache.delete(key);
+    return null;
+  }
+  return entry.value;
+}
+
+function writeCache(cache, key, value) {
+  if (cache.size > 100) cache.clear();
+  cache.set(key, { value, ts: Date.now() });
+}
 
 export function isOfficialIndianGovUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== "string") return false;
@@ -96,15 +114,20 @@ export function searchCuratedDatabase(sitesDb, { query = "", context = {}, limit
 
 export async function checkOfficialUrlReachable(url, fetchImpl = globalThis.fetch, timeoutMs = 2800) {
   if (!isOfficialIndianGovUrl(url) || typeof fetchImpl !== "function") return false;
+  const useCache = fetchImpl === globalThis.fetch;
+  if (useCache) {
+    const cached = readCache(reachabilityCache, url);
+    if (cached !== null) return cached;
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetchImpl(url, { method: "HEAD", redirect: "follow", signal: controller.signal });
-    if (res && (res.ok || (res.status >= 300 && res.status < 405))) {
-      return isOfficialIndianGovUrl(res.url || url);
-    }
-    return false;
+    const ok = Boolean(res && (res.ok || (res.status >= 300 && res.status < 405)) && isOfficialIndianGovUrl(res.url || url));
+    if (useCache) writeCache(reachabilityCache, url, ok);
+    return ok;
   } catch {
+    if (useCache) writeCache(reachabilityCache, url, false);
     return false;
   } finally {
     clearTimeout(timer);
@@ -114,6 +137,11 @@ export async function checkOfficialUrlReachable(url, fetchImpl = globalThis.fetc
 export async function queryOfficialDirectories({ query, context = {}, fetchImpl = globalThis.fetch, timeoutMs = 3000 } = {}) {
   if (typeof fetchImpl !== "function" || !query) return [];
   const searchTerm = `${query} ${context?.state || ""}`.trim();
+  const useCache = fetchImpl === globalThis.fetch;
+  if (useCache) {
+    const cached = readCache(directoryCache, searchTerm.toLowerCase());
+    if (cached !== null) return cached.map((item) => ({ ...item }));
+  }
   const endpoints = [
     {
       source: "official_directory",
@@ -125,39 +153,46 @@ export async function queryOfficialDirectories({ query, context = {}, fetchImpl 
     }
   ];
 
-  const discovered = [];
-  for (const endpoint of endpoints) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetchImpl(endpoint.url, { method: "GET", signal: controller.signal });
-      if (!res?.ok) continue;
-      const html = await res.text();
-      const links = extractOfficialLinksFromHtml(html);
-      for (const link of links) {
+  const settled = await Promise.allSettled(
+    endpoints.map(async (endpoint) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetchImpl(endpoint.url, { method: "GET", signal: controller.signal });
+        if (!res?.ok) return [];
+        const html = await res.text();
+        const links = extractOfficialLinksFromHtml(html);
         const queryTokens = tokenize(`${query} ${context?.state || ""}`);
-        const labelLower = (link.label || "").toLowerCase();
-        const labelBoost = queryTokens.reduce((acc, t) => (labelLower.includes(t) ? acc + 6 : acc), 0);
-        discovered.push({
-          id: `dir-${link.domain.replace(/[^a-z0-9]/gi, "-")}`,
-          name: link.label || link.domain,
-          url: link.url,
-          domain: link.domain,
-          scope: "verified_directory",
-          state: context?.state || "India",
-          category: "Official Directory Match",
-          description: `Discovered via official Government directory (${new URL(endpoint.url).hostname}).`,
-          verificationSource: endpoint.source,
-          verifiedLive: true,
-          relevanceScore: 24 + labelBoost
+        return links.map((link) => {
+          const labelLower = (link.label || "").toLowerCase();
+          const labelBoost = queryTokens.reduce((acc, t) => (labelLower.includes(t) ? acc + 6 : acc), 0);
+          return {
+            id: `dir-${link.domain.replace(/[^a-z0-9]/gi, "-")}`,
+            name: link.label || link.domain,
+            url: link.url,
+            domain: link.domain,
+            scope: "verified_directory",
+            state: context?.state || "India",
+            category: "Official Directory Match",
+            description: `Discovered via official Government directory (${new URL(endpoint.url).hostname}).`,
+            verificationSource: endpoint.source,
+            verifiedLive: true,
+            relevanceScore: 24 + labelBoost
+          };
         });
+      } finally {
+        clearTimeout(timer);
       }
-    } catch {
-      continue;
-    } finally {
-      clearTimeout(timer);
+    })
+  );
+
+  const discovered = [];
+  for (const item of settled) {
+    if (item.status === "fulfilled" && Array.isArray(item.value)) {
+      discovered.push(...item.value);
     }
   }
+  if (useCache) writeCache(directoryCache, searchTerm.toLowerCase(), discovered);
   return discovered;
 }
 
@@ -219,10 +254,10 @@ export async function findAndVerifyOfficialSites({
         const ranked = rankMap.get(c.id);
         return ranked
           ? {
-              ...c,
-              relevanceScore: Number(ranked.relevanceScore) || c.relevanceScore,
-              reason: ranked.reason || c.reason
-            }
+            ...c,
+            relevanceScore: Number(ranked.relevanceScore) || c.relevanceScore,
+            reason: ranked.reason || c.reason
+          }
           : c;
       });
     } catch {

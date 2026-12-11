@@ -37,7 +37,7 @@
           runScan();
           return false;
         }
-        ns.waitForSettleInfo(200, 1200, document)
+        ns.waitForSettleInfo(150, 800, document)
           .then(runScan)
           .catch(runScan);
         return true;

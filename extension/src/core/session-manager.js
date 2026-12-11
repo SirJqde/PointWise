@@ -43,12 +43,28 @@ export class SessionManager {
     this.getModelProvider = getModelProvider;
     this.tabController = tabController;
     this.fetchImpl = fetchImpl || globalThis.fetch;
-    this.onStateChange = onStateChange || (() => {});
+    this.onStateChange = onStateChange || (() => { });
     this.session = createInitialSession();
     this.settings = null;
     this.initialized = false;
     this.pendingOffTrack = null;
     this.guidanceSeq = 0;
+    this.pendingNavTimer = null;
+    this.decisionCache = new Map();
+  }
+
+  _cancelPendingNavScan() {
+    if (this.pendingNavTimer) {
+      clearTimeout(this.pendingNavTimer);
+      this.pendingNavTimer = null;
+    }
+  }
+
+  _buildDomCacheKey(filteredDom) {
+    const els = (filteredDom.elements || [])
+      .map((e) => `${e.id}:${e.tag}:${e.label}:${e.sensitivity || ""}:${e.state?.hasValue ? 1 : 0}:${e.state?.disabled ? 1 : 0}:${e.state?.checked ? 1 : 0}`)
+      .join("|");
+    return `${filteredDom.url || ""}|${this.session.currentStepIndex}|${filteredDom.activeModal || ""}|${(filteredDom.headings || []).join(",")}|${els}`;
   }
 
   async init() {
@@ -66,12 +82,12 @@ export class SessionManager {
     const activeTab = await this.tabController.getActiveTab().catch(() => null);
     const activeTabInfo = activeTab
       ? {
-          id: activeTab.id ?? null,
-          url: activeTab.url || "",
-          hostname: extractHostname(activeTab.url || ""),
-          title: activeTab.title || "",
-          isOfficialGov: isOfficialIndianGovUrl(activeTab.url || "")
-        }
+        id: activeTab.id ?? null,
+        url: activeTab.url || "",
+        hostname: extractHostname(activeTab.url || ""),
+        title: activeTab.title || "",
+        isOfficialGov: isOfficialIndianGovUrl(activeTab.url || "")
+      }
       : null;
     return buildUiSnapshot(this.session, this.settings, activeTabInfo);
   }
@@ -93,17 +109,17 @@ export class SessionManager {
     this.session.enabled = Boolean(enabled);
     if (!this.session.enabled) {
       if (this.session.targetTabId) {
-        await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+        await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
       }
       const active = await this.tabController.getActiveTab().catch(() => null);
       if (active?.id) {
-        await this.tabController.clearHighlight(active.id).catch(() => {});
+        await this.tabController.clearHighlight(active.id).catch(() => { });
       }
     } else if (
       this.session.status === SESSION_STATES.GUIDING ||
       this.session.status === SESSION_STATES.OFF_TRACK_ON_SITE
     ) {
-      await this.runGuidanceStep().catch(() => {});
+      await this.runGuidanceStep().catch(() => { });
     }
     return this.persistAndNotify();
   }
@@ -144,13 +160,15 @@ export class SessionManager {
     }
 
     if (this.session.targetTabId) {
-      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
     }
 
+    this._cancelPendingNavScan();
+    this.decisionCache.clear();
     const mode = this.session.mode;
     const enabled = this.session.enabled;
     this.session = createInitialSession({ enabled, mode, query, busy: true });
-    await this.persistAndNotify();
+    await this.persistAndNotify({ persist: false });
 
     try {
       const model = await this.getModelProvider(this.settings);
@@ -267,7 +285,7 @@ export class SessionManager {
     this.session.clarifyingQuestions = [];
     this.session.busy = true;
     this.session.error = null;
-    await this.persistAndNotify();
+    await this.persistAndNotify({ persist: false });
 
     try {
       const model = await this.getModelProvider(this.settings);
@@ -298,7 +316,7 @@ export class SessionManager {
     this.session.selectedSite = site;
     this.session.busy = true;
     this.session.error = null;
-    await this.persistAndNotify();
+    await this.persistAndNotify({ persist: false });
 
     try {
       const tab = await this.tabController.openTab(site.url);
@@ -308,7 +326,7 @@ export class SessionManager {
       this.session.lastValidUrl = tab.url || site.url;
       this.session.lastValidTitle = tab.title || site.name;
 
-      await this.tabController.waitForTabLoad(tab.id).catch(() => {});
+      await this.tabController.waitForTabLoad(tab.id).catch(() => { });
       const model = await this.getModelProvider(this.settings);
       return await this._buildPlanForTargetTab(model);
     } catch (err) {
@@ -353,7 +371,7 @@ export class SessionManager {
   async cancelPlan() {
     await this.init();
     if (this.session.targetTabId) {
-      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
     }
     this.session.plan = null;
     this.session.currentGuide = null;
@@ -396,24 +414,53 @@ export class SessionManager {
         }
       }
 
-      const model = await this.getModelProvider(this.settings);
       const isRecovery = this.session.status === SESSION_STATES.OFF_TRACK_ON_SITE;
-      const decision = await model.decideNextAction({
-        query: this.session.query,
-        context: this.session.context,
-        plan: this.session.plan,
-        currentStepIndex: this.session.currentStepIndex,
-        filteredDom,
-        history: this.session.history,
-        recoveryContext: isRecovery ? this.session.recovery : undefined
-      });
-      if (seq !== this.guidanceSeq) return this.getSnapshot();
+      let decision = null;
+
+      let isBlocker = false;
+      if (!isRecovery && filteredDom.blockingCover?.closeTargetId) {
+        const blockerEl = (filteredDom.elements || []).find(
+          (e) => e.id === filteredDom.blockingCover.closeTargetId
+        );
+        if (blockerEl) {
+          isBlocker = true;
+          decision = {
+            status: "guide",
+            targetId: blockerEl.id,
+            actionType: "click",
+            instruction: `Close this popup notice ("${blockerEl.label || "Close"}") to continue.`
+          };
+        }
+      }
+
+      const cacheKey = !isRecovery ? this._buildDomCacheKey(filteredDom) : "";
+      if (!decision && cacheKey && this.decisionCache.has(cacheKey)) {
+        decision = this.decisionCache.get(cacheKey);
+      }
+
+      if (!decision) {
+        const model = await this.getModelProvider(this.settings);
+        decision = await model.decideNextAction({
+          query: this.session.query,
+          context: this.session.context,
+          plan: this.session.plan,
+          currentStepIndex: this.session.currentStepIndex,
+          filteredDom,
+          history: this.session.history,
+          recoveryContext: isRecovery ? this.session.recovery : undefined
+        });
+        if (seq !== this.guidanceSeq) return this.getSnapshot();
+        if (!isRecovery && cacheKey && decision.status !== "uncertain") {
+          if (this.decisionCache.size >= 25) this.decisionCache.clear();
+          this.decisionCache.set(cacheKey, decision);
+        }
+      }
 
       this.session.busy = false;
       this.session.error = null;
 
       if (decision.status === "complete") {
-        await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+        await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
         this.session.status = SESSION_STATES.COMPLETED;
         this.session.currentGuide = null;
         this.session.recovery = null;
@@ -432,7 +479,8 @@ export class SessionManager {
         actionType: decision.actionType,
         instruction: decision.instruction,
         sensitivity: targetEl?.sensitivity || "normal",
-        isRecovery
+        isRecovery,
+        isBlocker
       };
 
       if (targetEl) {
@@ -448,7 +496,7 @@ export class SessionManager {
           isRecovery
         });
       } else {
-        await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+        await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
       }
 
       return this.persistAndNotify();
@@ -459,7 +507,7 @@ export class SessionManager {
     }
   }
 
-  async handleUserInteraction({ tabId, pwId, tag, label, eventKind }) {
+  async handleUserInteraction({ tabId, pwId, tag, href, label, eventKind }) {
     await this.init();
     if (!this.session.enabled || tabId !== this.session.targetTabId) return;
     if (
@@ -476,6 +524,7 @@ export class SessionManager {
     }
 
     if (expectedId && pwId && pwId === expectedId) {
+      this._cancelPendingNavScan();
       this.pendingOffTrack = null;
       this.session.history.push({
         stepIndex: this.session.currentStepIndex,
@@ -487,8 +536,26 @@ export class SessionManager {
       if (this.session.status === SESSION_STATES.OFF_TRACK_ON_SITE) {
         this.session.status = SESSION_STATES.GUIDING;
         this.session.recovery = null;
-      } else if (this.session.plan?.steps && this.session.currentStepIndex < this.session.plan.steps.length - 1) {
+      } else if (
+        !this.session.currentGuide?.isBlocker &&
+        this.session.plan?.steps &&
+        this.session.currentStepIndex < this.session.plan.steps.length - 1
+      ) {
         this.session.currentStepIndex += 1;
+      }
+
+      const isNavLink =
+        eventKind === "click" &&
+        typeof href === "string" &&
+        href.trim() &&
+        !href.startsWith("#") &&
+        !href.startsWith("javascript:");
+      if (isNavLink) {
+        this.pendingNavTimer = setTimeout(() => {
+          this.pendingNavTimer = null;
+          this.runGuidanceStep().catch(() => { });
+        }, 180);
+        return;
       }
 
       await this.runGuidanceStep();
@@ -576,6 +643,10 @@ export class SessionManager {
   async handleTabUpdated(tabId, changeInfo, tab) {
     await this.init();
     if (!this.session.enabled || tabId !== this.session.targetTabId) return;
+    if (changeInfo.status === "loading") {
+      this._cancelPendingNavScan();
+      this.guidanceSeq += 1;
+    }
     if (changeInfo.status !== "complete" && !changeInfo.url) return;
 
     const currentUrl = tab?.url || changeInfo.url || "";
@@ -651,7 +722,7 @@ export class SessionManager {
       return this.runGuidanceStep();
     }
     if (this.session.targetTabId) {
-      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
     }
     this.session.status = SESSION_STATES.COMPLETED;
     this.session.currentGuide = null;
@@ -660,8 +731,10 @@ export class SessionManager {
 
   async resetTask() {
     await this.init();
+    this._cancelPendingNavScan();
+    this.decisionCache.clear();
     if (this.session.targetTabId) {
-      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
     }
     this.session = createInitialSession({
       enabled: this.session.enabled,
@@ -672,8 +745,10 @@ export class SessionManager {
 
   async closeExtension() {
     await this.init();
+    this._cancelPendingNavScan();
+    this.decisionCache.clear();
     if (this.session.targetTabId) {
-      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => {});
+      await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
     }
     this.session = createInitialSession({
       enabled: false,

@@ -163,7 +163,7 @@ def make_table(headers, rows, col_widths):
 def build_body():
     parts = [
         p_title("PointWise — Technical Architecture & System Guide"),
-        p_subtitle("Privacy-First Guided Cursor Assistant for Indian Government Portals (Version 0.2.0 | 2026-12-11)"),
+        p_subtitle("Privacy-First Guided Cursor Assistant for Indian Government Portals (Version 0.3.0 | 2026-12-12)"),
         p_callout(
             "Core Philosophy",
             "PointWise is a non-automated, privacy-first browser assistant. It NEVER clicks buttons, submits forms, or reads private field values (like Aadhaar numbers, OTPs, or passwords). Instead, it verifies official .gov.in / .nic.in portals, filters web pages down to interactable controls, highlights the exact element to act on, explains what the user should do next, and saves progress in memory if the user clicks off-track."
@@ -298,7 +298,7 @@ def build_body():
         p_bullet("Step 3 — Replace Panel Files: ", "Swap extension/src/ui/panel.html, panel.css, and panel.js (or point manifest.json side_panel.default_path to your compiled bundle) without modifying background or content scripts."),
 
         p_h1("8. Testing, Verification & Loading in Chrome"),
-        p_body("Automated test verification covers 21 unit and integration tests across 7 test suites executed with Node.js (npm test / node --test tests/*.test.mjs), plus syntax checks across all 21 extension JS files:"),
+        p_body("Automated test verification covers 23 unit and integration tests across 7 test suites executed with Node.js (npm test / node --test tests/*.test.mjs), plus syntax checks across all 21 extension JS files:"),
         p_bullet("DOM Filtering, Shadow DOM & PII Redaction (dom-filter.test.mjs, scrubber-sensitivity.test.mjs): ", "Verifies junk/ad/private-container stripping, open Shadow DOM traversal, blocking cover close detection, deduplication, Aadhaar/PAN/email/password redaction, sensitivity classification, and compact SLM wire output."),
         p_bullet("Local Pre-Flight File Validator (file-validator.test.mjs): ", "Verifies magic-byte MIME detection (JPEG/PNG/PDF spoofing rejection) and byte-size enforcement locally in memory."),
         p_bullet("Site Verification (site-verifier.test.mjs): ", "Verifies strict HTTPS .gov.in / .nic.in validation, rejection of scam/lookalike URLs, BMTC bus pass ranking, state boosts, and directory link merging."),
@@ -310,6 +310,7 @@ def build_body():
         make_table(
             ["Date", "Version", "Summary of Changes"],
             [
+                ["2026-12-12", "0.3.0", "Applied safe runtime efficiency optimizations without altering UI or Model/SLM contracts: parallelized directory checks + added 10-min reachability/directory cache in site-verifier.js; parallelized multi-frame DOM scans in service-worker.js; switched dom-filter.js visibility checks to native checkVisibility() and TreeWalker shadow traversal; added interactive DOM signature check in nav-tracker.js; skipped persistent storage writes on transient busy flags, added blockingCover zero-token fast-path, strict DOM decisionCache, and navigation-click debouncing in session-manager.js; expanded test suite to 23 passing tests."],
                 ["2026-12-11", "0.2.0", "Integrated and ported high-value DOM modules: added scrubber.js (PII text & field scrubbing), sensitivity.js (CAPTCHA/OTP/payment/legal classification), file-validator.js (local magic-byte & size/dimension checking), upgraded dom-filter.js (open Shadow DOM, ad/private exclusion, settle hydration, blocking cover detection, deduplication, URL query stripping, and 90-element / 75-element SLM token trimming), upgraded highlighter.js with ResizeObserver & smooth scroll tracking, and expanded test coverage to 21 passing tests."],
                 ["2026-12-11", "0.1.0", "Initial architecture and full MVP implementation of PointWise: MV3 manifest & icons, UI/Core/Model contracts, verified Indian govt sites DB + live verifier, Gemini API adapter (gemini-3.8-flash) + swappable local SLM & offscreen host slot, privacy-first DOM filter, Shadow DOM highlighter, passive navigation tracker, SessionManager with off-track/away recovery, sample Side Panel UI, 15 passing automated tests, and this technical documentation."]
             ],

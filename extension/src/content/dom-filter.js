@@ -109,6 +109,18 @@
     const out = [];
     if (!root?.querySelectorAll) return out;
     root.querySelectorAll(selector).forEach((el) => out.push(el));
+    if (typeof document !== "undefined" && typeof document.createTreeWalker === "function" && typeof NodeFilter !== "undefined") {
+      const startNode = root.body || root.documentElement || root;
+      const walker = document.createTreeWalker(startNode, NodeFilter.SHOW_ELEMENT);
+      let node = walker.nextNode();
+      while (node) {
+        if (node.id !== "pointwise-overlay-root" && node.id !== "pointwise-host" && node.shadowRoot) {
+          out.push(...queryAllDeep(node.shadowRoot, selector));
+        }
+        node = walker.nextNode();
+      }
+      return out;
+    }
     root.querySelectorAll("*").forEach((el) => {
       if (el.id === "pointwise-overlay-root" || el.id === "pointwise-host") return;
       if (el.shadowRoot) {
