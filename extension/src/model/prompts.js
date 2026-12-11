@@ -85,7 +85,7 @@ export const SCHEMAS = {
   }
 };
 
-export function serializeDomForSlm(filteredDom) {
+export function serializeDomForSlm(filteredDom, maxElements = 75) {
   if (!filteredDom) return "No DOM snapshot available.";
   const lines = [
     `URL: ${filteredDom.url || ""}`,
@@ -100,21 +100,26 @@ export function serializeDomForSlm(filteredDom) {
   if (filteredDom.activeModal) {
     lines.push(`ACTIVE_MODAL: ${filteredDom.activeModal}`);
   }
+  if (filteredDom.blockingCover?.closeTargetId) {
+    lines.push(`BLOCKING_COVER: [${filteredDom.blockingCover.closeTargetId}] "${filteredDom.blockingCover.label}"`);
+  }
   lines.push("INTERACTABLES:");
-  for (const el of filteredDom.elements || []) {
+  for (const el of (filteredDom.elements || []).slice(0, maxElements)) {
     const parts = [`[${el.id}]`, el.tag];
     if (el.type) parts.push(`type=${el.type}`);
     if (el.role) parts.push(`role=${el.role}`);
     parts.push(`"${el.label}"`);
     if (el.context) parts.push(`in(${el.context})`);
     if (el.href) parts.push(`href=${el.href}`);
-    if (el.options?.length) parts.push(`options=[${el.options.slice(0, 8).join(", ")}]`);
+    if (el.options?.length) parts.push(`options=[${el.options.slice(0, 6).join(", ")}]`);
+    const flags = [];
+    if (el.sensitivity && el.sensitivity !== "normal") flags.push(`!${el.sensitivity}`);
     if (el.state) {
-      const flags = Object.entries(el.state)
-        .filter(([, v]) => Boolean(v))
-        .map(([k]) => k);
-      if (flags.length) parts.push(`{${flags.join(",")}}`);
+      for (const [k, v] of Object.entries(el.state)) {
+        if (v && k !== "inViewport") flags.push(k);
+      }
     }
+    if (flags.length) parts.push(`{${flags.join(",")}}`);
     lines.push(parts.join(" "));
   }
   return lines.join("\n");
@@ -184,6 +189,7 @@ export function buildNextActionPrompt({
       : "Pick the exact single element from INTERACTABLES that the user should interact with next for the current step, or mark status='complete' if the confirmation/completion state is visible.",
     rules: [
       "targetId MUST match an exact [pw-...] ID from INTERACTABLES, or be null only if status='complete' or 'uncertain'.",
+      "If BLOCKING_COVER is shown and blocks the page, guide the user to click its closeTargetId first.",
       "Never fabricate element IDs.",
       "Keep instruction to 1-2 clear sentences telling the user what to do (e.g., Click X, Select Y, Enter your details in Z).",
       "If recoveryContext is provided, set status='recover' and actionType='navigate_back' when pointing to Back/Home/Close/Breadcrumb to return."

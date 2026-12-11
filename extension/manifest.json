@@ -42,6 +42,9 @@
     {
       "matches": ["http://*/*", "https://*/*"],
       "js": [
+        "src/content/scrubber.js",
+        "src/content/sensitivity.js",
+        "src/content/file-validator.js",
         "src/content/dom-filter.js",
         "src/content/highlighter.js",
         "src/content/nav-tracker.js",

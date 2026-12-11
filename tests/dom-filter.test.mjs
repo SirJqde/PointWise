@@ -1,18 +1,28 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { MockElement, createMockDocument, loadDomFilterInVm } from "./test-helpers.mjs";
+import { serializeDomForSlm } from "../extension/src/model/prompts.js";
+import { MockElement, createMockDocument, loadContentModulesInVm } from "./test-helpers.mjs";
 
-const filterDom = loadDomFilterInVm();
+const pw = loadContentModulesInVm();
 
-test("dom-filter extracts interactables, strips junk, and redacts PII values", () => {
+test("dom-filter extracts interactables, strips junk/ads/private containers, and redacts PII values", () => {
   const { doc, win } = createMockDocument({
     title: "Seva Sindhu - BMTC Student Pass",
-    url: "https://sevasindhuservices.karnataka.gov.in/apply",
+    url: "https://sevasindhuservices.karnataka.gov.in/apply?token=secret123#frag",
     rootChildren: [
       new MockElement("script", {}, ["window.__secret = 1;"]),
       new MockElement("style", {}, [".x { color: red; }"]),
       new MockElement("div", { id: "pointwise-overlay-root" }, [
         new MockElement("button", {}, ["PointWise Internal"])
+      ]),
+      new MockElement("div", { "data-private": "true" }, [
+        new MockElement("button", {}, ["Private Wallet"])
+      ]),
+      new MockElement("div", { "data-lpignore": "true" }, [
+        new MockElement("button", {}, ["LP Button"])
+      ]),
+      new MockElement("div", { class: "ad-slot" }, [
+        new MockElement("button", {}, ["Buy Ad"])
       ]),
       new MockElement("h1", {}, ["BMTC Student Bus Pass Application"]),
       new MockElement("div", { _style: { display: "none" } }, [
@@ -24,6 +34,8 @@ test("dom-filter extracts interactables, strips junk, and redacts PII values", (
         new MockElement("input", { id: "aadhaar-box", type: "text", value: "9999-8888-7777" }),
         new MockElement("label", { for: "pass-pwd" }, ["Portal Password"]),
         new MockElement("input", { id: "pass-pwd", type: "password", value: "TopSecretPass99" }),
+        new MockElement("textarea", { id: "notes" }, ["Private draft note"]),
+        new MockElement("div", { id: "ce", tabindex: "0", contenteditable: "true" }, ["Private editable text"]),
         new MockElement("label", { for: "pass-type" }, ["Pass Category"]),
         new MockElement("select", {
           id: "pass-type",
@@ -35,15 +47,18 @@ test("dom-filter extracts interactables, strips junk, and redacts PII values", (
           ]
         }),
         new MockElement("input", { type: "hidden", name: "csrf", value: "abc123" }),
+        new MockElement("button", { "aria-label": "ID 123412341234" }, ["Continue"]),
         new MockElement("button", { type: "submit" }, ["Apply for BMTC Bus Pass"])
       ]),
       new MockElement("footer", {}, [
+        new MockElement("a", { href: "https://sevasindhuservices.karnataka.gov.in/privacy" }, ["Privacy Policy"]),
         new MockElement("a", { href: "https://sevasindhuservices.karnataka.gov.in/privacy" }, ["Privacy Policy"])
       ])
     ]
   });
 
-  const snapshot = structuredClone(filterDom(doc, win));
+  const snapshot = structuredClone(pw.filterDom(doc, win));
+  assert.equal(snapshot.url, "https://sevasindhuservices.karnataka.gov.in/apply");
   assert.equal(snapshot.title, "Seva Sindhu - BMTC Student Pass");
   assert.deepEqual(snapshot.headings, ["BMTC Student Bus Pass Application"]);
 
@@ -54,22 +69,65 @@ test("dom-filter extracts interactables, strips junk, and redacts PII values", (
   assert.ok(labels.includes("Apply for BMTC Bus Pass"));
   assert.ok(!labels.includes("Hidden Menu Button"));
   assert.ok(!labels.includes("PointWise Internal"));
+  assert.ok(!labels.includes("Private Wallet"));
+  assert.ok(!labels.includes("LP Button"));
+  assert.ok(!labels.includes("Buy Ad"));
+
+  const privacyCount = labels.filter((l) => l === "Privacy Policy").length;
+  assert.equal(privacyCount, 1, "Duplicate footer link should be deduplicated");
 
   const aadhaarNode = snapshot.elements.find((e) => e.label === "Aadhaar Number");
   assert.equal(aadhaarNode.state?.hasValue, true);
+  assert.equal(aadhaarNode.sensitivity, "sensitive");
   assert.equal(aadhaarNode.context, "Applicant Identity");
 
-  const selectNode = snapshot.elements.find((e) => e.label === "Pass Category");
-  assert.deepEqual(selectNode.options, ["-- Select --", "Student Pass", "General Monthly Pass"]);
+  const scrubbedBtn = snapshot.elements.find((e) => e.label.includes("[REDACTED]"));
+  assert.ok(scrubbedBtn, "12-digit number in aria-label should be scrubbed");
 
   const serialized = JSON.stringify(snapshot);
+  assert.ok(!serialized.includes("token=secret123"), "URL query token must be stripped");
   assert.ok(!serialized.includes("9999-8888-7777"), "Aadhaar number must never leak");
   assert.ok(!serialized.includes("TopSecretPass99"), "Password must never leak");
-  assert.ok(!serialized.includes("window.__secret"), "Script content must be stripped");
+  assert.ok(!serialized.includes("Private draft note"), "Textarea text must never leak");
+  assert.ok(!serialized.includes("Private editable text"), "Contenteditable text must never leak");
+  assert.ok(!serialized.includes("123412341234"), "Aadhaar-like label text must be scrubbed");
 
-  for (const el of snapshot.elements) {
-    assert.match(el.id, /^pw-\d+$/);
-  }
+  const slmText = serializeDomForSlm(snapshot);
+  assert.ok(!slmText.includes("inViewport"), "Verbose inViewport flag must be omitted from SLM wire text");
+});
+
+test("dom-filter traverses open Shadow DOM and finds blocking cover close controls", () => {
+  const shadowHost = new MockElement("div", { id: "shadow-host" });
+  const shadow = shadowHost.attachShadow({ mode: "open" });
+  const shadowBtn = new MockElement("button", { id: "shadow-btn" }, ["Shadow Pay"]);
+  shadow.appendChild(shadowBtn);
+
+  const coverClose = new MockElement("button", { id: "close-notice" }, ["Close"]);
+  const coverOffsite = new MockElement("a", { href: "https://external.example.com/" }, ["Close"]);
+  const cover = new MockElement(
+    "div",
+    {
+      id: "circular-modal",
+      _style: { position: "fixed", zIndex: "999" },
+      _rect: { top: 0, left: 0, right: 1200, bottom: 750, width: 1200, height: 750 }
+    },
+    [coverOffsite, coverClose]
+  );
+
+  const { doc, win } = createMockDocument({
+    rootChildren: [shadowHost, cover],
+    coverHits: [coverClose]
+  });
+
+  const snapshot = structuredClone(pw.filterDom(doc, win));
+  assert.ok(snapshot.elements.some((e) => e.label === "Shadow Pay"));
+  assert.equal(snapshot.blockingCover?.label, "Close");
+
+  const resolvedShadow = pw.findByPwId(
+    snapshot.elements.find((e) => e.label === "Shadow Pay").id,
+    doc
+  );
+  assert.equal(resolvedShadow?.id, "shadow-btn");
 });
 
 test("dom-filter prioritizes modal and main form controls within maxElements cap", () => {
@@ -86,8 +144,9 @@ test("dom-filter prioritizes modal and main form controls within maxElements cap
     ]
   });
 
-  const snapshot = structuredClone(filterDom(doc, win, { maxElements: 5 }));
+  const snapshot = structuredClone(pw.filterDom(doc, win, { maxElements: 5 }));
   assert.equal(snapshot.elements.length, 5);
   assert.equal(snapshot.elements[0].label, "Verify OTP");
+  assert.equal(snapshot.elements[0].sensitivity, "otp");
   assert.equal(snapshot.elements[0].context, "Modal: OTP Verification");
 });

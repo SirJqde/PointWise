@@ -163,7 +163,7 @@ def make_table(headers, rows, col_widths):
 def build_body():
     parts = [
         p_title("PointWise — Technical Architecture & System Guide"),
-        p_subtitle("Privacy-First Guided Cursor Assistant for Indian Government Portals (Version 0.1.0 | 2026-12-11)"),
+        p_subtitle("Privacy-First Guided Cursor Assistant for Indian Government Portals (Version 0.2.0 | 2026-12-11)"),
         p_callout(
             "Core Philosophy",
             "PointWise is a non-automated, privacy-first browser assistant. It NEVER clicks buttons, submits forms, or reads private field values (like Aadhaar numbers, OTPs, or passwords). Instead, it verifies official .gov.in / .nic.in portals, filters web pages down to interactable controls, highlights the exact element to act on, explains what the user should do next, and saves progress in memory if the user clicks off-track."
@@ -240,8 +240,11 @@ def build_body():
                 ["src/model/slm-adapter.js", "Model", "Drop-in local SLM provider implementing the exact ModelProvider contract via slmRunner, Chrome Prompt API, or Offscreen Document."],
                 ["src/model/model-registry.js", "Model", "Single factory switch (createModelProvider) choosing between 'gemini' and 'slm-local'."],
                 ["src/offscreen/slm-host.html & .js", "Model", "Chrome MV3 Offscreen host page where local WebLLM / Transformers.js / ONNX weights run with WebGPU/Worker support."],
-                ["src/content/dom-filter.js", "Runtime", "Strips junk tags/hidden nodes, extracts interactable elements + semantic context, redacts PII, and tags elements with data-pw-id."],
-                ["src/content/highlighter.js", "Runtime", "Injects isolated Shadow DOM overlay (#pointwise-overlay-root) with pointer-events: none ring and anchored explanation card."],
+                ["src/content/scrubber.js", "Runtime", "Regex PII scrubber (scrubText) redacting email, phone, Aadhaar, PAN, and card patterns, plus sensitive field detection (isSensitiveField)."],
+                ["src/content/sensitivity.js", "Runtime", "Classifies controls and embedded payment/CAPTCHA iframes into captcha, otp, payment, legal, or normal so users receive explicit manual-step warnings."],
+                ["src/content/file-validator.js", "Runtime", "In-memory pre-flight file validator checking magic-byte MIME headers, byte size limits, and local OffscreenCanvas image resizing on <input type='file'>."],
+                ["src/content/dom-filter.js", "Runtime", "Traverses light + open Shadow DOM, waits for dynamic DOM settle, strips ads/private containers/duplicates, detects blocking covers, scrubs PII, and trims to 90 priority controls."],
+                ["src/content/highlighter.js", "Runtime", "Injects isolated Shadow DOM overlay (#pointwise-overlay-root) with ResizeObserver, smooth scroll tracking, sensitivity notice pill, and validation toasts."],
                 ["src/content/nav-tracker.js", "Runtime", "Passively listens for clicks, select changes, Enter commits, and DOM mutations only when guidance is active."],
                 ["src/content/content-main.js", "Runtime", "Routes background scan, highlight, and clear commands to content modules per frame."],
                 ["src/background/service-worker.js", "Runtime", "Wires UI ports, multi-frame DOM aggregation, tab lifecycle listeners, and SessionManager."],
@@ -255,12 +258,12 @@ def build_body():
         p_body(
             "Small Language Models running locally inside a browser have strict token and memory budgets, while real Indian government portals frequently exceed 200 KB of raw HTML packed with Bootstrap layout divs, inline scripts, CSS, hidden modal templates, and tracking attributes. Sending raw HTML would overflow the SLM context window and expose citizen PII."
         ),
-        p_body("src/content/dom-filter.js solves this in five deterministic stages:"),
-        p_bullet("1. Junk & PointWise UI Exclusion: ", "Ignores <script>, <style>, <noscript>, <template>, <svg>, <path>, hidden inputs, invisible CSS nodes (display: none, visibility: hidden, opacity: 0, aria-hidden='true', zero-area rects), and PointWise's own #pointwise-overlay-root."),
-        p_bullet("2. Interactable Extraction: ", "Captures only actionable controls: a[href], button, visible inputs, select, textarea, summary, ARIA interactive roles, [onclick], [ng-click], [data-bs-toggle], and active tabindex elements."),
-        p_bullet("3. Semantic Context & Deterministic Tagging: ", "Associates each element with its accessible label (aria-label, <label for>, innerText, placeholder) and nearest parent context (active modal title, table row label, <form> legend, or section heading) so duplicate 'Apply' buttons can be told apart. Each node is tagged with data-pw-id='pw-N' so the model never has to guess CSS selectors."),
-        p_bullet("4. Strict PII Redaction: ", "Values of text, password, email, telephone, number, search, and textarea fields are NEVER read or transmitted. Only a boolean state.hasValue flag is included so the model knows whether a field is filled without ever seeing Aadhaar numbers, mobile numbers, OTPs, or passwords."),
-        p_bullet("5. Token-Budget Prioritization: ", "Controls inside open modals and <main>/<form> containers are ranked above header/nav links and footer noise, then capped (120 elements max per scan) and formatted compactly via serializeDomForSlm()."),
+        p_body("PointWise runs a multi-stage deterministic pipeline across src/content/scrubber.js, sensitivity.js, and dom-filter.js so small local SLMs receive high-signal controls with minimal tokens:"),
+        p_bullet("1. Settle Hydration & Junk/Ad Exclusion: ", "waitForSettleInfo() pauses briefly (up to 1.2s) for dynamic AJAX tables to settle while ignoring ad-slot noise. dom-filter.js ignores <script>, <style>, <noscript>, <template>, <svg>, hidden/tiny nodes, ad networks (.ad-slot, DoubleClick, AdSense), password-manager containers (data-lpignore, data-1p-ignore, data-private), and PointWise's own #pointwise-overlay-root."),
+        p_bullet("2. Open Shadow DOM & Blocking Cover Detection: ", "queryAllDeep() traverses open shadow roots, and findCover() + findClose() detect full-screen blocking circulars/modals so the model can highlight the Close button first."),
+        p_bullet("3. Semantic Context, Sensitivity & Deterministic Tagging: ", "Associates each element with its accessible label and nearest parent context (modal, table row, form legend, heading). detectSensitivity() flags captcha/otp/payment/legal controls, and every kept node is tagged with data-pw-id='pw-N' so highlighter.js resolves elements across light and shadow DOM."),
+        p_bullet("4. Strict PII Redaction & URL Sanitization: ", "Typed values in text, password, email, telephone, textarea, and contenteditable controls are NEVER read (only boolean state.hasValue). scrubText() redacts Aadhaar, PAN, card, email, and phone patterns from labels/titles, and query tokens are stripped from snapshot.url."),
+        p_bullet("5. Token-Budget Trimming & Deduplication: ", "Duplicate links with identical (tag, label, href, context) are removed. Controls in blocking covers, open modals, viewport, and <main>/<form> rank above <nav>/<footer>. Capped at 90 DOM elements (75 in serializeDomForSlm()) with verbose layout flags omitted from the prompt text."),
 
         p_h1("6. Session State Machine & Off-Track Recovery"),
         p_body(
@@ -295,8 +298,9 @@ def build_body():
         p_bullet("Step 3 — Replace Panel Files: ", "Swap extension/src/ui/panel.html, panel.css, and panel.js (or point manifest.json side_panel.default_path to your compiled bundle) without modifying background or content scripts."),
 
         p_h1("8. Testing, Verification & Loading in Chrome"),
-        p_body("Automated test verification currently covers 15 unit and integration tests across 5 test suites executed with Node.js (npm test / node --test tests/*.test.mjs), plus full syntax verification across all 18 extension JS files:"),
-        p_bullet("DOM Filtering & PII Redaction (dom-filter.test.mjs): ", "Verifies junk tag removal, hidden node filtering, PointWise overlay exclusion, Aadhaar/password value redaction, select option extraction, and modal prioritization."),
+        p_body("Automated test verification covers 21 unit and integration tests across 7 test suites executed with Node.js (npm test / node --test tests/*.test.mjs), plus syntax checks across all 21 extension JS files:"),
+        p_bullet("DOM Filtering, Shadow DOM & PII Redaction (dom-filter.test.mjs, scrubber-sensitivity.test.mjs): ", "Verifies junk/ad/private-container stripping, open Shadow DOM traversal, blocking cover close detection, deduplication, Aadhaar/PAN/email/password redaction, sensitivity classification, and compact SLM wire output."),
+        p_bullet("Local Pre-Flight File Validator (file-validator.test.mjs): ", "Verifies magic-byte MIME detection (JPEG/PNG/PDF spoofing rejection) and byte-size enforcement locally in memory."),
         p_bullet("Site Verification (site-verifier.test.mjs): ", "Verifies strict HTTPS .gov.in / .nic.in validation, rejection of scam/lookalike URLs, BMTC bus pass ranking, state boosts, and directory link merging."),
         p_bullet("State Machine & Recovery (session-manager.test.mjs): ", "Verifies complete end-to-end flows, wrong-option off-track recovery, away-from-site pause/resume, On/Off switch clearing, official child tab handoff, and extension closing."),
         p_bullet("Model & UI Contracts (model-contract.test.mjs, ui-bridge-contract.test.mjs): ", "Verifies Gemini REST adapter, LocalSlmAdapter runner compatibility, fabricated targetId rejection, port message correlation, and manifest.json asset existence."),
@@ -306,6 +310,7 @@ def build_body():
         make_table(
             ["Date", "Version", "Summary of Changes"],
             [
+                ["2026-12-11", "0.2.0", "Integrated and ported high-value DOM modules: added scrubber.js (PII text & field scrubbing), sensitivity.js (CAPTCHA/OTP/payment/legal classification), file-validator.js (local magic-byte & size/dimension checking), upgraded dom-filter.js (open Shadow DOM, ad/private exclusion, settle hydration, blocking cover detection, deduplication, URL query stripping, and 90-element / 75-element SLM token trimming), upgraded highlighter.js with ResizeObserver & smooth scroll tracking, and expanded test coverage to 21 passing tests."],
                 ["2026-12-11", "0.1.0", "Initial architecture and full MVP implementation of PointWise: MV3 manifest & icons, UI/Core/Model contracts, verified Indian govt sites DB + live verifier, Gemini API adapter (gemini-3.8-flash) + swappable local SLM & offscreen host slot, privacy-first DOM filter, Shadow DOM highlighter, passive navigation tracker, SessionManager with off-track/away recovery, sample Side Panel UI, 15 passing automated tests, and this technical documentation."]
             ],
             [1400, 1000, 6800]

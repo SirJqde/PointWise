@@ -431,6 +431,7 @@ export class SessionManager {
         targetLabel: targetEl?.label || "",
         actionType: decision.actionType,
         instruction: decision.instruction,
+        sensitivity: targetEl?.sensitivity || "normal",
         isRecovery
       };
 
@@ -442,6 +443,7 @@ export class SessionManager {
           targetId: targetEl.id,
           actionType: decision.actionType,
           instruction: decision.instruction,
+          sensitivity: targetEl.sensitivity || "normal",
           stepLabel,
           isRecovery
         });

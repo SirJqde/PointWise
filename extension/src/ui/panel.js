@@ -194,6 +194,11 @@ function renderGuiding(state) {
       ${isRecovery && state.recovery?.offTrackReason ? `<p><strong>${esc(state.recovery.offTrackReason)}</strong></p>` : ""}
       <p>${esc(state.currentGuide?.instruction || "Inspect the highlighted option on the page.")}</p>
       ${
+        state.currentGuide?.sensitivity && state.currentGuide.sensitivity !== "normal"
+          ? `<div class="pw-banner pw-banner-muted"><strong>Privacy Step (${esc(state.currentGuide.sensitivity.toUpperCase())}):</strong> Complete this sensitive input yourself.</div>`
+          : ""
+      }
+      ${
         state.currentGuide?.targetLabel
           ? `<div class="pw-privacy-hint">Target element: <strong>${esc(state.currentGuide.targetLabel)}</strong></div>`
           : ""

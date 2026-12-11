@@ -40,6 +40,7 @@ export interface FilteredDomElement {
   context?: string;
   href?: string;
   options?: string[];
+  sensitivity?: "captcha" | "otp" | "payment" | "legal" | "sensitive";
   state?: {
     disabled?: boolean;
     checked?: boolean;
@@ -47,6 +48,7 @@ export interface FilteredDomElement {
     expanded?: boolean;
     required?: boolean;
     hasValue?: boolean;
+    inViewport?: boolean;
   };
 }
 
@@ -56,6 +58,7 @@ export interface FilteredDomSnapshot {
   headings: string[];
   breadcrumbs: string[];
   activeModal?: string;
+  blockingCover?: { closeTargetId: string; label: string };
   elements: FilteredDomElement[];
 }
 

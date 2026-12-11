@@ -10,6 +10,9 @@ import { createStorage } from "../core/storage.js";
 import { createModelProvider } from "../model/model-registry.js";
 
 const CONTENT_FILES = [
+  "src/content/scrubber.js",
+  "src/content/sensitivity.js",
+  "src/content/file-validator.js",
   "src/content/dom-filter.js",
   "src/content/highlighter.js",
   "src/content/nav-tracker.js",
