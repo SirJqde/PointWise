@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["extension/src/voice/**/*.ts", "tests/voice/**/*.ts"]
+}
