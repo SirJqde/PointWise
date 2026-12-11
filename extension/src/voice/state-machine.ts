@@ -22,6 +22,7 @@ export interface VoiceControllerDeps {
   readonly model: ModelProvider;
   readonly getElements: () => ReadonlyArray<UntrustedDomCandidate | VoicePageElement>;
   readonly checkMicAccess?: () => Promise<MicPermissionCheckResult>;
+  readonly onAcceptedTranscript?: (transcript: string, output: VoiceModelOutput) => void;
   readonly onChange?: (snapshot: VoiceControllerSnapshot) => void;
 }
 
@@ -32,6 +33,7 @@ export class VoiceAssistController {
   private readonly model: ModelProvider;
   private readonly getElements: () => ReadonlyArray<UntrustedDomCandidate | VoicePageElement>;
   private readonly checkMicAccess: () => Promise<MicPermissionCheckResult>;
+  private readonly onAcceptedTranscript: (transcript: string, output: VoiceModelOutput) => void;
   private readonly onChange: (snapshot: VoiceControllerSnapshot) => void;
 
   private snapshot: VoiceControllerSnapshot;
@@ -44,6 +46,7 @@ export class VoiceAssistController {
     this.model = deps.model;
     this.getElements = deps.getElements;
     this.checkMicAccess = deps.checkMicAccess ?? (() => ensureMicAccessOrReportWorkaround());
+    this.onAcceptedTranscript = deps.onAcceptedTranscript ?? (() => {});
     this.onChange = deps.onChange ?? (() => {});
 
     const micSupported = this.stt.isSupported();
@@ -210,6 +213,7 @@ export class VoiceAssistController {
       suggestion: validated.output,
       errorMessage: null
     });
+    this.onAcceptedTranscript(filtered.transcript, validated.output);
 
     if (this.tts.isSupported()) {
       await this.tts.speak(validated.output.instruction_text, { lang: this.config.lang });

@@ -138,6 +138,27 @@
             <p id="pw-voice-result-instruction" class="pw-guide-instruction"></p>
             <p id="pw-voice-result-meta" class="pw-privacy-hint"></p>
           </div>
+          <div class="pw-voice-eval-toggle-row">
+            <button type="button" id="pw-voice-eval-toggle" class="pw-link-btn" aria-expanded="false" aria-controls="pw-voice-eval">Dev Voice Eval (15 phrases)</button>
+          </div>
+          <div id="pw-voice-eval" class="pw-voice-eval hidden">
+            <div class="pw-card-head">
+              <strong id="pw-voice-eval-title">In-Memory Voice Eval (15 Phrases)</strong>
+              <span id="pw-voice-eval-progress" class="pw-badge"></span>
+            </div>
+            <p id="pw-voice-eval-note" class="pw-privacy-hint"></p>
+            <p id="pw-voice-eval-prompt" class="pw-guide-instruction"></p>
+            <p id="pw-voice-eval-hint" class="pw-privacy-hint"></p>
+            <form id="pw-voice-eval-form" class="pw-voice-fallback-row">
+              <input type="text" id="pw-voice-eval-input" placeholder="Optional: simulate heard phrase" autocomplete="off" />
+              <button type="submit" id="pw-voice-eval-run" class="pw-btn">Test typed phrase</button>
+            </form>
+            <div class="pw-row-actions">
+              <button type="button" id="pw-voice-eval-skip" class="pw-btn">Next phrase</button>
+              <button type="button" id="pw-voice-eval-restart" class="pw-link-btn">Restart eval</button>
+            </div>
+            <ul id="pw-voice-eval-results" class="pw-eval-results"></ul>
+          </div>
         </section>
       </section>
 

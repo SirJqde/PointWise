@@ -761,6 +761,41 @@ body[data-enabled="false"] .pw-footer {
   color: var(--wine);
 }
 
+.pw-voice-eval-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pw-voice-eval {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.pw-eval-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.pw-eval-pass {
+  color: var(--gov-ink);
+  background: var(--gov-bg);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.pw-eval-fail {
+  color: var(--error-ink);
+  background: var(--error-bg);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
 /* Footer */
 .pw-footer {
   margin-top: auto;

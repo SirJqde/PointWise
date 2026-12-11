@@ -1,4 +1,6 @@
 import { createVoiceConfig } from "./config.js";
+import { VOICE_EVAL_ELEMENTS } from "./eval-data.js";
+import { VoiceEvalRunner } from "./eval-runner.js";
 import { openMicPermissionTab } from "./mic-permission.js";
 import { VoiceAssistController, type VoiceControllerSnapshot } from "./state-machine.js";
 import { getVoiceStrings } from "./strings.js";
@@ -68,6 +70,20 @@ export function mountVoicePanel(options: {
   const resultInstruction = doc.getElementById("pw-voice-result-instruction");
   const resultMeta = doc.getElementById("pw-voice-result-meta");
 
+  const evalToggleBtn = doc.getElementById("pw-voice-eval-toggle") as HTMLButtonElement | null;
+  const evalPanel = doc.getElementById("pw-voice-eval");
+  const evalTitle = doc.getElementById("pw-voice-eval-title");
+  const evalNote = doc.getElementById("pw-voice-eval-note");
+  const evalProgress = doc.getElementById("pw-voice-eval-progress");
+  const evalPrompt = doc.getElementById("pw-voice-eval-prompt");
+  const evalHint = doc.getElementById("pw-voice-eval-hint");
+  const evalForm = doc.getElementById("pw-voice-eval-form") as HTMLFormElement | null;
+  const evalInput = doc.getElementById("pw-voice-eval-input") as HTMLInputElement | null;
+  const evalRunBtn = doc.getElementById("pw-voice-eval-run") as HTMLButtonElement | null;
+  const evalSkipBtn = doc.getElementById("pw-voice-eval-skip") as HTMLButtonElement | null;
+  const evalRestartBtn = doc.getElementById("pw-voice-eval-restart") as HTMLButtonElement | null;
+  const evalResults = doc.getElementById("pw-voice-eval-results");
+
   if (titleEl) titleEl.textContent = strings.voice.sectionTitle;
   if (micTabBtn) micTabBtn.textContent = strings.voice.openMicTabButton;
   if (retryBtn) retryBtn.textContent = strings.voice.retryVoiceButton;
@@ -76,8 +92,49 @@ export function mountVoicePanel(options: {
   if (fallbackSubmit) fallbackSubmit.textContent = strings.voice.fallbackSubmit;
   if (stopAudioBtn) stopAudioBtn.textContent = strings.voice.stopSpeaking;
   if (resultHeading) resultHeading.textContent = strings.voice.suggestionHeading;
+  if (evalToggleBtn) evalToggleBtn.textContent = strings.eval.toggleLabel;
+  if (evalTitle) evalTitle.textContent = strings.eval.title;
+  if (evalNote) evalNote.textContent = strings.eval.memoryOnlyNote;
+  if (evalHint) evalHint.textContent = strings.eval.speakPhraseHint;
+  if (evalInput) evalInput.placeholder = strings.eval.typedCheckPlaceholder;
+  if (evalRunBtn) evalRunBtn.textContent = strings.eval.runPhraseButton;
+  if (evalSkipBtn) evalSkipBtn.textContent = strings.eval.skipButton;
+  if (evalRestartBtn) evalRestartBtn.textContent = strings.eval.restartButton;
 
   let panelEnabled = true;
+  let evalOpen = false;
+  const evalRunner = new VoiceEvalRunner(model, undefined, config.lang);
+
+  const renderEval = (): void => {
+    if (!evalPanel || !evalProgress || !evalPrompt || !evalResults) return;
+    evalPanel.classList.toggle("hidden", !evalOpen);
+    evalToggleBtn?.setAttribute("aria-expanded", String(evalOpen));
+    if (!evalOpen) return;
+
+    const current = evalRunner.getCurrentCase();
+    const summary = evalRunner.getSummary();
+
+    if (current) {
+      evalProgress.textContent = `${strings.eval.progressLabel} ${evalRunner.getCurrentIndex() + 1} of ${summary.total} · ${summary.passedCount} passed`;
+      evalPrompt.textContent = `${strings.eval.expectedLabel}: "${current.phrase}"`;
+    } else {
+      evalProgress.textContent = `${strings.eval.summaryHeading}: ${summary.passedCount} / ${summary.total} passed`;
+      evalPrompt.textContent = "";
+    }
+
+    evalForm?.classList.toggle("hidden", !current);
+    evalSkipBtn?.classList.toggle("hidden", !current);
+
+    evalResults.replaceChildren();
+    const visibleRecords = summary.isFinished ? summary.results : summary.results.slice(-3);
+    for (const rec of visibleRecords) {
+      const li = doc.createElement("li");
+      li.className = rec.passed ? "pw-eval-pass" : "pw-eval-fail";
+      const badge = rec.passed ? "PASS" : "FAIL";
+      li.textContent = `[${badge}] ${strings.eval.expectedLabel}: "${rec.expectedPhrase}" | ${strings.eval.heardLabel}: "${rec.heard}"`;
+      evalResults.appendChild(li);
+    }
+  };
 
   const renderVoice = (snap: VoiceControllerSnapshot): void => {
     if (!root) return;
@@ -130,7 +187,11 @@ export function mountVoicePanel(options: {
     stt,
     tts,
     model,
-    getElements: () => collectSafeUiElements(getSnapshot()),
+    getElements: () => (evalOpen ? [...VOICE_EVAL_ELEMENTS] : collectSafeUiElements(getSnapshot())),
+    onAcceptedTranscript: (transcript, output) => {
+      if (!evalOpen || !evalRunner.getCurrentCase()) return;
+      void evalRunner.recordHeard(transcript, output).then(() => renderEval());
+    },
     onChange: renderVoice
   });
 
@@ -194,6 +255,30 @@ export function mountVoicePanel(options: {
     void controller.submitTypedFallback(text);
   });
 
+  evalToggleBtn?.addEventListener("click", () => {
+    evalOpen = !evalOpen;
+    renderEval();
+  });
+
+  evalForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!evalInput) return;
+    const text = evalInput.value;
+    evalInput.value = "";
+    await evalRunner.recordHeard(text);
+    renderEval();
+  });
+
+  evalSkipBtn?.addEventListener("click", () => {
+    evalRunner.skipCurrent();
+    renderEval();
+  });
+
+  evalRestartBtn?.addEventListener("click", () => {
+    evalRunner.restart();
+    renderEval();
+  });
+
   doc.addEventListener("visibilitychange", () => {
     if (doc.hidden) {
       controller.stopListening();
@@ -202,6 +287,7 @@ export function mountVoicePanel(options: {
   });
 
   renderVoice(controller.getSnapshot());
+  renderEval();
 
   return {
     syncEnabled(enabled: boolean): void {
