@@ -5,7 +5,14 @@
   "type": "module",
   "description": "PointWise - Privacy-first guided cursor assistant for Indian government portals",
   "scripts": {
+    "build:voice": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "test:voice": "vitest run",
     "docs": "python scripts/generate-docs.py"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
