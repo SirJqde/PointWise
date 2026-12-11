@@ -422,4 +422,73 @@ test("navigation link click debounce is cancelled when tab enters loading state"
   assert.equal(decideCalls, 1, "Pending old-page scan must be cancelled on navigation loading");
 });
 
+test("two-stage fallback retries with full DOM when top 28 elements yield uncertain", async () => {
+  const calls = [];
+  const fortyElements = Array.from({ length: 40 }, (_, i) => ({
+    id: `pw-${i + 1}`,
+    tag: "a",
+    label: i === 34 ? "Citizen Corner" : `Service Option ${i + 1}`
+  }));
+
+  const manager = new SessionManager({
+    storage: createStorage(null),
+    sitesDb,
+    tabController: {
+      async getActiveTab() {
+        return { id: 92, url: "https://sevasindhuservices.karnataka.gov.in/home", title: "Seva Sindhu" };
+      },
+      async openTab(url) {
+        return { id: 92, url, title: "Seva Sindhu" };
+      },
+      async focusTab() {},
+      async waitForTabLoad() {},
+      async scanDom() {
+        return {
+          url: "https://sevasindhuservices.karnataka.gov.in/home",
+          title: "Seva Sindhu",
+          headings: ["Services"],
+          breadcrumbs: [],
+          elements: fortyElements
+        };
+      },
+      async highlightTarget() {},
+      async clearHighlight() {}
+    },
+    getModelProvider: async () => ({
+      id: "two-stage-model",
+      kind: "local",
+      async init() {},
+      async assessQuery() {
+        return { sufficient: true, clarifiedContext: {}, questions: [] };
+      },
+      async rankOfficialSites() {
+        return [];
+      },
+      async createActionPlan() {
+        return {
+          title: "Plan",
+          summary: "Steps",
+          steps: [{ stepNumber: 1, title: "Open", description: "Open Citizen Corner" }]
+        };
+      },
+      async decideNextAction({ filteredDom }) {
+        calls.push(filteredDom.elements.length);
+        const target = filteredDom.elements.find((e) => e.label === "Citizen Corner");
+        if (!target) {
+          return { status: "uncertain", targetId: null, actionType: "read", instruction: "Option not visible" };
+        }
+        return { status: "guide", targetId: target.id, actionType: "click", instruction: "Click Citizen Corner" };
+      }
+    })
+  });
+
+  await manager.setMode(UI_MODES.CURRENT_SITE);
+  await manager.submitQuery("apply for bmtc pass");
+  const snap = await manager.confirmPlan();
+
+  assert.deepEqual(calls, [28, 40]);
+  assert.equal(snap.currentGuide.targetId, "pw-35");
+  assert.equal(snap.currentGuide.targetLabel, "Citizen Corner");
+});
+
 

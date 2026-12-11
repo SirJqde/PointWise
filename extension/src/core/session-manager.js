@@ -139,6 +139,8 @@ export class SessionManager {
     this.settings = {
       ...this.settings,
       ...newSettings,
+      groqApiKey:
+        newSettings.groqApiKey !== undefined ? String(newSettings.groqApiKey).trim() : this.settings.groqApiKey,
       geminiApiKey:
         newSettings.geminiApiKey !== undefined ? String(newSettings.geminiApiKey).trim() : this.settings.geminiApiKey
     };
@@ -382,6 +384,23 @@ export class SessionManager {
     return this.persistAndNotify();
   }
 
+  _extractRelevanceTerms() {
+    const stopWords = new Set([
+      "the", "and", "for", "with", "how", "what", "from", "this", "that", "want", "need", "help", "please", "into", "onto", "your", "you"
+    ]);
+    const step = this.session.plan?.steps?.[this.session.currentStepIndex];
+    const text = [
+      this.session.query || "",
+      Object.values(this.session.context || {}).join(" "),
+      step?.title || "",
+      step?.description || ""
+    ]
+      .join(" ")
+      .toLowerCase();
+    const tokens = text.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((t) => t.length >= 3 && !stopWords.has(t));
+    return Array.from(new Set(tokens)).slice(0, 18);
+  }
+
   async runGuidanceStep() {
     await this.init();
     if (!this.session.enabled || !this.session.targetTabId) {
@@ -395,11 +414,16 @@ export class SessionManager {
     }
 
     const seq = ++this.guidanceSeq;
+    const isRecovery = this.session.status === SESSION_STATES.OFF_TRACK_ON_SITE;
+    const relevanceTerms = this._extractRelevanceTerms();
     this.session.busy = true;
-    await this.persistAndNotify();
+    await this.persistAndNotify({ persist: false });
 
     try {
-      const filteredDom = await this.tabController.scanDom(this.session.targetTabId);
+      const filteredDom = await this.tabController.scanDom(this.session.targetTabId, {
+        relevanceTerms,
+        isRecovery
+      });
       if (seq !== this.guidanceSeq) return this.getSnapshot();
       if (!filteredDom) {
         throw new Error("Could not read interactive controls from the active page.");
@@ -414,7 +438,6 @@ export class SessionManager {
         }
       }
 
-      const isRecovery = this.session.status === SESSION_STATES.OFF_TRACK_ON_SITE;
       let decision = null;
 
       let isBlocker = false;
@@ -433,6 +456,13 @@ export class SessionManager {
         }
       }
 
+      const PRIMARY_DOM_LIMIT = 28;
+      const allElements = filteredDom.elements || [];
+      const primaryDom =
+        !isRecovery && allElements.length > PRIMARY_DOM_LIMIT
+          ? { ...filteredDom, elements: allElements.slice(0, PRIMARY_DOM_LIMIT) }
+          : filteredDom;
+
       const cacheKey = !isRecovery ? this._buildDomCacheKey(filteredDom) : "";
       if (!decision && cacheKey && this.decisionCache.has(cacheKey)) {
         decision = this.decisionCache.get(cacheKey);
@@ -445,11 +475,24 @@ export class SessionManager {
           context: this.session.context,
           plan: this.session.plan,
           currentStepIndex: this.session.currentStepIndex,
-          filteredDom,
+          filteredDom: primaryDom,
           history: this.session.history,
           recoveryContext: isRecovery ? this.session.recovery : undefined
         });
         if (seq !== this.guidanceSeq) return this.getSnapshot();
+
+        if (!isRecovery && allElements.length > PRIMARY_DOM_LIMIT && (decision.status === "uncertain" || !decision.targetId)) {
+          decision = await model.decideNextAction({
+            query: this.session.query,
+            context: this.session.context,
+            plan: this.session.plan,
+            currentStepIndex: this.session.currentStepIndex,
+            filteredDom,
+            history: this.session.history
+          });
+          if (seq !== this.guidanceSeq) return this.getSnapshot();
+        }
+
         if (!isRecovery && cacheKey && decision.status !== "uncertain") {
           if (this.decisionCache.size >= 25) this.decisionCache.clear();
           this.decisionCache.set(cacheKey, decision);

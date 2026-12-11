@@ -33,6 +33,11 @@
   const AD_WORD =
     /(?:^|[-_.\s])(ad|ads|adv|advert|advertisement|adunit|adslot|adbox|adbanner|adsense|adsbygoogle|sponsored|promo-banner)(?:$|[-_.\s])/i;
   const CLOSE_LABEL_RE = /\b(close|dismiss|skip|no thanks|not now)\b|×/i;
+  const BOILERPLATE_RE =
+    /\b(privacy policy|terms of use|terms and conditions|accessibility|screen reader|sitemap|copyright|disclaimer|cookie|feedback|rss)\b/i;
+  const RECOVERY_RE = /\b(back|home|cancel|close|return|dashboard|menu|services)\b/i;
+  const PRIMARY_ACTION_RE =
+    /\b(apply|submit|next|continue|proceed|login|sign in|register|verify|search|save|confirm)\b/i;
 
   function cleanText(raw, maxLen = 80) {
     if (typeof ns.scrubText === "function") {
@@ -265,12 +270,38 @@
     if (inViewport) score += 15;
     if (el.closest?.("main, form, [role='main']")) score += 12;
     const tag = (el.tagName || "").toLowerCase();
-    if (["button", "input", "select", "textarea"].includes(tag) || el.getAttribute?.("role") === "button") {
-      score += 6;
+    if (tag === "input" || tag === "select" || tag === "textarea") {
+      score += 14;
+    } else if (tag === "button" || el.getAttribute?.("role") === "button") {
+      score += 8;
     }
     if (el.closest?.("nav, header")) score += 4;
     if (el.closest?.("footer")) score -= 10;
     return score;
+  }
+
+  function scoreDescriptorRelevance(descriptor, el, terms, isRecovery) {
+    let delta = 0;
+    const label = String(descriptor.label || "").toLowerCase();
+    const haystack = `${label} ${String(descriptor.context || "").toLowerCase()} ${String(descriptor.href || "").toLowerCase()}`;
+    let matched = 0;
+    for (const term of terms) {
+      if (term && haystack.includes(term)) {
+        delta += 22;
+        matched += 1;
+        if (matched >= 3) break;
+      }
+    }
+    if (isRecovery && (RECOVERY_RE.test(label) || el.closest?.("[aria-label*='breadcrumb' i], .breadcrumb"))) {
+      delta += 35;
+    }
+    if (PRIMARY_ACTION_RE.test(label) && !el.closest?.("footer")) {
+      delta += 8;
+    }
+    if (matched === 0 && BOILERPLATE_RE.test(label)) {
+      delta -= 25;
+    }
+    return delta;
   }
 
   function findCover(doc = document, win = window) {
@@ -451,6 +482,10 @@
 
   function filterDom(doc = document, win = window, options = {}) {
     const maxElements = options.maxElements || 90;
+    const relevanceTerms = Array.isArray(options.relevanceTerms)
+      ? options.relevanceTerms.map((t) => String(t).toLowerCase()).filter((t) => t.length >= 2)
+      : [];
+    const isRecovery = Boolean(options.isRecovery);
     const coverEl = findCover(doc, win);
     const closeBtn = coverEl ? findClose(coverEl, doc, win) : null;
     const rawNodes = queryAllDeep(doc, INTERACTIVE_SELECTOR);
@@ -458,33 +493,36 @@
       .map((f) => f.src || f.getAttribute?.("src"))
       .filter(Boolean);
 
-    const candidates = [];
+    const built = [];
+    const seenSignatures = new Set();
+
     for (const el of rawNodes) {
       if (!isElementVisible(el, win)) continue;
       const inViewport = isElementInViewport(el, win);
-      candidates.push({ el, inViewport, score: getPriorityScore(el, inViewport, coverEl) });
-    }
-
-    candidates.sort((a, b) => b.score - a.score);
-
-    const elements = [];
-    const seenSignatures = new Set();
-    let counter = 1;
-    let closeTargetId = null;
-
-    for (const entry of candidates) {
-      if (elements.length >= maxElements) break;
-      const pwId = `pw-${counter}`;
-      const descriptor = buildElementDescriptor(entry.el, doc, pwId, iframeSrcs, entry.inViewport);
+      const descriptor = buildElementDescriptor(el, doc, "pw-tmp", iframeSrcs, inViewport);
       if (!descriptor) continue;
 
       const sig = `${descriptor.tag}|${descriptor.label}|${descriptor.href || ""}|${descriptor.context || ""}`;
-      if (entry.el !== closeBtn && seenSignatures.has(sig)) continue;
+      if (el !== closeBtn && seenSignatures.has(sig)) continue;
       seenSignatures.add(sig);
 
+      const baseScore = getPriorityScore(el, inViewport, coverEl);
+      const relScore = scoreDescriptorRelevance(descriptor, el, relevanceTerms, isRecovery);
+      built.push({ el, descriptor, score: baseScore + relScore + (el === closeBtn ? 100 : 0) });
+    }
+
+    built.sort((a, b) => b.score - a.score);
+
+    const elements = [];
+    let counter = 1;
+    let closeTargetId = null;
+
+    for (const entry of built.slice(0, maxElements)) {
+      const pwId = `pw-${counter}`;
+      entry.descriptor.id = pwId;
       entry.el.setAttribute?.("data-pw-id", pwId);
       if (entry.el === closeBtn) closeTargetId = pwId;
-      elements.push(descriptor);
+      elements.push(entry.descriptor);
       counter += 1;
     }
 

@@ -49,12 +49,13 @@
           <label class="pw-field">
             <span>Reasoning provider</span>
             <select id="pw-provider-select">
+              <option value="groq">Groq API</option>
               <option value="gemini">Gemini API</option>
               <option value="slm-local">Local SLM (Drop-in Slot)</option>
             </select>
           </label>
           <label class="pw-field" id="pw-apikey-wrap">
-            <span>Gemini API key <small id="pw-apikey-status">(not set)</small></span>
+            <span><span id="pw-apikey-label">Groq API key</span> <small id="pw-apikey-status">(not set)</small></span>
             <input type="password" id="pw-apikey-input" autocomplete="off" placeholder="Enter key to set or replace" />
           </label>
           <label class="pw-field hidden" id="pw-endpoint-wrap">

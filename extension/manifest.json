@@ -16,6 +16,7 @@
     "https://*.gov.in/*",
     "https://*.nic.in/*",
     "https://*.org.in/*",
+    "https://api.groq.com/*",
     "https://generativelanguage.googleapis.com/*"
   ],
   "background": {

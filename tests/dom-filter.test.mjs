@@ -150,3 +150,31 @@ test("dom-filter prioritizes modal and main form controls within maxElements cap
   assert.equal(snapshot.elements[0].sensitivity, "otp");
   assert.equal(snapshot.elements[0].context, "Modal: OTP Verification");
 });
+
+test("dom-filter prioritizes task-relevant and recovery controls while demoting boilerplate", () => {
+  const { doc, win } = createMockDocument({
+    rootChildren: [
+      new MockElement("main", {}, [
+        new MockElement("a", { href: "/privacy" }, ["Privacy Policy"]),
+        new MockElement("a", { href: "/sitemap" }, ["Sitemap"]),
+        new MockElement("a", { href: "/other" }, ["Water Bill Payment"]),
+        new MockElement("a", { href: "/home" }, ["Home"]),
+        new MockElement("a", { href: "/bmtc-pass" }, ["BMTC Student Bus Pass"])
+      ])
+    ]
+  });
+
+  const relevantSnap = structuredClone(
+    pw.filterDom(doc, win, { relevanceTerms: ["bmtc", "student", "bus", "pass"] })
+  );
+  assert.equal(relevantSnap.elements[0].label, "BMTC Student Bus Pass");
+  assert.ok(
+    relevantSnap.elements.findIndex((e) => e.label === "Privacy Policy") >
+      relevantSnap.elements.findIndex((e) => e.label === "Water Bill Payment")
+  );
+
+  const recoverySnap = structuredClone(
+    pw.filterDom(doc, win, { relevanceTerms: ["bmtc"], isRecovery: true })
+  );
+  assert.ok(recoverySnap.elements.slice(0, 2).some((e) => e.label === "Home"));
+});

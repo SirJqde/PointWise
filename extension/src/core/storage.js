@@ -33,14 +33,17 @@ export function createStorage(chromeApi = globalThis.chrome) {
       await writeArea("session", SESSION_KEY, session);
     },
     async loadSettings() {
-      return (
-        (await readArea("local", SETTINGS_KEY)) || {
-          provider: "gemini",
-          modelName: "gemini-3.8-flash",
-          geminiApiKey: "",
-          slmEndpoint: ""
-        }
-      );
+      const saved = await readArea("local", SETTINGS_KEY);
+      if (!saved || (saved.provider === "gemini" && !saved.geminiApiKey)) {
+        return {
+          provider: "groq",
+          modelName: "llama-3.3-70b-versatile",
+          groqApiKey: saved?.groqApiKey || "",
+          geminiApiKey: saved?.geminiApiKey || "",
+          slmEndpoint: saved?.slmEndpoint || ""
+        };
+      }
+      return saved;
     },
     async saveSettings(settings) {
       await writeArea("local", SETTINGS_KEY, settings);

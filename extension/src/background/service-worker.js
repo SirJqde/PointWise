@@ -117,25 +117,35 @@ const tabController = {
     });
   },
 
-  async scanDom(tabId) {
+  async scanDom(tabId, scanOptions = {}) {
     await ensureContentInjected(tabId);
     const frames = (await chrome.webNavigation.getAllFrames({ tabId }).catch(() => null)) || [{ frameId: 0 }];
-    const snapshots = [];
+    const validFrames = frames.filter((f) => {
+      const u = f.url || "";
+      return !u.startsWith("about:") && !u.includes("doubleclick.net") && !u.includes("googlesyndication.com");
+    });
 
-    for (const frame of frames) {
-      try {
+    const settled = await Promise.allSettled(
+      (validFrames.length ? validFrames : [{ frameId: 0 }]).map(async (frame) => {
         const res = await chrome.tabs.sendMessage(
           tabId,
-          { type: CONTENT_ACTIONS.SCAN_DOM, options: { maxElements: frame.frameId === 0 ? 110 : 50 } },
+          {
+            type: CONTENT_ACTIONS.SCAN_DOM,
+            options: {
+              maxElements: frame.frameId === 0 ? 90 : 45,
+              relevanceTerms: scanOptions.relevanceTerms || [],
+              isRecovery: Boolean(scanOptions.isRecovery)
+            }
+          },
           { frameId: frame.frameId }
         );
-        if (res?.ok && res.snapshot) {
-          snapshots.push({ frameId: frame.frameId, snapshot: res.snapshot });
-        }
-      } catch {
-        // Frame may be unreachable or sandboxed
-      }
-    }
+        return res?.ok && res.snapshot ? { frameId: frame.frameId, snapshot: res.snapshot } : null;
+      })
+    );
+
+    const snapshots = settled
+      .filter((r) => r.status === "fulfilled" && r.value)
+      .map((r) => r.value);
 
     if (snapshots.length === 0) return null;
     const top = snapshots.find((s) => s.frameId === 0)?.snapshot || snapshots[0].snapshot;

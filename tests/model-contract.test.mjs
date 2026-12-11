@@ -96,3 +96,57 @@ test("LocalSlmAdapter implements the exact ModelProvider contract via slmRunner"
   assert.equal(assess.sufficient, false);
   assert.equal(assess.questions[0].id, "state");
 });
+
+test("GroqModelAdapter calls Groq OpenAI-compatible endpoint and validates DOM target IDs", async () => {
+  let capturedRequest = null;
+  const mockFetch = async (url, init) => {
+    capturedRequest = { url, init, parsedBody: JSON.parse(init.body) };
+    return {
+      ok: true,
+      json: async () => ({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                status: "guide",
+                targetId: "pw-1",
+                actionType: "click",
+                instruction: "Click Apply Now to begin."
+              })
+            }
+          }
+        ]
+      })
+    };
+  };
+
+  const provider = await createModelProvider(
+    { provider: "groq", groqApiKey: "gsk_test_key", modelName: "llama-3.3-70b-versatile" },
+    { fetchImpl: mockFetch }
+  );
+  assertModelProvider(provider);
+  assert.equal(provider.id, "groq");
+
+  const decision = await provider.decideNextAction({
+    query: "apply bus pass",
+    context: {},
+    plan: { title: "Plan", summary: "Summary", steps: [{ stepNumber: 1, title: "Open", description: "Click" }] },
+    currentStepIndex: 0,
+    filteredDom: {
+      url: "https://sevasindhuservices.karnataka.gov.in/",
+      title: "Seva Sindhu",
+      headings: [],
+      breadcrumbs: [],
+      elements: [{ id: "pw-1", tag: "button", label: "Apply Now" }]
+    },
+    history: []
+  });
+
+  assert.equal(capturedRequest.url, "https://api.groq.com/openai/v1/chat/completions");
+  assert.equal(capturedRequest.init.headers.Authorization, "Bearer gsk_test_key");
+  assert.equal(capturedRequest.parsedBody.model, "llama-3.3-70b-versatile");
+  assert.deepEqual(capturedRequest.parsedBody.response_format, { type: "json_object" });
+  assert.equal(decision.status, "guide");
+  assert.equal(decision.targetId, "pw-1");
+});
+

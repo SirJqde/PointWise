@@ -25,8 +25,8 @@ export function createDefaultUiState() {
     history: [],
     error: null,
     settingsMeta: {
-      provider: "gemini",
-      modelName: "gemini-3.8-flash",
+      provider: "groq",
+      modelName: "llama-3.3-70b-versatile",
       hasApiKey: false,
       slmEndpoint: ""
     }
@@ -34,6 +34,13 @@ export function createDefaultUiState() {
 }
 
 export function buildUiSnapshot(session, settings, activeTabInfo) {
+  const provider = settings?.provider || "groq";
+  const hasApiKey =
+    provider === "gemini"
+      ? Boolean(settings?.geminiApiKey)
+      : provider === "groq"
+        ? Boolean(settings?.groqApiKey || settings?.apiKey)
+        : false;
   return {
     enabled: Boolean(session.enabled),
     mode: session.mode || UI_MODES.SEARCH_SITE,
@@ -52,9 +59,9 @@ export function buildUiSnapshot(session, settings, activeTabInfo) {
     history: Array.isArray(session.history) ? session.history.slice(-12) : [],
     error: session.error || null,
     settingsMeta: {
-      provider: settings?.provider || "gemini",
-      modelName: settings?.modelName || "gemini-3.8-flash",
-      hasApiKey: Boolean(settings?.geminiApiKey),
+      provider,
+      modelName: settings?.modelName || "llama-3.3-70b-versatile",
+      hasApiKey,
       slmEndpoint: settings?.slmEndpoint || ""
     }
   };

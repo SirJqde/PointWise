@@ -508,17 +508,24 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     });
   });
 
+  function defaultModelFor(providerId) {
+    if (providerId === "groq") return "llama-3.3-70b-versatile";
+    if (providerId === "gemini") return "gemini-3.8-flash";
+    return "local-slm";
+  }
+
   function displayProviderFields() {
-    const gemini = provider.value === "gemini";
-    byId("pw-apikey-wrap").classList.toggle("hidden", !gemini);
-    byId("pw-endpoint-wrap").classList.toggle("hidden", gemini);
+    const isRemote = provider.value === "groq" || provider.value === "gemini";
+    byId("pw-apikey-wrap").classList.toggle("hidden", !isRemote);
+    byId("pw-endpoint-wrap").classList.toggle("hidden", isRemote);
+    byId("pw-apikey-label").textContent = provider.value === "groq" ? "Groq API key" : "Gemini API key";
   }
 
   function openSettings() {
     if (!snapshot) return;
     const settings = snapshot.settingsMeta;
-    provider.value = settings.provider || "gemini";
-    model.value = settings.modelName || (provider.value === "gemini" ? "gemini-3.8-flash" : "local-slm");
+    provider.value = settings.provider || "groq";
+    model.value = settings.modelName || defaultModelFor(provider.value);
     endpoint.value = settings.slmEndpoint || "";
     apiKey.value = "";
     apiKeyStatus.textContent = settings.hasApiKey ? "(saved)" : "(not set)";
@@ -554,16 +561,17 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     model.value =
       provider.value === snapshot.settingsMeta.provider
         ? snapshot.settingsMeta.modelName
-        : provider.value === "gemini"
-          ? "gemini-3.8-flash"
-          : "local-slm";
+        : defaultModelFor(provider.value);
   });
 
   settingsForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const cleanModel = model.value.trim() || (provider.value === "gemini" ? "gemini-3.8-flash" : "local-slm");
+    const cleanModel = model.value.trim() || defaultModelFor(provider.value);
     model.value = cleanModel;
     const payload = { provider: provider.value, modelName: cleanModel };
+    if (payload.provider === "groq" && apiKey.value.trim()) {
+      payload.groqApiKey = apiKey.value.trim();
+    }
     if (payload.provider === "gemini" && apiKey.value.trim()) {
       payload.geminiApiKey = apiKey.value.trim();
     }

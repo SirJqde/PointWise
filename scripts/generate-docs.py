@@ -163,7 +163,7 @@ def make_table(headers, rows, col_widths):
 def build_body():
     parts = [
         p_title("PointWise — Technical Architecture & System Guide"),
-        p_subtitle("Privacy-First Guided Cursor Assistant for Indian Government Portals (Version 0.3.0 | 2026-12-12)"),
+        p_subtitle("Privacy-First Guided Cursor Assistant for Indian Government Portals (Version 0.5.0 | 2026-12-12)"),
         p_callout(
             "Core Philosophy",
             "PointWise is a non-automated, privacy-first browser assistant. It NEVER clicks buttons, submits forms, or reads private field values (like Aadhaar numbers, OTPs, or passwords). Instead, it verifies official .gov.in / .nic.in portals, filters web pages down to interactable controls, highlights the exact element to act on, explains what the user should do next, and saves progress in memory if the user clicks off-track."
@@ -198,7 +198,7 @@ def build_body():
             [
                 ["Contracts (Stable Boundary)", "src/contracts/", "Shared", "Defines messages, UI state snapshot, and the 5-method ModelProvider contract."],
                 ["UI Layer (Sample Now)", "src/ui/", "UI Team", "Communicates ONLY via src/ui/bridge-client.js. Replace HTML/CSS/JS or drop in React/Vue without touching Core."],
-                ["Model Layer (Gemini Now)", "src/model/, src/offscreen/", "Model Team", "Switched via src/model/model-registry.js. Currently defaults to Gemini API (gemini-3.8-flash); slm-adapter.js + slm-host.js host the local SLM."],
+                ["Model Layer (Groq Default)", "src/model/, src/offscreen/", "Model Team", "Switched via src/model/model-registry.js. Defaults to Groq API (llama-3.3-70b-versatile); Gemini API and local slm-adapter.js + slm-host.js remain swappable."],
                 ["Core & Browser Runtime", "src/core/, src/content/, src/background/, src/data/", "Core Team", "Runs site verification, session state machine, memory persistence, DOM filtering, passive click tracking, and Shadow DOM highlighter."]
             ],
             [1800, 1800, 1100, 4500]
@@ -211,7 +211,8 @@ def build_body():
             "                                                                  |  site-verifier.js          |",
             "+----------------------+     ModelProvider Contract (5 methods)   |  storage.js                |",
             "| Model Layer          | <--------------------------------------> +----------------------------+",
-            "|  gemini-adapter.js   |                                                        ^",
+            "|  groq-adapter.js     |                                                        ^",
+            "|  gemini-adapter.js   |",
             "|  slm-adapter.js      |  --> src/offscreen/slm-host.js (WebGPU/ONNX)           | chrome.tabs",
             "+----------------------+                                                        v",
             "                                                                  +----------------------------+",
@@ -236,9 +237,10 @@ def build_body():
                 ["src/core/storage.js", "Core", "Persists session state in both chrome.storage.session and chrome.storage.local with in-memory test fallback."],
                 ["src/core/session-manager.js", "Core", "Central state machine handling queries, clarifications, site opening, plan confirmation, step guidance, off-track recovery, and tab switching."],
                 ["src/model/prompts.js", "Model", "Compact, SLM-optimized prompt builders, JSON schemas, and serializeDomForSlm() formatter."],
-                ["src/model/gemini-adapter.js", "Model", "Current active provider calling Google Gemini REST API (generativelanguage.googleapis.com) with x-goog-api-key and JSON schema mode."],
+                ["src/model/groq-adapter.js", "Model", "Current default provider calling Groq OpenAI-compatible Chat Completions API (api.groq.com) with JSON object mode."],
+                ["src/model/gemini-adapter.js", "Model", "Alternative provider calling Google Gemini REST API (generativelanguage.googleapis.com) with x-goog-api-key and JSON schema mode."],
                 ["src/model/slm-adapter.js", "Model", "Drop-in local SLM provider implementing the exact ModelProvider contract via slmRunner, Chrome Prompt API, or Offscreen Document."],
-                ["src/model/model-registry.js", "Model", "Single factory switch (createModelProvider) choosing between 'gemini' and 'slm-local'."],
+                ["src/model/model-registry.js", "Model", "Single factory switch (createModelProvider) choosing between 'groq', 'gemini', and 'slm-local'."],
                 ["src/offscreen/slm-host.html & .js", "Model", "Chrome MV3 Offscreen host page where local WebLLM / Transformers.js / ONNX weights run with WebGPU/Worker support."],
                 ["src/content/scrubber.js", "Runtime", "Regex PII scrubber (scrubText) redacting email, phone, Aadhaar, PAN, and card patterns, plus sensitive field detection (isSensitiveField)."],
                 ["src/content/sensitivity.js", "Runtime", "Classifies controls and embedded payment/CAPTCHA iframes into captcha, otp, payment, legal, or normal so users receive explicit manual-step warnings."],
@@ -263,7 +265,7 @@ def build_body():
         p_bullet("2. Open Shadow DOM & Blocking Cover Detection: ", "queryAllDeep() traverses open shadow roots, and findCover() + findClose() detect full-screen blocking circulars/modals so the model can highlight the Close button first."),
         p_bullet("3. Semantic Context, Sensitivity & Deterministic Tagging: ", "Associates each element with its accessible label and nearest parent context (modal, table row, form legend, heading). detectSensitivity() flags captcha/otp/payment/legal controls, and every kept node is tagged with data-pw-id='pw-N' so highlighter.js resolves elements across light and shadow DOM."),
         p_bullet("4. Strict PII Redaction & URL Sanitization: ", "Typed values in text, password, email, telephone, textarea, and contenteditable controls are NEVER read (only boolean state.hasValue). scrubText() redacts Aadhaar, PAN, card, email, and phone patterns from labels/titles, and query tokens are stripped from snapshot.url."),
-        p_bullet("5. Token-Budget Trimming & Deduplication: ", "Duplicate links with identical (tag, label, href, context) are removed. Controls in blocking covers, open modals, viewport, and <main>/<form> rank above <nav>/<footer>. Capped at 90 DOM elements (75 in serializeDomForSlm()) with verbose layout flags omitted from the prompt text."),
+        p_bullet("5. Task-Relevant Trimming & Two-Stage Fallback: ", "Duplicate links with identical (tag, label, href, context) are removed. Controls matching query/step relevanceTerms, form fields, modals, and recovery links rank highest while generic boilerplate links (Privacy Policy, Sitemap, Accessibility) are demoted. Stage 1 sends only the top 28 relevant elements (~350 tokens) to the model; if the model returns 'uncertain', SessionManager automatically falls back once to the full 90-element list before surfacing uncertainty."),
 
         p_h1("6. Session State Machine & Off-Track Recovery"),
         p_body(
@@ -298,18 +300,20 @@ def build_body():
         p_bullet("Step 3 — Replace Panel Files: ", "Swap extension/src/ui/panel.html, panel.css, and panel.js (or point manifest.json side_panel.default_path to your compiled bundle) without modifying background or content scripts."),
 
         p_h1("8. Testing, Verification & Loading in Chrome"),
-        p_body("Automated test verification covers 23 unit and integration tests across 7 test suites executed with Node.js (npm test / node --test tests/*.test.mjs), plus syntax checks across all 21 extension JS files:"),
+        p_body("Automated test verification covers 30 unit and integration tests across 7 test suites executed with Node.js (npm test / node --test tests/*.test.mjs), plus syntax checks across all 22 extension JS files:"),
         p_bullet("DOM Filtering, Shadow DOM & PII Redaction (dom-filter.test.mjs, scrubber-sensitivity.test.mjs): ", "Verifies junk/ad/private-container stripping, open Shadow DOM traversal, blocking cover close detection, deduplication, Aadhaar/PAN/email/password redaction, sensitivity classification, and compact SLM wire output."),
         p_bullet("Local Pre-Flight File Validator (file-validator.test.mjs): ", "Verifies magic-byte MIME detection (JPEG/PNG/PDF spoofing rejection) and byte-size enforcement locally in memory."),
         p_bullet("Site Verification (site-verifier.test.mjs): ", "Verifies strict HTTPS .gov.in / .nic.in validation, rejection of scam/lookalike URLs, BMTC bus pass ranking, state boosts, and directory link merging."),
         p_bullet("State Machine & Recovery (session-manager.test.mjs): ", "Verifies complete end-to-end flows, wrong-option off-track recovery, away-from-site pause/resume, On/Off switch clearing, official child tab handoff, and extension closing."),
-        p_bullet("Model & UI Contracts (model-contract.test.mjs, ui-bridge-contract.test.mjs): ", "Verifies Gemini REST adapter, LocalSlmAdapter runner compatibility, fabricated targetId rejection, port message correlation, and manifest.json asset existence."),
-        p_body("To test live in Chrome or Edge: open chrome://extensions, enable Developer Mode, click 'Load unpacked', select the extension/ folder inside the PointWise repository, click the PointWise toolbar icon to open the Side Panel, and add a Gemini API key under Settings."),
+        p_bullet("Model & UI Contracts (model-contract.test.mjs, ui-bridge-contract.test.mjs): ", "Verifies Groq OpenAI-compatible adapter, Gemini REST adapter, LocalSlmAdapter runner compatibility, fabricated targetId rejection, port message correlation, and manifest.json asset existence."),
+        p_body("To test live in Chrome or Edge: open chrome://extensions, enable Developer Mode, click 'Load unpacked', select the extension/ folder inside the PointWise repository, click the PointWise toolbar icon to open the Side Panel, and add a Groq API key under Settings."),
 
         p_h1("9. Project Change Log"),
         make_table(
             ["Date", "Version", "Summary of Changes"],
             [
+                ["2026-12-12", "0.5.0", "Added task-relevant DOM scoring and two-stage automatic fallback: dom-filter.js scores elements by query/step relevanceTerms, recovery cues, form controls, and boilerplate demotion; service-worker.js scans valid frames concurrently with relevanceTerms; session-manager.js sends top 28 elements in Stage 1 and automatically retries with the full 90-element list if Stage 1 returns 'uncertain'. Expanded test suite to 30 passing tests."],
+                ["2026-12-12", "0.4.0", "Added GroqModelAdapter (groq-adapter.js targeting api.groq.com/openai/v1/chat/completions, defaulting to llama-3.3-70b-versatile) and made Groq the default endpoint in model-registry.js, storage.js, ui-interface.js, and Side Panel Settings without altering ModelProvider, Core, or UI architecture. Added Groq contract test (28 passing tests total across all suites)."],
                 ["2026-12-12", "0.3.0", "Applied safe runtime efficiency optimizations without altering UI or Model/SLM contracts: parallelized directory checks + added 10-min reachability/directory cache in site-verifier.js; parallelized multi-frame DOM scans in service-worker.js; switched dom-filter.js visibility checks to native checkVisibility() and TreeWalker shadow traversal; added interactive DOM signature check in nav-tracker.js; skipped persistent storage writes on transient busy flags, added blockingCover zero-token fast-path, strict DOM decisionCache, and navigation-click debouncing in session-manager.js; expanded test suite to 23 passing tests."],
                 ["2026-12-11", "0.2.0", "Integrated and ported high-value DOM modules: added scrubber.js (PII text & field scrubbing), sensitivity.js (CAPTCHA/OTP/payment/legal classification), file-validator.js (local magic-byte & size/dimension checking), upgraded dom-filter.js (open Shadow DOM, ad/private exclusion, settle hydration, blocking cover detection, deduplication, URL query stripping, and 90-element / 75-element SLM token trimming), upgraded highlighter.js with ResizeObserver & smooth scroll tracking, and expanded test coverage to 21 passing tests."],
                 ["2026-12-11", "0.1.0", "Initial architecture and full MVP implementation of PointWise: MV3 manifest & icons, UI/Core/Model contracts, verified Indian govt sites DB + live verifier, Gemini API adapter (gemini-3.8-flash) + swappable local SLM & offscreen host slot, privacy-first DOM filter, Shadow DOM highlighter, passive navigation tracker, SessionManager with off-track/away recovery, sample Side Panel UI, 15 passing automated tests, and this technical documentation."]
