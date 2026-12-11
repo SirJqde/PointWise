@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PointWise — Microphone Access</title>
+  <style>
+    :root {
+      font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: #FBF6F2;
+      color: #2A1218;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .pw-mic-card {
+      max-width: 440px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #EADFD8;
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(42, 18, 24, 0.06);
+    }
+    h1 {
+      margin: 0;
+      font: 600 22px/1.25 Georgia, "Palatino Linotype", serif;
+      color: #651630;
+    }
+    p {
+      margin: 0;
+      color: #6E585D;
+      font-size: 14px;
+    }
+    button {
+      border: 1px solid #7A1B3A;
+      background: #7A1B3A;
+      color: #FFFFFF;
+      font: inherit;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #651630;
+      border-color: #651630;
+    }
+    .pw-mic-status {
+      min-height: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #651630;
+    }
+    .pw-mic-status[data-kind="ok"] {
+      color: #325030;
+    }
+    .pw-mic-status[data-kind="error"] {
+      color: #76231d;
+    }
+  </style>
+</head>
+<body>
+  <main class="pw-mic-card">
+    <h1 id="pw-mic-title">Enable Microphone for PointWise</h1>
+    <p id="pw-mic-desc">Grant microphone access once so Voice Assist can work in the PointWise side panel.</p>
+    <button id="pw-mic-grant" type="button">Request Microphone Access</button>
+    <p id="pw-mic-status" class="pw-mic-status" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./mic-permission.js"></script>
+</body>
+</html>

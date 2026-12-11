@@ -697,6 +697,70 @@ body[data-enabled="false"] .pw-footer {
 .pw-example:not(:disabled):hover { background: #F2EAE4; }
 .pw-example span:last-child { color: var(--wine); flex-shrink: 0; }
 
+/* Voice Assist */
+.pw-voice-card {
+  margin-top: 12px;
+  gap: 10px;
+}
+
+.pw-voice-card[data-voice-state="listening"] #pw-voice-ptt-btn {
+  background: #E0218A;
+  border-color: #E0218A;
+  color: #FFFFFF;
+}
+
+.pw-voice-status {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.pw-voice-error {
+  color: var(--error-ink) !important;
+  font-weight: 500;
+}
+
+.pw-voice-fallback {
+  display: grid;
+  gap: 6px;
+}
+
+.pw-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pw-voice-fallback-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pw-voice-fallback-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #EADFD8;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 8px 11px;
+  color: #2A1218;
+  font-size: 13px;
+}
+
+.pw-voice-fallback-row input:focus,
+.pw-voice-fallback-row input:focus-visible {
+  outline: none;
+  border-color: #E0218A;
+  box-shadow: 0 0 0 3px rgba(224, 33, 138, 0.2);
+}
+
+.pw-voice-result-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--wine);
+}
+
 /* Footer */
 .pw-footer {
   margin-top: auto;

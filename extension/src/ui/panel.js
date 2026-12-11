@@ -1,4 +1,5 @@
 import { SESSION_STATES, UI_MODES } from "../contracts/messages.js";
+import { mountVoicePanel } from "../voice/panel-voice.js";
 import { createUiBridge } from "./bridge-client.js";
 
 const PRIMARY_BTN = "pw-btn pw-btn-primary";
@@ -367,6 +368,7 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
   let snapshot = null;
   let pending = false;
   let renderedStage = "";
+  const voicePanel = mountVoicePanel({ doc, win, getSnapshot: () => snapshot });
 
   function showError(message) {
     const text = message || "";
@@ -416,6 +418,7 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     byId("pw-tabs").classList.toggle("hidden", !state.enabled);
     byId("pw-mode-panel").classList.toggle("hidden", !state.enabled);
     byId("pw-footer").classList.toggle("hidden", !state.enabled);
+    voicePanel.syncEnabled(state.enabled);
 
     apiKeyStatus.textContent = state.settingsMeta?.hasApiKey ? "(saved)" : "(not set)";
 

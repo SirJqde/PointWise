@@ -110,6 +110,35 @@
             <span class="pw-arrow" aria-hidden="true">&rarr;</span>
           </button>
         </form>
+
+        <section id="pw-voice-panel" class="pw-card pw-voice-card" aria-labelledby="pw-voice-title">
+          <div class="pw-card-head">
+            <h3 id="pw-voice-title">Voice Assist (en-IN)</h3>
+            <span id="pw-voice-state" class="pw-badge pw-badge-wine">Ready</span>
+          </div>
+          <div class="pw-row-actions">
+            <button type="button" id="pw-voice-ptt-btn" class="pw-btn pw-btn-primary" aria-pressed="false">Hold or tap to speak</button>
+            <button type="button" id="pw-voice-stop-audio-btn" class="pw-btn hidden">Stop audio</button>
+          </div>
+          <p id="pw-voice-status" class="pw-voice-status hidden" role="status" aria-live="polite"></p>
+          <div id="pw-voice-mic-actions" class="pw-row-actions hidden">
+            <button type="button" id="pw-voice-mic-tab-btn" class="pw-btn">Allow Mic in Tab</button>
+            <button type="button" id="pw-voice-retry-btn" class="pw-link-btn">Retry Mic</button>
+          </div>
+          <form id="pw-voice-fallback-form" class="pw-voice-fallback hidden">
+            <label for="pw-voice-fallback-input" id="pw-voice-fallback-label" class="pw-field-label">Type your voice request instead</label>
+            <div class="pw-voice-fallback-row">
+              <input type="text" id="pw-voice-fallback-input" placeholder="Type what you want to find on this page" autocomplete="off" />
+              <button type="submit" id="pw-voice-fallback-submit" class="pw-btn">Ask locally</button>
+            </div>
+          </form>
+          <div id="pw-voice-result" class="pw-guide-callout hidden" aria-live="polite">
+            <span id="pw-voice-result-heading" class="pw-voice-result-heading">Suggested step</span>
+            <span id="pw-voice-result-label" class="pw-target-pill"></span>
+            <p id="pw-voice-result-instruction" class="pw-guide-instruction"></p>
+            <p id="pw-voice-result-meta" class="pw-privacy-hint"></p>
+          </div>
+        </section>
       </section>
 
       <div id="pw-busy" class="pw-busy hidden" role="status" aria-live="polite">
