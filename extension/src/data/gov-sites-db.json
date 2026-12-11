@@ -1,0 +1,259 @@
+{
+  "version": "1.0.0",
+  "officialSuffixes": ["gov.in", "nic.in"],
+  "sites": [
+    {
+      "id": "sevasindhu-services-ka",
+      "name": "Seva Sindhu Citizen Services (Karnataka)",
+      "url": "https://sevasindhuservices.karnataka.gov.in/",
+      "domain": "sevasindhuservices.karnataka.gov.in",
+      "scope": "state",
+      "state": "Karnataka",
+      "category": "Transport & Citizen Services",
+      "keywords": ["bmtc", "bus pass", "student bus pass", "ksrtc", "seva sindhu", "karnataka", "bengaluru", "bangalore", "shakti", "gruha jyothi", "caste certificate", "income certificate"],
+      "description": "Official Karnataka Government single-window portal for BMTC/KSRTC student bus passes and state citizen services."
+    },
+    {
+      "id": "mybmtc-ka",
+      "name": "BMTC Official Portal (Bengaluru Metropolitan Transport Corporation)",
+      "url": "https://mybmtc.karnataka.gov.in/",
+      "domain": "mybmtc.karnataka.gov.in",
+      "scope": "state",
+      "state": "Karnataka",
+      "category": "Public Transport",
+      "keywords": ["bmtc", "bus pass", "monthly pass", "daily pass", "vajra", "bengaluru", "bangalore", "smart card", "bus"],
+      "description": "Official BMTC portal for commuter pass schemes, smart card details, and route information."
+    },
+    {
+      "id": "sevasindhu-main-ka",
+      "name": "Seva Sindhu Main Portal (Karnataka)",
+      "url": "https://sevasindhu.karnataka.gov.in/",
+      "domain": "sevasindhu.karnataka.gov.in",
+      "scope": "state",
+      "state": "Karnataka",
+      "category": "Citizen Services",
+      "keywords": ["seva sindhu", "karnataka", "bmtc", "bus pass", "nadakacheri", "certificates", "schemes"],
+      "description": "Official Karnataka Seva Sindhu gateway linking department applications and status tracking."
+    },
+    {
+      "id": "dtc-delhi",
+      "name": "Delhi Transport Corporation (DTC) Portal",
+      "url": "https://dtc.delhi.gov.in/",
+      "domain": "dtc.delhi.gov.in",
+      "scope": "state",
+      "state": "Delhi",
+      "category": "Public Transport",
+      "keywords": ["dtc", "bus pass", "delhi", "student pass", "senior citizen bus pass", "transport"],
+      "description": "Official Delhi Transport Corporation portal for DTC bus pass applications and guidelines."
+    },
+    {
+      "id": "edistrict-delhi",
+      "name": "e-District Delhi Portal",
+      "url": "https://edistrict.delhigovt.nic.in/",
+      "domain": "edistrict.delhigovt.nic.in",
+      "scope": "state",
+      "state": "Delhi",
+      "category": "Citizen Services",
+      "keywords": ["delhi", "edistrict", "certificate", "pension", "ration card", "income certificate", "domicile"],
+      "description": "Official Government of NCT of Delhi portal for certificates, pensions, and welfare services."
+    },
+    {
+      "id": "aaplesarkar-mh",
+      "name": "Aaple Sarkar (Maharashtra)",
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "domain": "aaplesarkar.mahaonline.gov.in",
+      "scope": "state",
+      "state": "Maharashtra",
+      "category": "Citizen Services",
+      "keywords": ["maharashtra", "mumbai", "pune", "aaple sarkar", "domicile", "income", "caste", "scheme", "certificate"],
+      "description": "Official Government of Maharashtra online citizen services portal."
+    },
+    {
+      "id": "edistrict-up",
+      "name": "e-District Uttar Pradesh",
+      "url": "https://edistrict.up.gov.in/",
+      "domain": "edistrict.up.gov.in",
+      "scope": "state",
+      "state": "Uttar Pradesh",
+      "category": "Citizen Services",
+      "keywords": ["uttar pradesh", "up", "edistrict", "esathi", "ration card", "certificate", "pension"],
+      "description": "Official Uttar Pradesh citizen portal for certificates, welfare schemes, and ration services."
+    },
+    {
+      "id": "tnesevai-tn",
+      "name": "Tamil Nadu e-Sevai Portal",
+      "url": "https://tnesevai.tn.gov.in/",
+      "domain": "tnesevai.tn.gov.in",
+      "scope": "state",
+      "state": "Tamil Nadu",
+      "category": "Citizen Services",
+      "keywords": ["tamil nadu", "chennai", "esevai", "community certificate", "income", "nativity", "scheme"],
+      "description": "Official Tamil Nadu e-Governance Agency citizen service portal."
+    },
+    {
+      "id": "parivahan-central",
+      "name": "Parivahan Sewa (Ministry of Road Transport)",
+      "url": "https://parivahan.gov.in/",
+      "domain": "parivahan.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Transport & Licensing",
+      "keywords": ["driving licence", "dl", "learner licence", "ll", "vehicle registration", "rc", "parivahan", "challan", "vahan", "sarathi"],
+      "description": "Official Ministry of Road Transport & Highways portal for driving licences, RC, and e-Challan."
+    },
+    {
+      "id": "sarathi-parivahan",
+      "name": "Sarathi Parivahan (Driving Licence Services)",
+      "url": "https://sarathi.parivahan.gov.in/",
+      "domain": "sarathi.parivahan.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Transport & Licensing",
+      "keywords": ["driving licence", "learner licence", "dl renewal", "sarathi", "address change dl"],
+      "description": "Official national portal for learner licence, driving licence application, and renewal."
+    },
+    {
+      "id": "myaadhaar-uidai",
+      "name": "myAadhaar Portal (UIDAI)",
+      "url": "https://myaadhaar.uidai.gov.in/",
+      "domain": "myaadhaar.uidai.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Identity & Documents",
+      "keywords": ["aadhaar", "aadhar", "uidai", "pvc card", "download aadhaar", "update address", "vid"],
+      "description": "Official UIDAI self-service portal for Aadhaar download, address update, and PVC card order."
+    },
+    {
+      "id": "passport-seva",
+      "name": "Passport Seva (Ministry of External Affairs)",
+      "url": "https://www.passportindia.gov.in/",
+      "domain": "www.passportindia.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Identity & Travel",
+      "keywords": ["passport", "fresh passport", "passport renewal", "tatkaal", "police clearance", "pcc"],
+      "description": "Official Ministry of External Affairs portal for new passport applications and renewals."
+    },
+    {
+      "id": "incometax-portal",
+      "name": "Income Tax e-Filing Portal",
+      "url": "https://www.incometax.gov.in/",
+      "domain": "www.incometax.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Tax & PAN",
+      "keywords": ["income tax", "itr", "pan", "instant pan", "link pan aadhaar", "epay tax"],
+      "description": "Official Income Tax Department portal for ITR filing, Instant e-PAN, and PAN-Aadhaar linking."
+    },
+    {
+      "id": "voters-eci",
+      "name": "Voters' Service Portal (Election Commission of India)",
+      "url": "https://voters.eci.gov.in/",
+      "domain": "voters.eci.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Identity & Elections",
+      "keywords": ["voter id", "epic", "form 6", "election card", "electoral roll", "eci"],
+      "description": "Official ECI portal for new Voter ID registration (Form 6), corrections, and e-EPIC download."
+    },
+    {
+      "id": "digilocker",
+      "name": "DigiLocker (MeitY)",
+      "url": "https://www.digilocker.gov.in/",
+      "domain": "www.digilocker.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Digital Documents",
+      "keywords": ["digilocker", "marksheet", "driving licence", "rc", "aadhaar", "documents", "apaar"],
+      "description": "Official Government digital document wallet for authentic certificates, DL, and mark sheets."
+    },
+    {
+      "id": "myscheme",
+      "name": "myScheme (National Welfare Schemes Portal)",
+      "url": "https://www.myscheme.gov.in/",
+      "domain": "www.myscheme.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Welfare Schemes",
+      "keywords": ["scheme", "yojana", "subsidy", "pension", "loan", "scholarship", "welfare", "eligibility"],
+      "description": "Official Government of India platform to discover central and state welfare schemes by eligibility."
+    },
+    {
+      "id": "nsp-scholarships",
+      "name": "National Scholarship Portal (NSP)",
+      "url": "https://scholarships.gov.in/",
+      "domain": "scholarships.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Education & Scholarships",
+      "keywords": ["scholarship", "student", "nsp", "post matric", "pre matric", "merit", "otr"],
+      "description": "Official central and state student scholarship application portal."
+    },
+    {
+      "id": "pmkisan",
+      "name": "PM-KISAN Samman Nidhi Portal",
+      "url": "https://pmkisan.gov.in/",
+      "domain": "pmkisan.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Agriculture & Welfare",
+      "keywords": ["pm kisan", "farmer", "kisan", "ekyc", "beneficiary status", "agriculture"],
+      "description": "Official PM-KISAN farmer income support registration, e-KYC, and installment status portal."
+    },
+    {
+      "id": "pmjay-nha",
+      "name": "Ayushman Bharat PM-JAY Beneficiary Portal",
+      "url": "https://beneficiary.nha.gov.in/",
+      "domain": "beneficiary.nha.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Healthcare",
+      "keywords": ["ayushman card", "pmjay", "health card", "abha", "hospital", "nha"],
+      "description": "Official National Health Authority portal to verify eligibility and download Ayushman cards."
+    },
+    {
+      "id": "eshram",
+      "name": "e-Shram Portal (Ministry of Labour)",
+      "url": "https://eshram.gov.in/",
+      "domain": "eshram.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Labour & Employment",
+      "keywords": ["eshram", "uan", "unorganised worker", "labour card", "worker registration"],
+      "description": "Official Ministry of Labour portal for unorganised worker registration and e-Shram card."
+    },
+    {
+      "id": "umang",
+      "name": "UMANG Web Portal",
+      "url": "https://web.umang.gov.in/",
+      "domain": "web.umang.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Unified Citizen Services",
+      "keywords": ["umang", "epfo", "pf", "ration card", "pension", "multi service", "bus pass"],
+      "description": "Official Unified Mobile Application for New-age Governance web access to central and state services."
+    },
+    {
+      "id": "services-india",
+      "name": "National Government Services Portal",
+      "url": "https://services.india.gov.in/",
+      "domain": "services.india.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Government Directory",
+      "keywords": ["india gov", "services", "directory", "official portal", "government directory"],
+      "description": "Official single-window directory of central and state online government services."
+    },
+    {
+      "id": "igod-directory",
+      "name": "Integrated Government Online Directory (IGOD)",
+      "url": "https://igod.gov.in/",
+      "domain": "igod.gov.in",
+      "scope": "central",
+      "state": "All India",
+      "category": "Government Directory",
+      "keywords": ["igod", "directory", "official websites", "ministry", "department", "state portal"],
+      "description": "Official one-stop directory of verified Indian government websites across Union, State, and District levels."
+    }
+  ]
+}

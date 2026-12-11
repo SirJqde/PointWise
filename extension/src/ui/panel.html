@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PointWise</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <div class="pw-app" id="pw-app">
+    <header class="pw-header">
+      <div class="pw-brand">
+        <img src="../../icons/icon48.png" alt="PointWise" class="pw-logo" />
+        <div>
+          <h1 class="pw-title">PointWise</h1>
+          <p class="pw-subtitle">Privacy-first Gov Portal Guide</p>
+        </div>
+      </div>
+      <div class="pw-header-controls">
+        <button id="pw-settings-btn" class="pw-icon-btn" title="Model & API Settings" aria-label="Settings">
+          ⚙
+        </button>
+        <label class="pw-switch" title="Turn PointWise On or Off">
+          <input type="checkbox" id="pw-enable-toggle" role="switch" checked />
+          <span class="pw-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <section id="pw-settings-drawer" class="pw-card pw-settings hidden">
+      <div class="pw-card-head">
+        <h2>Model Settings</h2>
+        <button id="pw-settings-close" class="pw-link-btn">Close</button>
+      </div>
+      <label class="pw-field">
+        <span>Reasoning Provider</span>
+        <select id="pw-provider-select">
+          <option value="gemini">Gemini API (Current Endpoint)</option>
+          <option value="slm-local">Local SLM (Drop-in Slot)</option>
+        </select>
+      </label>
+      <label class="pw-field" id="pw-apikey-wrap">
+        <span>Gemini API Key <small id="pw-apikey-status">(Not set)</small></span>
+        <input type="password" id="pw-apikey-input" placeholder="Paste Gemini API key..." />
+      </label>
+      <label class="pw-field">
+        <span>Model Name</span>
+        <input type="text" id="pw-model-input" value="gemini-3.8-flash" />
+      </label>
+      <div class="pw-row-actions">
+        <button id="pw-settings-save" class="pw-btn pw-btn-primary">Save Settings</button>
+      </div>
+    </section>
+
+    <div id="pw-off-banner" class="pw-banner pw-banner-muted hidden">
+      PointWise is currently <strong>OFF</strong>. Switch it on above to get step-by-step guidance.
+    </div>
+
+    <div class="pw-tabs" role="tablist">
+      <button id="tab-current" class="pw-tab" role="tab" data-mode="current_site">
+        Current Website
+      </button>
+      <button id="tab-search" class="pw-tab active" role="tab" data-mode="search_site">
+        Search Website
+      </button>
+    </div>
+
+    <div id="pw-site-pill" class="pw-site-pill"></div>
+
+    <form id="pw-query-form" class="pw-query-box">
+      <textarea
+        id="pw-query-input"
+        rows="2"
+        placeholder="Ask what you want to do, e.g. I want to apply for a BMTC bus pass"
+      ></textarea>
+      <div class="pw-query-actions">
+        <span class="pw-privacy-hint">No auto-click or auto-typing</span>
+        <button type="submit" id="pw-query-submit" class="pw-btn pw-btn-primary">Guide Me</button>
+      </div>
+    </form>
+
+    <div id="pw-busy" class="pw-busy hidden">
+      <span class="pw-spinner"></span>
+      <span>Thinking on verified guidance…</span>
+    </div>
+
+    <div id="pw-error" class="pw-banner pw-banner-error hidden"></div>
+
+    <main id="pw-stage" class="pw-stage"></main>
+  </div>
+  <script type="module" src="./panel.js"></script>
+</body>
+</html>
