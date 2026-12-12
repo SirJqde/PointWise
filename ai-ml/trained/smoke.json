@@ -1,0 +1,13 @@
+{
+  "mean_step_seconds": 15.039913906499805,
+  "training_tokens_per_second": 279.38989718445265,
+  "estimated_remaining_optimizer_minutes": 20.821651819999534,
+  "elapsed_minutes": 1.2661740060333462,
+  "budget_minutes": 120,
+  "epoch_fits_estimate": true,
+  "peak_allocated_gib": 10.228175163269043,
+  "peak_reserved_gib": 10.59765625,
+  "start_allocated_gib": 7.7026753425598145,
+  "start_free_gib": 6.21661376953125,
+  "total_vram_gib": 14.56317138671875
+}

@@ -49,9 +49,11 @@
           <label class="pw-field">
             <span>Reasoning provider</span>
             <select id="pw-provider-select">
+              <option value="auto">Auto (Primary → LM Studio)</option>
+              <option value="slm-local">Primary (browser SLM)</option>
+              <option value="lm-studio">LM Studio (Gemma 4 E4B)</option>
               <option value="groq">Groq API</option>
               <option value="gemini">Gemini API</option>
-              <option value="slm-local">Local SLM (Drop-in Slot)</option>
             </select>
           </label>
           <label class="pw-field" id="pw-apikey-wrap">
@@ -59,13 +61,36 @@
             <input type="password" id="pw-apikey-input" autocomplete="off" placeholder="Enter key to set or replace" />
           </label>
           <label class="pw-field hidden" id="pw-endpoint-wrap">
-            <span>Local model endpoint</span>
+            <span id="pw-endpoint-label">Local model endpoint</span>
             <input type="text" id="pw-endpoint-input" spellcheck="false" placeholder="Optional local runtime URL" />
           </label>
           <label class="pw-field">
-            <span>Model name</span>
-            <input type="text" id="pw-model-input" spellcheck="false" required />
+            <span id="pw-model-label">Model name</span>
+            <input type="text" id="pw-model-input" spellcheck="false" />
           </label>
+          <details id="pw-lm-options" class="hidden">
+            <summary>LM Studio options</summary>
+            <label class="pw-field">Maximum output tokens
+              <input type="number" id="pw-lm-output-tokens" min="32" max="4096" step="1" />
+            </label>
+            <label class="pw-field">Loaded model context (tokens)
+              <input type="number" id="pw-lm-context-tokens" min="1024" max="131072" step="1" />
+            </label>
+            <label class="pw-field">Health check timeout (seconds)
+              <input type="number" id="pw-lm-health-timeout" min="0.5" max="5" step="0.1" />
+            </label>
+            <label class="pw-field">Generation timeout (seconds)
+              <input type="number" id="pw-lm-timeout" min="1" max="60" step="1" />
+            </label>
+            <label class="pw-field">Transient retries
+              <input type="number" id="pw-lm-retries" min="0" max="1" step="1" />
+            </label>
+            <label class="pw-field">Cooldown (seconds)
+              <input type="number" id="pw-lm-cooldown" min="1" max="60" step="1" />
+            </label>
+            <label><input type="checkbox" id="pw-lm-clear-token" /> Clear saved LM Studio token</label>
+          </details>
+          <span id="pw-provider-status" aria-live="polite"></span>
           <div class="pw-row-actions">
             <button id="pw-settings-save" type="submit" class="pw-btn pw-btn-primary">Save settings</button>
             <button id="pw-settings-cancel" type="button" class="pw-btn">Cancel</button>
@@ -121,6 +146,7 @@
       <div id="pw-error" class="pw-banner pw-banner-error hidden" role="alert">
         <div class="pw-error-row">
           <span id="pw-error-text"></span>
+          <button id="pw-error-retry-btn" type="button" class="pw-link-btn pw-error-link hidden">Retry</button>
           <button id="pw-error-settings-btn" type="button" class="pw-link-btn pw-error-link hidden">Open Settings</button>
         </div>
       </div>

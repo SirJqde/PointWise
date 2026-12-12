@@ -34,16 +34,7 @@ export function createStorage(chromeApi = globalThis.chrome) {
     },
     async loadSettings() {
       const saved = await readArea("local", SETTINGS_KEY);
-      if (!saved || (saved.provider === "gemini" && !saved.geminiApiKey)) {
-        return {
-          provider: "groq",
-          modelName: "llama-3.3-70b-versatile",
-          groqApiKey: saved?.groqApiKey || "",
-          geminiApiKey: saved?.geminiApiKey || "",
-          slmEndpoint: saved?.slmEndpoint || ""
-        };
-      }
-      return saved;
+      return saved || { provider: "auto", modelName: "" };
     },
     async saveSettings(settings) {
       await writeArea("local", SETTINGS_KEY, settings);

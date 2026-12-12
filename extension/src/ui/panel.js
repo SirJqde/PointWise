@@ -46,8 +46,20 @@ function button(id, label, style = "pw-btn") {
 
 const resetBtn = (label) => button("pw-reset-btn", label);
 
+const PROVIDER_LABELS = {
+  "primary-processing": "Running the browser model…",
+  "primary-ready": "Primary model ready.",
+  "lm-studio-processing": "Waiting for LM Studio…",
+  "lm-studio-ready": "LM Studio connected.",
+  switching: "Using LM Studio for this request…",
+  unavailable: "Local inference unavailable. Ready to retry."
+};
+
 export function busyLabelFor(state) {
   if (!state) return "Connecting to PointWise…";
+  if (["primary-processing", "lm-studio-processing", "switching"].includes(state.providerStatus)) {
+    return PROVIDER_LABELS[state.providerStatus];
+  }
   switch (state.status) {
     case SESSION_STATES.SELECTING_SITE:
       return "Opening official portal and building plan…";
@@ -363,6 +375,16 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
   const errorBanner = byId("pw-error");
   const errorText = byId("pw-error-text");
   const errorSettingsBtn = byId("pw-error-settings-btn");
+  const retryButton = byId("pw-error-retry-btn");
+  const lmNumberFields = [
+    ["lmStudioMaxTokens", byId("pw-lm-output-tokens"), 512, 1],
+    ["lmStudioContextTokens", byId("pw-lm-context-tokens"), 4096, 1],
+    ["lmStudioHealthTimeoutMs", byId("pw-lm-health-timeout"), 4000, 1000],
+    ["lmStudioTimeoutMs", byId("pw-lm-timeout"), 60000, 1000],
+    ["lmStudioMaxRetries", byId("pw-lm-retries"), 1, 1],
+    ["lmStudioCooldownMs", byId("pw-lm-cooldown"), 15000, 1000]
+  ];
+  const lmClearToken = byId("pw-lm-clear-token");
 
   let snapshot = null;
   let pending = false;
@@ -374,6 +396,7 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     errorBanner.classList.toggle("hidden", !text);
     const needsSettings = /api key|settings|slm/i.test(text);
     errorSettingsBtn.classList.toggle("hidden", !text || !needsSettings);
+    retryButton.classList.toggle("hidden", !text || !snapshot?.query);
   }
 
   function updateControls() {
@@ -387,6 +410,7 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     query.disabled = taskLocked;
     querySubmit.disabled = taskLocked;
     saveButton.disabled = locked;
+    retryButton.disabled = taskLocked;
     busyRow.classList.toggle(
       "hidden",
       !(pending || (snapshot?.enabled && (snapshot.busy || snapshot.status === SESSION_STATES.PLANNING)))
@@ -418,6 +442,7 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     byId("pw-footer").classList.toggle("hidden", !state.enabled);
 
     apiKeyStatus.textContent = state.settingsMeta?.hasApiKey ? "(saved)" : "(not set)";
+    byId("pw-provider-status").textContent = PROVIDER_LABELS[state.providerStatus] || "";
 
     for (const tab of tabs) {
       const selected = state.mode === tab.dataset.mode;
@@ -511,25 +536,47 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
   function defaultModelFor(providerId) {
     if (providerId === "groq") return "llama-3.3-70b-versatile";
     if (providerId === "gemini") return "gemini-3.8-flash";
-    return "local-slm";
+    return providerId === "slm-local" ? "local-slm" : "";
   }
+
+  const usesLmStudio = () => provider.value === "auto" || provider.value === "lm-studio";
 
   function displayProviderFields() {
     const isRemote = provider.value === "groq" || provider.value === "gemini";
-    byId("pw-apikey-wrap").classList.toggle("hidden", !isRemote);
+    const isLmStudio = usesLmStudio();
+    byId("pw-apikey-wrap").classList.toggle("hidden", !isRemote && !isLmStudio);
     byId("pw-endpoint-wrap").classList.toggle("hidden", isRemote);
-    byId("pw-apikey-label").textContent = provider.value === "groq" ? "Groq API key" : "Gemini API key";
+    byId("pw-lm-options").classList.toggle("hidden", !isLmStudio);
+    byId("pw-apikey-label").textContent = isLmStudio ? "LM Studio API token (optional)" :
+      provider.value === "groq" ? "Groq API key" : "Gemini API key";
+    byId("pw-endpoint-label").textContent = isLmStudio ? "LM Studio base URL" : "Local model endpoint";
+    byId("pw-model-label").textContent = isLmStudio ? "Gemma model identifier" : "Model name";
+    model.placeholder = isLmStudio ? "Discover Gemma 4 E4B automatically" : "";
+    endpoint.placeholder = isLmStudio ? "Loopback address and server port" : "Optional local runtime URL";
+  }
+
+  function fillProviderSettings() {
+    const settings = snapshot.settingsMeta;
+    const selected = settings.provider === provider.value;
+    model.value = usesLmStudio() ? settings.lmStudioModelId || "" :
+      (selected && settings.modelName) || (provider.value === "slm-local" && settings.primaryModelName) ||
+      defaultModelFor(provider.value);
+    endpoint.value = usesLmStudio() ? settings.lmStudioBaseUrl || "" : settings.slmEndpoint || "";
+    for (const [key, field, fallback, scale] of lmNumberFields) {
+      field.value = (settings[key] ?? fallback) / scale;
+      field.disabled = !usesLmStudio();
+    }
+    lmClearToken.checked = false;
+    apiKey.value = "";
+    apiKeyStatus.textContent = selected && settings.hasApiKey ? "(saved)" : "(not shown)";
+    displayProviderFields();
   }
 
   function openSettings() {
     if (!snapshot) return;
     const settings = snapshot.settingsMeta;
-    provider.value = settings.provider || "groq";
-    model.value = settings.modelName || defaultModelFor(provider.value);
-    endpoint.value = settings.slmEndpoint || "";
-    apiKey.value = "";
-    apiKeyStatus.textContent = settings.hasApiKey ? "(saved)" : "(not set)";
-    displayProviderFields();
+    provider.value = settings.provider || "auto";
+    fillProviderSettings();
     drawer.classList.remove("hidden");
     doc.body.dataset.settingsOpen = "true";
     settingsButton.setAttribute("aria-expanded", "true");
@@ -550,25 +597,26 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
   errorSettingsBtn.addEventListener("click", () => {
     if (drawer.classList.contains("hidden")) openSettings();
   });
+  retryButton.addEventListener("click", () => {
+    if (!snapshot?.query) return;
+    const hasActivePlan = snapshot.plan && [SESSION_STATES.GUIDING, SESSION_STATES.OFF_TRACK_ON_SITE, SESSION_STATES.AWAY_FROM_SITE].includes(snapshot.status);
+    command(() => hasActivePlan ? bridge.returnToTask() : bridge.submitQuery(snapshot.query));
+  });
 
   doc.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !drawer.classList.contains("hidden")) closeSettings();
   });
 
   provider.addEventListener("change", () => {
-    displayProviderFields();
-    if (!snapshot) return;
-    model.value =
-      provider.value === snapshot.settingsMeta.provider
-        ? snapshot.settingsMeta.modelName
-        : defaultModelFor(provider.value);
+    if (snapshot) fillProviderSettings();
   });
 
   settingsForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const cleanModel = model.value.trim() || defaultModelFor(provider.value);
     model.value = cleanModel;
-    const payload = { provider: provider.value, modelName: cleanModel };
+    const payload = { provider: provider.value };
+    if (!usesLmStudio()) payload.modelName = cleanModel;
     if (payload.provider === "groq" && apiKey.value.trim()) {
       payload.groqApiKey = apiKey.value.trim();
     }
@@ -577,6 +625,15 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     }
     if (payload.provider === "slm-local") {
       payload.slmEndpoint = endpoint.value.trim();
+      payload.primaryModelName = cleanModel;
+    }
+    if (usesLmStudio()) {
+      payload.lmStudioBaseUrl = endpoint.value.trim();
+      payload.lmStudioModelId = cleanModel;
+      for (const [key, field, fallback, scale] of lmNumberFields) {
+        payload[key] = field.value === "" ? fallback : Math.round(Number(field.value) * scale);
+      }
+      if (lmClearToken.checked || apiKey.value.trim()) payload.lmStudioApiKey = lmClearToken.checked ? "" : apiKey.value.trim();
     }
     if (await command(() => bridge.updateSettings(payload))) {
       closeSettings();

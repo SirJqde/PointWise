@@ -198,6 +198,74 @@ test("full Search Website flow: clarify -> select site -> open tab -> confirm ->
   assert.equal(snap.plan, null);
 });
 
+test("rapid duplicate objectives reuse the active operation and a late result cannot overwrite a new objective", async () => {
+  let releaseFirst;
+  let startedFirst;
+  const firstStarted = new Promise((resolve) => { startedFirst = resolve; });
+  const queries = [];
+  const { manager } = createTestHarness({
+    modelOverrides: {
+      async assessQuery({ query }) {
+        queries.push(query);
+        if (query === "initial request") {
+          startedFirst();
+          await new Promise((resolve) => { releaseFirst = resolve; });
+          throw new Error("Old inference failed after the objective changed");
+        }
+        return { sufficient: false, clarifiedContext: {}, questions: [{ id: "location", prompt: "Which state?" }] };
+      }
+    }
+  });
+  const first = manager.submitQuery("initial request");
+  await firstStarted;
+  assert.equal((await manager.submitQuery("initial request")).busy, true);
+  await manager.submitQuery("new request");
+  releaseFirst();
+  const result = await first;
+  assert.deepEqual(queries, ["initial request", "new request"]);
+  assert.equal(result.query, "new request");
+  assert.equal(result.status, SESSION_STATES.CLARIFYING);
+  assert.equal(result.error, null);
+});
+
+test("switching tabs while inference runs invalidates its target and restores guidance on return", async () => {
+  let release;
+  let started;
+  const ready = new Promise((resolve) => { started = resolve; });
+  let requests = 0;
+  const { manager, highlights } = createTestHarness({
+    initialTab: { id: 77, url: "https://sevasindhuservices.karnataka.gov.in/home", title: "Seva Sindhu" },
+    modelOverrides: {
+      async decideNextAction() {
+        if (++requests === 1) {
+          started();
+          await new Promise((resolve) => { release = resolve; });
+        }
+        return { status: "guide", targetId: "pw-1", actionType: "click", instruction: "Open the pass page." };
+      }
+    }
+  });
+  await manager.setMode(UI_MODES.CURRENT_SITE);
+  await manager.submitQuery("find the Bengaluru transport service");
+  const pending = manager.confirmPlan();
+  await ready;
+  await manager.handleTabActivated(88, "https://example.org");
+  release();
+  assert.equal((await pending).status, SESSION_STATES.AWAY_FROM_SITE);
+  assert.equal(highlights.some(({ targetId }) => targetId), false);
+  await manager.handleTabActivated(77, "https://sevasindhuservices.karnataka.gov.in/home");
+  assert.equal((await manager.getSnapshot()).currentGuide.targetId, "pw-1");
+});
+
+test("an interrupted worker session restores an actionable retry state", async () => {
+  const { manager } = createTestHarness();
+  await manager.storage.saveSession({ status: SESSION_STATES.GUIDING, query: "renew pass", busy: true });
+  const restored = await manager.getSnapshot();
+  assert.equal(restored.busy, false);
+  assert.equal(restored.query, "renew pass");
+  assert.match(restored.error, /interrupted.*Retry/);
+});
+
 test("wrong click triggers OFF_TRACK_ON_SITE recovery highlight and resumes on return", async () => {
   const { manager, highlights, setDomScenario } = createTestHarness({
     initialTab: { id: 77, url: "https://sevasindhuservices.karnataka.gov.in/home", title: "Seva Sindhu" }

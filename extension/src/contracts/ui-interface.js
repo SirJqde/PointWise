@@ -1,4 +1,5 @@
 import { SESSION_STATES, UI_MODES } from "./messages.js";
+import { LOCAL_MODES, LM_STUDIO_URL } from "../model/lm-studio-config.js";
 
 export function createDefaultUiState() {
   return {
@@ -25,22 +26,24 @@ export function createDefaultUiState() {
     history: [],
     error: null,
     settingsMeta: {
-      provider: "groq",
-      modelName: "llama-3.3-70b-versatile",
+      provider: "auto",
+      modelName: "",
       hasApiKey: false,
-      slmEndpoint: ""
+      slmEndpoint: "",
+      lmStudioBaseUrl: LM_STUDIO_URL,
+      lmStudioModelId: ""
     }
   };
 }
 
 export function buildUiSnapshot(session, settings, activeTabInfo) {
-  const provider = settings?.provider || "groq";
+  const provider = settings?.provider || "auto";
   const hasApiKey =
     provider === "gemini"
       ? Boolean(settings?.geminiApiKey)
       : provider === "groq"
         ? Boolean(settings?.groqApiKey || settings?.apiKey)
-        : false;
+        : LOCAL_MODES.includes(provider) && Boolean(settings?.lmStudioApiKey);
   return {
     enabled: Boolean(session.enabled),
     mode: session.mode || UI_MODES.SEARCH_SITE,
@@ -60,9 +63,18 @@ export function buildUiSnapshot(session, settings, activeTabInfo) {
     error: session.error || null,
     settingsMeta: {
       provider,
-      modelName: settings?.modelName || "llama-3.3-70b-versatile",
+      modelName: settings?.modelName || "",
       hasApiKey,
-      slmEndpoint: settings?.slmEndpoint || ""
+      slmEndpoint: settings?.slmEndpoint || "",
+      primaryModelName: settings?.primaryModelName || (provider === "slm-local" ? settings?.modelName || "" : ""),
+      lmStudioBaseUrl: settings?.lmStudioBaseUrl || LM_STUDIO_URL,
+      lmStudioModelId: settings?.lmStudioModelId || "",
+      lmStudioMaxTokens: settings?.lmStudioMaxTokens ?? 512,
+      lmStudioContextTokens: settings?.lmStudioContextTokens ?? 4096,
+      lmStudioHealthTimeoutMs: settings?.lmStudioHealthTimeoutMs ?? 4000,
+      lmStudioTimeoutMs: settings?.lmStudioTimeoutMs ?? 60000,
+      lmStudioMaxRetries: settings?.lmStudioMaxRetries ?? 1,
+      lmStudioCooldownMs: settings?.lmStudioCooldownMs ?? 15000
     }
   };
 }

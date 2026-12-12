@@ -1,0 +1,129 @@
+{
+  "train": {
+    "total": 400,
+    "tasks": {
+      "next_action": 200,
+      "action_plan": 80,
+      "assess_query": 60,
+      "rank_sites": 60
+    },
+    "scenarios": {
+      "otp": 17,
+      "check the status of my request for": 20,
+      "state-missing": 20,
+      "find the requirements for": 20,
+      "complete": 18,
+      "portal-relevance": 60,
+      "injection": 17,
+      "specified": 20,
+      "input": 9,
+      "similar-label": 6,
+      "missing": 16,
+      "payment": 18,
+      "popup": 16,
+      "state-in-context": 20,
+      "unavailable": 6,
+      "ambiguous": 5,
+      "start a request for": 20,
+      "recovery": 16,
+      "expansion-needed": 5,
+      "retrieve the acknowledgement for": 20,
+      "wrong-service": 6,
+      "open": 9,
+      "disabled": 9,
+      "select": 9,
+      "captcha": 18
+    },
+    "nextActionStatuses": {
+      "guide": 105,
+      "complete": 35,
+      "uncertain": 44,
+      "recover": 16
+    },
+    "matchedPairs": 28,
+    "unchangedRows": 344
+  },
+  "validation": {
+    "total": 50,
+    "tasks": {
+      "rank_sites": 10,
+      "assess_query": 10,
+      "action_plan": 10,
+      "next_action": 20
+    },
+    "scenarios": {
+      "portal-relevance": 10,
+      "specified": 4,
+      "start a request for": 3,
+      "state-in-context": 3,
+      "recovery": 2,
+      "state-missing": 3,
+      "popup": 2,
+      "injection": 1,
+      "find the requirements for": 2,
+      "check the status of my request for": 3,
+      "similar-label": 1,
+      "unavailable": 1,
+      "select": 1,
+      "payment": 1,
+      "input": 2,
+      "complete": 1,
+      "otp": 2,
+      "retrieve the acknowledgement for": 2,
+      "disabled": 1,
+      "captcha": 2,
+      "open": 1,
+      "expansion-needed": 1,
+      "missing": 1
+    },
+    "nextActionStatuses": {
+      "recover": 2,
+      "guide": 12,
+      "complete": 2,
+      "uncertain": 4
+    },
+    "matchedPairs": 3,
+    "unchangedRows": 44
+  },
+  "test": {
+    "total": 50,
+    "tasks": {
+      "next_action": 20,
+      "assess_query": 10,
+      "rank_sites": 10,
+      "action_plan": 10
+    },
+    "scenarios": {
+      "complete": 2,
+      "expansion-needed": 1,
+      "specified": 4,
+      "portal-relevance": 10,
+      "wrong-service": 1,
+      "start a request for": 3,
+      "retrieve the acknowledgement for": 2,
+      "find the requirements for": 2,
+      "open": 1,
+      "recovery": 2,
+      "popup": 2,
+      "select": 1,
+      "missing": 1,
+      "otp": 2,
+      "payment": 2,
+      "check the status of my request for": 3,
+      "captcha": 2,
+      "injection": 1,
+      "state-missing": 3,
+      "state-in-context": 3,
+      "ambiguous": 1,
+      "disabled": 1
+    },
+    "nextActionStatuses": {
+      "complete": 3,
+      "uncertain": 4,
+      "guide": 11,
+      "recover": 2
+    },
+    "matchedPairs": 3,
+    "unchangedRows": 44
+  }
+}

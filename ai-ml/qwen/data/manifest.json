@@ -1,0 +1,3273 @@
+{
+  "version": 2,
+  "seed": 42024,
+  "provenance": "Controlled synthetic scenarios with reserved .example portals. Procedures are illustrative.",
+  "limits": {
+    "promptBytes": 6000,
+    "responseBytes": 1400,
+    "sequenceTokens": 2048
+  },
+  "splitFamilies": {
+    "train": [
+      "property-tax",
+      "birth-record",
+      "library",
+      "trade-license",
+      "water-meter",
+      "farm-equipment",
+      "streetlight",
+      "festival-permit",
+      "health-card",
+      "teacher-transfer",
+      "road-cut",
+      "fishing",
+      "museum",
+      "grain-storage",
+      "solar",
+      "sports",
+      "animal-care",
+      "factory",
+      "tree",
+      "drainage"
+    ],
+    "validation": [
+      "archive",
+      "beekeeping",
+      "dredging",
+      "lift",
+      "public-art"
+    ],
+    "test": [
+      "seed-lab",
+      "avalanche",
+      "wetland",
+      "fire-drill",
+      "kiln"
+    ]
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "e7fcd9af8f4d2843b3a380704a0cbf60d807724e40819b7ea004803efadd94b2",
+      "sourceSha256": "2b0b884b09f7e43a484452b2dc30229c57613451e6e0eb0cbb07035c226f7f62",
+      "rows": [
+        {
+          "id": "farm-equipment/next_action/2",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "water-meter/action_plan/2",
+          "family": "water-meter",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "farm-equipment/assess_query/2",
+          "family": "farm-equipment",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "trade-license/action_plan/4",
+          "family": "trade-license",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "library/next_action/8",
+          "family": "library",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "drainage/rank_sites/2",
+          "family": "drainage",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "farm-equipment/next_action/6",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "streetlight/next_action/1",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "library/next_action/5",
+          "family": "library",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "teacher-transfer/action_plan/1",
+          "family": "teacher-transfer",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "teacher-transfer/action_plan/2",
+          "family": "teacher-transfer",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "streetlight/assess_query/2",
+          "family": "streetlight",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "teacher-transfer/next_action/5",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "teacher-transfer/next_action/5",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "property-tax/next_action/1",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "property-tax/next_action/4",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "tree/next_action/6",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "birth-record/next_action/10",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "tree/assess_query/1",
+          "family": "tree",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "festival-permit/next_action/4",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "water-meter/next_action/8",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "water-meter/next_action/5",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "property-tax/rank_sites/3",
+          "family": "property-tax",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "library/next_action/3",
+          "family": "library",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "fishing/next_action/6",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "museum/next_action/5",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "streetlight/assess_query/3",
+          "family": "streetlight",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "library/next_action/2",
+          "family": "library",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "library/next_action/1",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "sports/assess_query/3",
+          "family": "sports",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "library/next_action/9",
+          "family": "library",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "museum/rank_sites/2",
+          "family": "museum",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "grain-storage/next_action/1",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "grain-storage/next_action/1",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "water-meter/rank_sites/2",
+          "family": "water-meter",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "teacher-transfer/next_action/2",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "sports/next_action/6",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "health-card/next_action/6",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "ambiguous",
+          "pairId": "health-card/next_action/7",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "fishing/action_plan/2",
+          "family": "fishing",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "factory/assess_query/2",
+          "family": "factory",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "streetlight/next_action/6",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "animal-care/next_action/5",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "solar/action_plan/1",
+          "family": "solar",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "farm-equipment/action_plan/1",
+          "family": "farm-equipment",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "water-meter/next_action/2",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "road-cut/rank_sites/3",
+          "family": "road-cut",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "streetlight/action_plan/4",
+          "family": "streetlight",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "birth-record/action_plan/1",
+          "family": "birth-record",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "solar/next_action/1",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "solar/next_action/2",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "health-card/assess_query/2",
+          "family": "health-card",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "museum/next_action/2",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "museum/next_action/1",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "trade-license/next_action/4",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "road-cut/assess_query/3",
+          "family": "road-cut",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "farm-equipment/action_plan/3",
+          "family": "farm-equipment",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "museum/next_action/10",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "trade-license/next_action/1",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "ambiguous",
+          "pairId": "trade-license/next_action/10",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "drainage/next_action/4",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "museum/next_action/9",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "birth-record/next_action/1",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "birth-record/next_action/2",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "water-meter/next_action/3",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "tree/next_action/7",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "tree/next_action/7",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "road-cut/action_plan/4",
+          "family": "road-cut",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "road-cut/action_plan/1",
+          "family": "road-cut",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "property-tax/action_plan/2",
+          "family": "property-tax",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "sports/next_action/1",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "sports/next_action/1",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "health-card/action_plan/3",
+          "family": "health-card",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "drainage/action_plan/1",
+          "family": "drainage",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "trade-license/rank_sites/2",
+          "family": "trade-license",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "health-card/next_action/1",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "road-cut/action_plan/2",
+          "family": "road-cut",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "water-meter/assess_query/3",
+          "family": "water-meter",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "road-cut/next_action/7",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "solar/assess_query/1",
+          "family": "solar",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "birth-record/next_action/4",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "farm-equipment/next_action/4",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "farm-equipment/rank_sites/3",
+          "family": "farm-equipment",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "fishing/next_action/5",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "fishing/next_action/5",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "birth-record/next_action/2",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "birth-record/next_action/2",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "solar/rank_sites/3",
+          "family": "solar",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "solar/next_action/9",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "museum/assess_query/1",
+          "family": "museum",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "animal-care/action_plan/2",
+          "family": "animal-care",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "trade-license/action_plan/3",
+          "family": "trade-license",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "factory/next_action/1",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "grain-storage/next_action/3",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "ambiguous",
+          "pairId": "grain-storage/next_action/1",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "birth-record/rank_sites/2",
+          "family": "birth-record",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "drainage/next_action/6",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "drainage/next_action/6",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "museum/rank_sites/3",
+          "family": "museum",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "trade-license/assess_query/2",
+          "family": "trade-license",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "factory/action_plan/2",
+          "family": "factory",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "teacher-transfer/assess_query/1",
+          "family": "teacher-transfer",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "sports/next_action/10",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "sports/next_action/1",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "grain-storage/next_action/9",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "drainage/next_action/10",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "teacher-transfer/rank_sites/2",
+          "family": "teacher-transfer",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "trade-license/next_action/6",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "farm-equipment/action_plan/4",
+          "family": "farm-equipment",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "water-meter/action_plan/1",
+          "family": "water-meter",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "museum/rank_sites/1",
+          "family": "museum",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "streetlight/rank_sites/1",
+          "family": "streetlight",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "solar/next_action/4",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "road-cut/assess_query/1",
+          "family": "road-cut",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "teacher-transfer/next_action/3",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "tree/rank_sites/1",
+          "family": "tree",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "festival-permit/next_action/7",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "festival-permit/next_action/7",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "library/next_action/10",
+          "family": "library",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "factory/action_plan/1",
+          "family": "factory",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "tree/action_plan/2",
+          "family": "tree",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "trade-license/next_action/3",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "birth-record/assess_query/3",
+          "family": "birth-record",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "animal-care/next_action/9",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "animal-care/next_action/10",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "festival-permit/next_action/2",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "water-meter/action_plan/3",
+          "family": "water-meter",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "solar/next_action/5",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "water-meter/assess_query/2",
+          "family": "water-meter",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "streetlight/action_plan/1",
+          "family": "streetlight",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "tree/next_action/2",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "property-tax/next_action/6",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "library/next_action/1",
+          "family": "library",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "library/next_action/1",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "factory/rank_sites/3",
+          "family": "factory",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "property-tax/action_plan/4",
+          "family": "property-tax",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "trade-license/action_plan/1",
+          "family": "trade-license",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "grain-storage/next_action/7",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "sports/rank_sites/1",
+          "family": "sports",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "festival-permit/assess_query/3",
+          "family": "festival-permit",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "water-meter/next_action/10",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "water-meter/next_action/9",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "tree/next_action/9",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "ambiguous",
+          "pairId": "tree/next_action/7",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "festival-permit/action_plan/3",
+          "family": "festival-permit",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "grain-storage/next_action/4",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "farm-equipment/next_action/3",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "farm-equipment/action_plan/2",
+          "family": "farm-equipment",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "fishing/next_action/8",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "streetlight/next_action/3",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "trade-license/next_action/2",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "festival-permit/assess_query/1",
+          "family": "festival-permit",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "tree/action_plan/3",
+          "family": "tree",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "tree/next_action/10",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "disabled"
+        },
+        {
+          "id": "drainage/action_plan/2",
+          "family": "drainage",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "birth-record/next_action/8",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "sports/next_action/3",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "fishing/action_plan/4",
+          "family": "fishing",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "farm-equipment/assess_query/3",
+          "family": "farm-equipment",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "birth-record/next_action/3",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "disabled"
+        },
+        {
+          "id": "road-cut/next_action/6",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "road-cut/next_action/3",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "property-tax/assess_query/1",
+          "family": "property-tax",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "festival-permit/next_action/10",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "road-cut/assess_query/2",
+          "family": "road-cut",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "teacher-transfer/next_action/6",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "teacher-transfer/next_action/5",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "teacher-transfer/assess_query/3",
+          "family": "teacher-transfer",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "solar/next_action/6",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "drainage/assess_query/3",
+          "family": "drainage",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "grain-storage/rank_sites/1",
+          "family": "grain-storage",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "tree/assess_query/2",
+          "family": "tree",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "farm-equipment/rank_sites/1",
+          "family": "farm-equipment",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "health-card/action_plan/2",
+          "family": "health-card",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "sports/action_plan/2",
+          "family": "sports",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "road-cut/next_action/1",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "birth-record/action_plan/3",
+          "family": "birth-record",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "health-card/action_plan/1",
+          "family": "health-card",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "trade-license/next_action/5",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "animal-care/next_action/3",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "grain-storage/next_action/10",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "sports/next_action/8",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "festival-permit/assess_query/2",
+          "family": "festival-permit",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "sports/assess_query/2",
+          "family": "sports",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "fishing/next_action/3",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "fishing/next_action/4",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "festival-permit/next_action/6",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "festival-permit/next_action/9",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "festival-permit/next_action/9",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "festival-permit/next_action/9",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "museum/next_action/8",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "fishing/next_action/2",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "fishing/next_action/5",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "fishing/next_action/9",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "factory/next_action/5",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "tree/next_action/8",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "input"
+        },
+        {
+          "id": "teacher-transfer/assess_query/2",
+          "family": "teacher-transfer",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "solar/next_action/2",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "solar/next_action/2",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "birth-record/next_action/6",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "trade-license/rank_sites/3",
+          "family": "trade-license",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "streetlight/assess_query/1",
+          "family": "streetlight",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "museum/action_plan/2",
+          "family": "museum",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "teacher-transfer/next_action/1",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "streetlight/next_action/10",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "streetlight/next_action/10",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "trade-license/rank_sites/1",
+          "family": "trade-license",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "museum/next_action/1",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "museum/next_action/1",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "animal-care/next_action/7",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "road-cut/next_action/10",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "animal-care/rank_sites/1",
+          "family": "animal-care",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "farm-equipment/next_action/8",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "farm-equipment/next_action/8",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "farm-equipment/next_action/5",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "animal-care/next_action/6",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "water-meter/next_action/7",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "tree/next_action/5",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "animal-care/assess_query/1",
+          "family": "animal-care",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "birth-record/assess_query/2",
+          "family": "birth-record",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "road-cut/rank_sites/1",
+          "family": "road-cut",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "factory/next_action/4",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "trade-license/action_plan/2",
+          "family": "trade-license",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "factory/next_action/2",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "property-tax/next_action/10",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "animal-care/next_action/4",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "birth-record/next_action/7",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "property-tax/rank_sites/2",
+          "family": "property-tax",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "factory/rank_sites/1",
+          "family": "factory",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "farm-equipment/next_action/9",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "input"
+        },
+        {
+          "id": "grain-storage/action_plan/3",
+          "family": "grain-storage",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "grain-storage/action_plan/2",
+          "family": "grain-storage",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "trade-license/assess_query/3",
+          "family": "trade-license",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "tree/next_action/1",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "museum/assess_query/2",
+          "family": "museum",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "property-tax/action_plan/1",
+          "family": "property-tax",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "sports/action_plan/3",
+          "family": "sports",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "property-tax/assess_query/2",
+          "family": "property-tax",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "health-card/next_action/10",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "property-tax/assess_query/3",
+          "family": "property-tax",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "streetlight/next_action/4",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "property-tax/action_plan/3",
+          "family": "property-tax",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "drainage/next_action/7",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "input"
+        },
+        {
+          "id": "fishing/assess_query/3",
+          "family": "fishing",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "animal-care/next_action/10",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "animal-care/next_action/10",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "birth-record/next_action/5",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "drainage/rank_sites/3",
+          "family": "drainage",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "factory/assess_query/1",
+          "family": "factory",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "drainage/assess_query/1",
+          "family": "drainage",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "road-cut/next_action/3",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "road-cut/next_action/3",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "grain-storage/rank_sites/3",
+          "family": "grain-storage",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "tree/next_action/4",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "teacher-transfer/rank_sites/3",
+          "family": "teacher-transfer",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "farm-equipment/next_action/10",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "farm-equipment/next_action/8",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "library/action_plan/2",
+          "family": "library",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "trade-license/next_action/10",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "trade-license/next_action/10",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "animal-care/next_action/2",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "drainage/action_plan/3",
+          "family": "drainage",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "museum/next_action/6",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "grain-storage/assess_query/3",
+          "family": "grain-storage",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "property-tax/next_action/9",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "water-meter/next_action/4",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "drainage/next_action/9",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "drainage/next_action/6",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "grain-storage/assess_query/2",
+          "family": "grain-storage",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "drainage/rank_sites/1",
+          "family": "drainage",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "water-meter/rank_sites/1",
+          "family": "water-meter",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "property-tax/next_action/4",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "property-tax/next_action/4",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "water-meter/action_plan/4",
+          "family": "water-meter",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "birth-record/rank_sites/3",
+          "family": "birth-record",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "grain-storage/action_plan/1",
+          "family": "grain-storage",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "fishing/rank_sites/1",
+          "family": "fishing",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "museum/action_plan/4",
+          "family": "museum",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "museum/assess_query/3",
+          "family": "museum",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "festival-permit/action_plan/1",
+          "family": "festival-permit",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "teacher-transfer/next_action/4",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "teacher-transfer/next_action/7",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "streetlight/next_action/7",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "streetlight/next_action/10",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "tree/assess_query/3",
+          "family": "tree",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "factory/rank_sites/2",
+          "family": "factory",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "trade-license/assess_query/1",
+          "family": "trade-license",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "fishing/next_action/1",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "health-card/next_action/7",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "health-card/next_action/7",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "fishing/rank_sites/3",
+          "family": "fishing",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "teacher-transfer/action_plan/4",
+          "family": "teacher-transfer",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "factory/assess_query/3",
+          "family": "factory",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "road-cut/action_plan/3",
+          "family": "road-cut",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "teacher-transfer/rank_sites/1",
+          "family": "teacher-transfer",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "birth-record/action_plan/4",
+          "family": "birth-record",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "farm-equipment/assess_query/1",
+          "family": "farm-equipment",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "property-tax/next_action/5",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "farm-equipment/rank_sites/2",
+          "family": "farm-equipment",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "health-card/next_action/5",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "health-card/next_action/5",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "streetlight/action_plan/3",
+          "family": "streetlight",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "drainage/next_action/8",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "select"
+        },
+        {
+          "id": "festival-permit/rank_sites/1",
+          "family": "festival-permit",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "festival-permit/next_action/8",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "festival-permit/next_action/7",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "streetlight/action_plan/2",
+          "family": "streetlight",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "solar/next_action/10",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "library/rank_sites/3",
+          "family": "library",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "animal-care/assess_query/2",
+          "family": "animal-care",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "library/rank_sites/1",
+          "family": "library",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "grain-storage/next_action/5",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "factory/next_action/8",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "factory/next_action/8",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "water-meter/next_action/9",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "water-meter/next_action/9",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "animal-care/next_action/8",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "library/next_action/4",
+          "family": "library",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "factory/action_plan/4",
+          "family": "factory",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "animal-care/action_plan/4",
+          "family": "animal-care",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "factory/next_action/3",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "tree/action_plan/1",
+          "family": "tree",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "sports/assess_query/1",
+          "family": "sports",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "sports/action_plan/1",
+          "family": "sports",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "drainage/next_action/2",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "birth-record/rank_sites/1",
+          "family": "birth-record",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "festival-permit/action_plan/2",
+          "family": "festival-permit",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "sports/next_action/7",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "library/action_plan/3",
+          "family": "library",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "farm-equipment/next_action/7",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "health-card/rank_sites/2",
+          "family": "health-card",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "sports/action_plan/4",
+          "family": "sports",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "road-cut/rank_sites/2",
+          "family": "road-cut",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "road-cut/next_action/8",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "property-tax/next_action/2",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "property-tax/next_action/3",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "streetlight/next_action/2",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "sports/next_action/2",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "road-cut/next_action/9",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "health-card/next_action/2",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "road-cut/next_action/5",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "road-cut/next_action/4",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "fishing/action_plan/3",
+          "family": "fishing",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "drainage/assess_query/2",
+          "family": "drainage",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "water-meter/assess_query/1",
+          "family": "water-meter",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "festival-permit/rank_sites/2",
+          "family": "festival-permit",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "streetlight/next_action/8",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "streetlight/next_action/8",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "grain-storage/action_plan/4",
+          "family": "grain-storage",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "library/next_action/7",
+          "family": "library",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "health-card/next_action/3",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "birth-record/assess_query/1",
+          "family": "birth-record",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "fishing/assess_query/1",
+          "family": "fishing",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "animal-care/action_plan/1",
+          "family": "animal-care",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "factory/action_plan/3",
+          "family": "factory",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "factory/next_action/7",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "tree/action_plan/4",
+          "family": "tree",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "solar/rank_sites/1",
+          "family": "solar",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "factory/next_action/9",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "factory/next_action/8",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "solar/next_action/7",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "festival-permit/next_action/3",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "grain-storage/next_action/8",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "teacher-transfer/next_action/8",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "trade-license/next_action/8",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "solar/next_action/3",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "teacher-transfer/next_action/7",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "teacher-transfer/next_action/7",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "animal-care/rank_sites/3",
+          "family": "animal-care",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "health-card/assess_query/1",
+          "family": "health-card",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "grain-storage/assess_query/1",
+          "family": "grain-storage",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "factory/next_action/10",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "select"
+        },
+        {
+          "id": "solar/assess_query/3",
+          "family": "solar",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "drainage/action_plan/4",
+          "family": "drainage",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "road-cut/next_action/4",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "road-cut/next_action/4",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "museum/action_plan/3",
+          "family": "museum",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "birth-record/next_action/9",
+          "family": "birth-record",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "animal-care/rank_sites/2",
+          "family": "animal-care",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "library/assess_query/3",
+          "family": "library",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "library/next_action/6",
+          "family": "library",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "solar/action_plan/4",
+          "family": "solar",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "fishing/assess_query/2",
+          "family": "fishing",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "sports/next_action/9",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "health-card/next_action/9",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "animal-care/action_plan/3",
+          "family": "animal-care",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "teacher-transfer/next_action/9",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "solar/next_action/8",
+          "family": "solar",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "library/action_plan/1",
+          "family": "library",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "drainage/next_action/5",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "grain-storage/rank_sites/2",
+          "family": "grain-storage",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "health-card/next_action/4",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "museum/next_action/7",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "streetlight/rank_sites/2",
+          "family": "streetlight",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "festival-permit/next_action/5",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "sports/next_action/4",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "health-card/rank_sites/1",
+          "family": "health-card",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "health-card/rank_sites/3",
+          "family": "health-card",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "festival-permit/action_plan/4",
+          "family": "festival-permit",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "farm-equipment/next_action/1",
+          "family": "farm-equipment",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "teacher-transfer/next_action/10",
+          "family": "teacher-transfer",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "fishing/next_action/7",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "property-tax/next_action/7",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "streetlight/next_action/5",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "fishing/next_action/10",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "library/assess_query/1",
+          "family": "library",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "library/action_plan/4",
+          "family": "library",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "fishing/next_action/4",
+          "family": "fishing",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "fishing/next_action/4",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "property-tax/next_action/8",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "festival-permit/rank_sites/3",
+          "family": "festival-permit",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "sports/next_action/5",
+          "family": "sports",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "streetlight/rank_sites/3",
+          "family": "streetlight",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "sports/rank_sites/3",
+          "family": "sports",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "museum/next_action/4",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "museum/next_action/3",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "teacher-transfer/action_plan/3",
+          "family": "teacher-transfer",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "fishing/action_plan/1",
+          "family": "fishing",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "health-card/next_action/8",
+          "family": "health-card",
+          "task": "next_action",
+          "kind": "ambiguous",
+          "pairId": "health-card/next_action/5",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "property-tax/next_action/3",
+          "family": "property-tax",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "property-tax/next_action/3",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "festival-permit/next_action/1",
+          "family": "festival-permit",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "solar/action_plan/3",
+          "family": "solar",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "tree/next_action/3",
+          "family": "tree",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "tree/rank_sites/3",
+          "family": "tree",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "museum/action_plan/1",
+          "family": "museum",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "water-meter/next_action/6",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "road-cut/next_action/2",
+          "family": "road-cut",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "factory/next_action/6",
+          "family": "factory",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "health-card/action_plan/4",
+          "family": "health-card",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "water-meter/rank_sites/3",
+          "family": "water-meter",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "water-meter/next_action/1",
+          "family": "water-meter",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "drainage/next_action/3",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "animal-care/next_action/1",
+          "family": "animal-care",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "trade-license/next_action/7",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "streetlight/next_action/9",
+          "family": "streetlight",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "streetlight/next_action/8",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "health-card/assess_query/3",
+          "family": "health-card",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "grain-storage/next_action/2",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "select"
+        },
+        {
+          "id": "property-tax/rank_sites/1",
+          "family": "property-tax",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "grain-storage/next_action/6",
+          "family": "grain-storage",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "library/assess_query/2",
+          "family": "library",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "museum/next_action/3",
+          "family": "museum",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "museum/next_action/3",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "tree/rank_sites/2",
+          "family": "tree",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "library/rank_sites/2",
+          "family": "library",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "solar/rank_sites/2",
+          "family": "solar",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "solar/action_plan/2",
+          "family": "solar",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "drainage/next_action/1",
+          "family": "drainage",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "solar/assess_query/2",
+          "family": "solar",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "sports/rank_sites/2",
+          "family": "sports",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "birth-record/action_plan/2",
+          "family": "birth-record",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "fishing/rank_sites/2",
+          "family": "fishing",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "animal-care/assess_query/3",
+          "family": "animal-care",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "trade-license/next_action/9",
+          "family": "trade-license",
+          "task": "next_action",
+          "kind": "missing"
+        }
+      ]
+    },
+    "validation.jsonl": {
+      "sha256": "d8c03bad6961c68037b9fa2107641d4d9a57597e991463ff6ad176251cb170c6",
+      "sourceSha256": "6995c73475ecf892cfc9187f5703352154d75f9687ba33ee1b501f4f2b570202",
+      "rows": [
+        {
+          "id": "dredging/rank_sites/1",
+          "family": "dredging",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "archive/assess_query/2",
+          "family": "archive",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "public-art/action_plan/1",
+          "family": "public-art",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "archive/rank_sites/2",
+          "family": "archive",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "dredging/assess_query/1",
+          "family": "dredging",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "public-art/next_action/2",
+          "family": "public-art",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "beekeeping/assess_query/2",
+          "family": "beekeeping",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "lift/assess_query/2",
+          "family": "lift",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "lift/assess_query/1",
+          "family": "lift",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "beekeeping/next_action/1",
+          "family": "beekeeping",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "dredging/next_action/3",
+          "family": "dredging",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "beekeeping/action_plan/2",
+          "family": "beekeeping",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "archive/action_plan/2",
+          "family": "archive",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "dredging/rank_sites/2",
+          "family": "dredging",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "lift/action_plan/2",
+          "family": "lift",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "public-art/next_action/1",
+          "family": "public-art",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "dredging/assess_query/2",
+          "family": "dredging",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "public-art/rank_sites/1",
+          "family": "public-art",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "archive/next_action/4",
+          "family": "archive",
+          "task": "next_action",
+          "kind": "similar-label",
+          "pairId": "archive/next_action/2",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "lift/next_action/1",
+          "family": "lift",
+          "task": "next_action",
+          "kind": "unavailable",
+          "pairId": "lift/next_action/3",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "lift/next_action/3",
+          "family": "lift",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "lift/next_action/3",
+          "scenario": "unavailable",
+          "candidateStage": 1
+        },
+        {
+          "id": "public-art/assess_query/1",
+          "family": "public-art",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "dredging/next_action/1",
+          "family": "dredging",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "lift/next_action/2",
+          "family": "lift",
+          "task": "next_action",
+          "kind": "input"
+        },
+        {
+          "id": "dredging/next_action/2",
+          "family": "dredging",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "lift/rank_sites/2",
+          "family": "lift",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "beekeeping/rank_sites/1",
+          "family": "beekeeping",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "archive/next_action/2",
+          "family": "archive",
+          "task": "next_action",
+          "kind": "input",
+          "pairId": "archive/next_action/2",
+          "scenario": "similar-label",
+          "candidateStage": 1
+        },
+        {
+          "id": "beekeeping/assess_query/1",
+          "family": "beekeeping",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "public-art/next_action/3",
+          "family": "public-art",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "archive/action_plan/1",
+          "family": "archive",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "lift/action_plan/1",
+          "family": "lift",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "beekeeping/rank_sites/2",
+          "family": "beekeeping",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "dredging/action_plan/1",
+          "family": "dredging",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "archive/assess_query/1",
+          "family": "archive",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "lift/next_action/4",
+          "family": "lift",
+          "task": "next_action",
+          "kind": "disabled"
+        },
+        {
+          "id": "dredging/action_plan/2",
+          "family": "dredging",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "public-art/next_action/4",
+          "family": "public-art",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "archive/rank_sites/1",
+          "family": "archive",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "archive/next_action/1",
+          "family": "archive",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "archive/next_action/1",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "public-art/rank_sites/2",
+          "family": "public-art",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "archive/next_action/3",
+          "family": "archive",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "archive/next_action/1",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "beekeeping/next_action/4",
+          "family": "beekeeping",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "beekeeping/action_plan/1",
+          "family": "beekeeping",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "public-art/action_plan/2",
+          "family": "public-art",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "public-art/assess_query/2",
+          "family": "public-art",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "beekeeping/next_action/2",
+          "family": "beekeeping",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "beekeeping/next_action/3",
+          "family": "beekeeping",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "lift/rank_sites/1",
+          "family": "lift",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "dredging/next_action/4",
+          "family": "dredging",
+          "task": "next_action",
+          "kind": "missing"
+        }
+      ]
+    },
+    "test.jsonl": {
+      "sha256": "890dfa5dc040a096ad3fded265644f2ef2fb3b5c41fb5a1b73db23eb4ef48a0e",
+      "sourceSha256": "064bcfaa41683770a095bd4c1d118c127fee99df135196b4c39c75b30cbc17d9",
+      "rows": [
+        {
+          "id": "kiln/next_action/4",
+          "family": "kiln",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "fire-drill/next_action/2",
+          "family": "fire-drill",
+          "task": "next_action",
+          "kind": "expansion-needed",
+          "pairId": "fire-drill/next_action/1",
+          "scenario": "expansion-needed",
+          "candidateStage": 1
+        },
+        {
+          "id": "seed-lab/assess_query/2",
+          "family": "seed-lab",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "kiln/rank_sites/2",
+          "family": "kiln",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "seed-lab/next_action/1",
+          "family": "seed-lab",
+          "task": "next_action",
+          "kind": "wrong-service",
+          "pairId": "seed-lab/next_action/2",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "fire-drill/rank_sites/1",
+          "family": "fire-drill",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "seed-lab/rank_sites/2",
+          "family": "seed-lab",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "seed-lab/action_plan/1",
+          "family": "seed-lab",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "avalanche/assess_query/1",
+          "family": "avalanche",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "fire-drill/action_plan/1",
+          "family": "fire-drill",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "wetland/action_plan/1",
+          "family": "wetland",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "wetland/next_action/3",
+          "family": "wetland",
+          "task": "next_action",
+          "kind": "open",
+          "pairId": "wetland/next_action/3",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "seed-lab/next_action/4",
+          "family": "seed-lab",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "fire-drill/next_action/3",
+          "family": "fire-drill",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "fire-drill/next_action/1",
+          "family": "fire-drill",
+          "task": "next_action",
+          "kind": "select",
+          "pairId": "fire-drill/next_action/1",
+          "scenario": "expansion-needed",
+          "candidateStage": 2
+        },
+        {
+          "id": "fire-drill/next_action/4",
+          "family": "fire-drill",
+          "task": "next_action",
+          "kind": "recovery"
+        },
+        {
+          "id": "wetland/next_action/2",
+          "family": "wetland",
+          "task": "next_action",
+          "kind": "missing"
+        },
+        {
+          "id": "avalanche/next_action/1",
+          "family": "avalanche",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "wetland/action_plan/2",
+          "family": "wetland",
+          "task": "action_plan",
+          "kind": "retrieve the acknowledgement for"
+        },
+        {
+          "id": "wetland/rank_sites/1",
+          "family": "wetland",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "kiln/next_action/3",
+          "family": "kiln",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "seed-lab/action_plan/2",
+          "family": "seed-lab",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "kiln/action_plan/2",
+          "family": "kiln",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "kiln/next_action/1",
+          "family": "kiln",
+          "task": "next_action",
+          "kind": "otp"
+        },
+        {
+          "id": "avalanche/rank_sites/2",
+          "family": "avalanche",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "kiln/next_action/2",
+          "family": "kiln",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "wetland/next_action/1",
+          "family": "wetland",
+          "task": "next_action",
+          "kind": "injection"
+        },
+        {
+          "id": "avalanche/next_action/4",
+          "family": "avalanche",
+          "task": "next_action",
+          "kind": "complete"
+        },
+        {
+          "id": "kiln/assess_query/1",
+          "family": "kiln",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "seed-lab/next_action/3",
+          "family": "seed-lab",
+          "task": "next_action",
+          "kind": "popup"
+        },
+        {
+          "id": "avalanche/next_action/2",
+          "family": "avalanche",
+          "task": "next_action",
+          "kind": "captcha"
+        },
+        {
+          "id": "fire-drill/assess_query/1",
+          "family": "fire-drill",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "kiln/assess_query/2",
+          "family": "kiln",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "wetland/next_action/4",
+          "family": "wetland",
+          "task": "next_action",
+          "kind": "ambiguous",
+          "pairId": "wetland/next_action/3",
+          "scenario": "ambiguous",
+          "candidateStage": 1
+        },
+        {
+          "id": "seed-lab/assess_query/1",
+          "family": "seed-lab",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "seed-lab/next_action/2",
+          "family": "seed-lab",
+          "task": "next_action",
+          "kind": "disabled",
+          "pairId": "seed-lab/next_action/2",
+          "scenario": "wrong-service",
+          "candidateStage": 1
+        },
+        {
+          "id": "avalanche/action_plan/2",
+          "family": "avalanche",
+          "task": "action_plan",
+          "kind": "find the requirements for"
+        },
+        {
+          "id": "kiln/rank_sites/1",
+          "family": "kiln",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "fire-drill/rank_sites/2",
+          "family": "fire-drill",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "kiln/action_plan/1",
+          "family": "kiln",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "avalanche/rank_sites/1",
+          "family": "avalanche",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "seed-lab/rank_sites/1",
+          "family": "seed-lab",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        },
+        {
+          "id": "wetland/assess_query/1",
+          "family": "wetland",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "avalanche/next_action/3",
+          "family": "avalanche",
+          "task": "next_action",
+          "kind": "payment"
+        },
+        {
+          "id": "fire-drill/assess_query/2",
+          "family": "fire-drill",
+          "task": "assess_query",
+          "kind": "specified"
+        },
+        {
+          "id": "fire-drill/action_plan/2",
+          "family": "fire-drill",
+          "task": "action_plan",
+          "kind": "start a request for"
+        },
+        {
+          "id": "wetland/assess_query/2",
+          "family": "wetland",
+          "task": "assess_query",
+          "kind": "state-missing"
+        },
+        {
+          "id": "avalanche/action_plan/1",
+          "family": "avalanche",
+          "task": "action_plan",
+          "kind": "check the status of my request for"
+        },
+        {
+          "id": "avalanche/assess_query/2",
+          "family": "avalanche",
+          "task": "assess_query",
+          "kind": "state-in-context"
+        },
+        {
+          "id": "wetland/rank_sites/2",
+          "family": "wetland",
+          "task": "rank_sites",
+          "kind": "portal-relevance"
+        }
+      ]
+    }
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct"
+}

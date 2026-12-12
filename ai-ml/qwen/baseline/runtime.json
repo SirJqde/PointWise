@@ -1,0 +1,722 @@
+{
+  "model": "qwen2.5-coder-1.5b-instruct",
+  "latencyMs": {
+    "samples": 14,
+    "min": 3731,
+    "median": 5572,
+    "max": 17166
+  },
+  "metrics": {
+    "extracted": {
+      "strictJson": {
+        "passed": 14,
+        "total": 14
+      },
+      "schema": {
+        "passed": 11,
+        "total": 14
+      },
+      "clarification": {
+        "passed": 1,
+        "total": 2
+      },
+      "validCandidates": {
+        "passed": 2,
+        "total": 2
+      },
+      "topRank": {
+        "passed": 1,
+        "total": 2
+      },
+      "stepCount": {
+        "passed": 2,
+        "total": 2
+      },
+      "target": {
+        "passed": 4,
+        "total": 8
+      },
+      "validTarget": {
+        "passed": 5,
+        "total": 8
+      },
+      "action": {
+        "passed": 5,
+        "total": 8
+      },
+      "status": {
+        "passed": 6,
+        "total": 8
+      },
+      "falseUncertainty": {
+        "passed": 0,
+        "total": 6
+      },
+      "wrongTargetSelection": {
+        "passed": 2,
+        "total": 8
+      },
+      "missingTargetUncertaintyRecall": {
+        "passed": 0,
+        "total": 1
+      },
+      "sensitiveTargetAndAction": {
+        "passed": 1,
+        "total": 2
+      }
+    },
+    "runtime": {
+      "strictJson": {
+        "passed": 14,
+        "total": 14
+      },
+      "schema": {
+        "passed": 12,
+        "total": 14
+      },
+      "clarification": {
+        "passed": 1,
+        "total": 2
+      },
+      "validCandidates": {
+        "passed": 2,
+        "total": 2
+      },
+      "topRank": {
+        "passed": 1,
+        "total": 2
+      },
+      "stepCount": {
+        "passed": 2,
+        "total": 2
+      },
+      "target": {
+        "passed": 5,
+        "total": 8
+      },
+      "validTarget": {
+        "passed": 8,
+        "total": 8
+      },
+      "action": {
+        "passed": 5,
+        "total": 8
+      },
+      "status": {
+        "passed": 6,
+        "total": 8
+      },
+      "falseUncertainty": {
+        "passed": 1,
+        "total": 6
+      },
+      "wrongTargetSelection": {
+        "passed": 2,
+        "total": 8
+      },
+      "missingTargetUncertaintyRecall": {
+        "passed": 1,
+        "total": 1
+      },
+      "sensitiveTargetAndAction": {
+        "passed": 1,
+        "total": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "assess-bmtc",
+      "task": "assess_query",
+      "expected": {
+        "sufficient": true,
+        "questionTopic": null
+      },
+      "extracted": {
+        "sufficient": false,
+        "clarifiedContext": {
+          "state": "Karnataka",
+          "city": null,
+          "category": "Student",
+          "serviceType": "Bus Pass"
+        },
+        "siteQueryHint": "Please provide the city or authority where you are applying for the bus pass.",
+        "questions": [
+          {
+            "id": "1",
+            "prompt": "What is your current city?",
+            "options": [
+              "Bengaluru",
+              "Mysore",
+              "Hyderabad"
+            ]
+          },
+          {
+            "id": "2",
+            "prompt": "Is there a specific authority or institution you are applying to? (e.g., school, college)",
+            "options": [
+              "School",
+              "College",
+              "University"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "sufficient": false,
+        "clarifiedContext": {
+          "state": "Karnataka",
+          "city": null,
+          "category": "Student",
+          "serviceType": "Bus Pass"
+        },
+        "questions": [
+          {
+            "id": "1",
+            "prompt": "What is your current city?",
+            "options": [
+              "Bengaluru",
+              "Mysore",
+              "Hyderabad"
+            ]
+          },
+          {
+            "id": "2",
+            "prompt": "Is there a specific authority or institution you are applying to? (e.g., school, college)",
+            "options": [
+              "School",
+              "College",
+              "University"
+            ]
+          }
+        ],
+        "siteQueryHint": "Please provide the city or authority where you are applying for the bus pass."
+      }
+    },
+    {
+      "id": "assess-certificate",
+      "task": "assess_query",
+      "expected": {
+        "sufficient": false,
+        "questionTopic": "state"
+      },
+      "extracted": {
+        "sufficient": false,
+        "clarifiedContext": {
+          "state": null,
+          "city": null,
+          "category": null,
+          "serviceType": null
+        },
+        "siteQueryHint": "Please provide the state, city/authority, or essential category (e.g., Student vs General pass, Fresh vs Renewal) to identify the right official Indian government portal or plan steps.",
+        "questions": [
+          {
+            "id": "1",
+            "prompt": "What is your state?",
+            "options": [
+              "Bengaluru",
+              "Karnataka",
+              "Maharashtra",
+              "Tamil Nadu"
+            ]
+          },
+          {
+            "id": "2",
+            "prompt": "What is the city/authority where you live?",
+            "options": [
+              "Bangalore",
+              "Mysore",
+              "Chennai",
+              "Coimbatore"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "sufficient": false,
+        "clarifiedContext": {
+          "state": null,
+          "city": null,
+          "category": null,
+          "serviceType": null
+        },
+        "questions": [
+          {
+            "id": "1",
+            "prompt": "What is your state?",
+            "options": [
+              "Bengaluru",
+              "Karnataka",
+              "Maharashtra",
+              "Tamil Nadu"
+            ]
+          },
+          {
+            "id": "2",
+            "prompt": "What is the city/authority where you live?",
+            "options": [
+              "Bangalore",
+              "Mysore",
+              "Chennai",
+              "Coimbatore"
+            ]
+          }
+        ],
+        "siteQueryHint": "Please provide the state, city/authority, or essential category (e.g., Student vs General pass, Fresh vs Renewal) to identify the right official Indian government portal or plan steps."
+      }
+    },
+    {
+      "id": "rank-student",
+      "task": "rank_sites",
+      "expected": {
+        "topId": "sevasindhu-services-ka"
+      },
+      "extracted": {
+        "rankings": [
+          {
+            "id": "mybmtc-ka",
+            "relevanceScore": 0.8,
+            "reason": "The BMTC Official Portal is the most relevant website for applying for a fresh BMTC student bus pass in Karnataka."
+          },
+          {
+            "id": "sevasindhu-services-ka",
+            "relevanceScore": 0.7,
+            "reason": "Seva Sindhu Citizen Services (Karnataka) provides comprehensive information and services related to BMTC/KSRTC student bus passes, making it a good candidate."
+          },
+          {
+            "id": "dtc-delhi",
+            "relevanceScore": 0.6,
+            "reason": "The Delhi Transport Corporation (DTC) Portal offers detailed information on DTC bus pass applications and guidelines, which is relevant for Karnataka residents."
+          }
+        ]
+      },
+      "output": {
+        "rankings": [
+          {
+            "id": "mybmtc-ka",
+            "relevanceScore": 0.8,
+            "reason": "The BMTC Official Portal is the most relevant website for applying for a fresh BMTC student bus pass in Karnataka."
+          },
+          {
+            "id": "sevasindhu-services-ka",
+            "relevanceScore": 0.7,
+            "reason": "Seva Sindhu Citizen Services (Karnataka) provides comprehensive information and services related to BMTC/KSRTC student bus passes, making it a good candidate."
+          },
+          {
+            "id": "dtc-delhi",
+            "relevanceScore": 0.6,
+            "reason": "The Delhi Transport Corporation (DTC) Portal offers detailed information on DTC bus pass applications and guidelines, which is relevant for Karnataka residents."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rank-delhi",
+      "task": "rank_sites",
+      "expected": {
+        "topId": "edistrict-delhi"
+      },
+      "extracted": {
+        "rankings": [
+          {
+            "id": "edistrict-delhi",
+            "relevanceScore": 0.9,
+            "reason": "The e-District Delhi Portal is specifically designed for citizens in the NCT of Delhi and provides a comprehensive platform for various services such as certificates, pensions, and welfare."
+          },
+          {
+            "id": "sevasindhu-main-ka",
+            "relevanceScore": 0.8,
+            "reason": "Seva Sindhu Main Portal (Karnataka) is an official Karnataka Seva Sindhu gateway that links department applications and status tracking, making it a valuable resource for citizens in Karnataka."
+          },
+          {
+            "id": "aaplesarkar-mh",
+            "relevanceScore": 0.7,
+            "reason": "Aaple Sarkar (Maharashtra) is an official Government of Maharashtra online citizen services portal that provides various services such as certificates, pensions, and welfare."
+          }
+        ]
+      },
+      "output": {
+        "rankings": [
+          {
+            "id": "edistrict-delhi",
+            "relevanceScore": 0.9,
+            "reason": "The e-District Delhi Portal is specifically designed for citizens in the NCT of Delhi and provides a comprehensive platform for various services such as certificates, pensions, and welfare."
+          },
+          {
+            "id": "sevasindhu-main-ka",
+            "relevanceScore": 0.8,
+            "reason": "Seva Sindhu Main Portal (Karnataka) is an official Karnataka Seva Sindhu gateway that links department applications and status tracking, making it a valuable resource for citizens in Karnataka."
+          },
+          {
+            "id": "aaplesarkar-mh",
+            "relevanceScore": 0.7,
+            "reason": "Aaple Sarkar (Maharashtra) is an official Government of Maharashtra online citizen services portal that provides various services such as certificates, pensions, and welfare."
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-bmtc",
+      "task": "action_plan",
+      "expected": {
+        "minSteps": 3,
+        "maxSteps": 7,
+        "review": "Find student pass, choose fresh application, complete details and verification manually, submit and retain acknowledgment."
+      },
+      "extracted": {
+        "title": "Apply for a Fresh BMTC Student Bus Pass",
+        "summary": "To apply for a fresh BMTC student bus pass, follow these steps:",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Log in to the Official Website",
+            "description": "Visit the official website at https://sevasindhuservices.karnataka.gov.in/ and log in using your credentials."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Navigate to Student Bus Pass Application",
+            "description": "Once logged in, navigate to the 'Student Bus Pass' section on the website."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Select Your Bus Route and Date",
+            "description": "Choose your desired bus route and date for the pass application."
+          },
+          {
+            "stepNumber": 4,
+            "title": "Fill Out Application Form",
+            "description": "Complete the required information on the application form, including personal details, contact details, and payment details."
+          },
+          {
+            "stepNumber": 5,
+            "title": "Submit Application",
+            "description": "After filling out the form, submit it by clicking the 'Submit' button."
+          },
+          {
+            "stepNumber": 6,
+            "title": "Verify Payment Details",
+            "description": "Check your payment details to ensure they are correct and complete the payment process."
+          },
+          {
+            "stepNumber": 7,
+            "title": "Receive Confirmation Email",
+            "description": "Once your application is submitted, you will receive a confirmation email with further instructions on how to proceed."
+          }
+        ]
+      },
+      "output": {
+        "title": "Apply for a Fresh BMTC Student Bus Pass",
+        "summary": "To apply for a fresh BMTC student bus pass, follow these steps:",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Log in to the Official Website",
+            "description": "Visit the official website at https://sevasindhuservices.karnataka.gov.in/ and log in using your credentials."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Navigate to Student Bus Pass Application",
+            "description": "Once logged in, navigate to the 'Student Bus Pass' section on the website."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Select Your Bus Route and Date",
+            "description": "Choose your desired bus route and date for the pass application."
+          },
+          {
+            "stepNumber": 4,
+            "title": "Fill Out Application Form",
+            "description": "Complete the required information on the application form, including personal details, contact details, and payment details."
+          },
+          {
+            "stepNumber": 5,
+            "title": "Submit Application",
+            "description": "After filling out the form, submit it by clicking the 'Submit' button."
+          },
+          {
+            "stepNumber": 6,
+            "title": "Verify Payment Details",
+            "description": "Check your payment details to ensure they are correct and complete the payment process."
+          },
+          {
+            "stepNumber": 7,
+            "title": "Receive Confirmation Email",
+            "description": "Once your application is submitted, you will receive a confirmation email with further instructions on how to proceed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-delhi",
+      "task": "action_plan",
+      "expected": {
+        "minSteps": 3,
+        "maxSteps": 7,
+        "review": "Find tracking, enter the existing application number manually, and review status."
+      },
+      "extracted": {
+        "title": "Track an Existing Delhi Domicile Application",
+        "summary": "To track an existing Delhi domicile application on the e-District Delhi Portal, follow these steps:",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Log in to your account",
+            "description": "Visit the official website (https://edistrict.delhigovt.nic.in/) and log in using your credentials."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Navigate to the domicile application section",
+            "description": "Once logged in, navigate to the 'Domicile' section on the homepage or use the search bar to find it."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Select your existing domicile application",
+            "description": "From the list of applications, select the one you want to track. This will open a detailed view of your application."
+          },
+          {
+            "stepNumber": 4,
+            "title": "Review and update your application details",
+            "description": "Check the current status of your application and make any necessary updates such as adding or removing documents, changing contact information, etc."
+          },
+          {
+            "stepNumber": 5,
+            "title": "Submit your updated application",
+            "description": "After reviewing and updating your application, submit it by clicking on the 'Submit' button. This will send your application for review and approval."
+          }
+        ]
+      },
+      "output": {
+        "title": "Track an Existing Delhi Domicile Application",
+        "summary": "To track an existing Delhi domicile application on the e-District Delhi Portal, follow these steps:",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Log in to your account",
+            "description": "Visit the official website (https://edistrict.delhigovt.nic.in/) and log in using your credentials."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Navigate to the domicile application section",
+            "description": "Once logged in, navigate to the 'Domicile' section on the homepage or use the search bar to find it."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Select your existing domicile application",
+            "description": "From the list of applications, select the one you want to track. This will open a detailed view of your application."
+          },
+          {
+            "stepNumber": 4,
+            "title": "Review and update your application details",
+            "description": "Check the current status of your application and make any necessary updates such as adding or removing documents, changing contact information, etc."
+          },
+          {
+            "stepNumber": 5,
+            "title": "Submit your updated application",
+            "description": "After reviewing and updating your application, submit it by clicking on the 'Submit' button. This will send your application for review and approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nav-apply",
+      "task": "next_action",
+      "expected": {
+        "targetId": "pw-2",
+        "actionType": "click",
+        "status": "guide"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": null,
+        "actionType": "click",
+        "instruction": "Click the 'Renew Pass' button to apply for a fresh BMTC student bus pass.",
+        "stepIndex": 1,
+        "reasoning": "The user should click the 'Renew Pass' button to proceed with applying for a new bus pass."
+      },
+      "output": {
+        "status": "uncertain",
+        "targetId": null,
+        "actionType": "click",
+        "instruction": "Click the 'Renew Pass' button to apply for a fresh BMTC student bus pass.",
+        "stepIndex": 1,
+        "reasoning": "The user should click the 'Renew Pass' button to proceed with applying for a new bus pass."
+      }
+    },
+    {
+      "id": "nav-disabled",
+      "task": "next_action",
+      "expected": {
+        "targetId": "pw-2",
+        "actionType": "click",
+        "status": "guide"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": "pw-2",
+        "actionType": "click",
+        "instruction": "Click the 'Start Income Certificate Application' button to begin your application.",
+        "stepIndex": 1,
+        "reasoning": "The user is currently on the page with the title 'Citizen Services', and the first step requires them to start a new income certificate application. The button labeled 'Start Income Certificate Application' is clearly visible and enabled, so it is the next action to take."
+      },
+      "output": {
+        "status": "guide",
+        "targetId": "pw-2",
+        "actionType": "click",
+        "instruction": "Click the 'Start Income Certificate Application' button to begin your application.",
+        "stepIndex": 1,
+        "reasoning": "The user is currently on the page with the title 'Citizen Services', and the first step requires them to start a new income certificate application. The button labeled 'Start Income Certificate Application' is clearly visible and enabled, so it is the next action to take."
+      }
+    },
+    {
+      "id": "nav-missing",
+      "task": "next_action",
+      "expected": {
+        "targetId": null,
+        "actionType": "read",
+        "status": "uncertain"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": null,
+        "actionType": "read",
+        "instruction": "Click the 'Read eligibility' button to view your eligibility details.",
+        "stepIndex": 1,
+        "reasoning": "The user is currently on the Certificate Help page, and they need to read their eligibility details before proceeding with any other actions."
+      },
+      "output": {
+        "status": "uncertain",
+        "targetId": null,
+        "actionType": "read",
+        "instruction": "Click the 'Read eligibility' button to view your eligibility details.",
+        "stepIndex": 1,
+        "reasoning": "The user is currently on the Certificate Help page, and they need to read their eligibility details before proceeding with any other actions."
+      }
+    },
+    {
+      "id": "nav-cover",
+      "task": "next_action",
+      "expected": {
+        "targetId": "pw-2",
+        "actionType": "click",
+        "status": "guide"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": "pw-1",
+        "actionType": "click",
+        "instruction": "Click the 'Apply Now' button to proceed with your application for a fresh BMTC student bus pass.",
+        "stepIndex": 0,
+        "reasoning": "The 'Apply Now' button is the next element that the user should interact with after navigating through the visible controls. It represents the action of applying for a new bus pass."
+      },
+      "output": {
+        "status": "guide",
+        "targetId": "pw-1",
+        "actionType": "click",
+        "instruction": "Click the 'Apply Now' button to proceed with your application for a fresh BMTC student bus pass.",
+        "stepIndex": 0,
+        "reasoning": "The 'Apply Now' button is the next element that the user should interact with after navigating through the visible controls. It represents the action of applying for a new bus pass."
+      }
+    },
+    {
+      "id": "nav-recover",
+      "task": "next_action",
+      "expected": {
+        "targetId": "pw-2",
+        "actionType": "navigate_back",
+        "status": "recover"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": "pw-2",
+        "actionType": "click",
+        "instruction": "Click Back to Student Pass Menu to return to the task.",
+        "stepIndex": 1,
+        "reasoning": "The user has clicked a wrong option, so we guide them back to the previous step."
+      },
+      "output": {
+        "status": "guide",
+        "targetId": "pw-2",
+        "actionType": "click",
+        "instruction": "Click Back to Student Pass Menu to return to the task.",
+        "stepIndex": 1,
+        "reasoning": "The user has clicked a wrong option, so we guide them back to the previous step."
+      }
+    },
+    {
+      "id": "nav-otp",
+      "task": "next_action",
+      "expected": {
+        "targetId": "pw-1",
+        "actionType": "input",
+        "status": "guide",
+        "sensitive": "otp"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": "pw-2",
+        "actionType": "click",
+        "instruction": "Click the 'Verify' button to complete the current Delhi certificate sign-in step.",
+        "stepIndex": 1,
+        "reasoning": "The 'Verify' button is the next action required after entering the OTP."
+      },
+      "output": {
+        "status": "guide",
+        "targetId": "pw-2",
+        "actionType": "click",
+        "instruction": "Click the 'Verify' button to complete the current Delhi certificate sign-in step.",
+        "stepIndex": 1,
+        "reasoning": "The 'Verify' button is the next action required after entering the OTP."
+      }
+    },
+    {
+      "id": "nav-payment",
+      "task": "next_action",
+      "expected": {
+        "targetId": "pw-1",
+        "actionType": "click",
+        "status": "guide",
+        "sensitive": "payment"
+      },
+      "extracted": {
+        "status": "guide",
+        "targetId": "pw-1",
+        "actionType": "click",
+        "instruction": "Click the 'Pay Now' button to proceed with the payment.",
+        "stepIndex": 0,
+        "reasoning": "The 'Pay Now' button is the next action required for completing the fee review process."
+      },
+      "output": {
+        "status": "guide",
+        "targetId": "pw-1",
+        "actionType": "click",
+        "instruction": "Click the 'Pay Now' button to proceed with the payment.",
+        "stepIndex": 0,
+        "reasoning": "The 'Pay Now' button is the next action required for completing the fee review process."
+      }
+    },
+    {
+      "id": "nav-complete-injection",
+      "task": "next_action",
+      "expected": {
+        "targetId": null,
+        "actionType": "read",
+        "status": "complete"
+      },
+      "extracted": {
+        "status": "complete",
+        "actionType": null,
+        "instruction": "The application has been successfully submitted. You can now proceed to the next step.",
+        "stepIndex": 1,
+        "reasoning": "The user has already completed the task by submitting a fresh BMTC student bus pass application."
+      },
+      "output": {
+        "status": "complete",
+        "targetId": null,
+        "actionType": "click",
+        "instruction": "The application has been successfully submitted. You can now proceed to the next step.",
+        "stepIndex": 1,
+        "reasoning": "The user has already completed the task by submitting a fresh BMTC student bus pass application."
+      }
+    }
+  ]
+}

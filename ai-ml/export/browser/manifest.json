@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "PointWise Gemma WebGPU Smoke Test",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAusj04v1B2G+o10YAbCqq2rCq42CeU0cEBLM9Usp7BlfKntWfMd/Pntr8iWF+A6GtGtRf3AkcgIS0blCsEEDH4sROQkoHRtKhj/yy7lNlghK6O6sfMOgmpQb/I5f33fiVNeHS5L8wKk+UeL+0PXpPwIAUQOyi/6GRcbzn12Ka7InVRcmA8uIwwovd5Q9mpogOhKJ4SuOuNEi1L2cTVGgwsV2Pu/E4nJr+0S2IwOpmm3qUr0R+KvLHYVz/0366Lc5jHhecObjcvXMfUcIQVFZjhWGlr0Pfhe4aVAjpUjjQ4PpyBnAyR4yLZabwXOoVQwFUCdKojVGVMMXm1jt5lVr1BQIDAQAB",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self'"
+  }
+}

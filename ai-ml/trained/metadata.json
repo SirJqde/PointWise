@@ -1,0 +1,50 @@
+{
+  "base_model": "unsloth/gemma-4-E2B-it-unsloth-bnb-4bit",
+  "base_revision": "0ae102ac289cc3f17500a607ad817849778b8ba7",
+  "dataset_sha256": {
+    "train.jsonl": "2b0b884b09f7e43a484452b2dc30229c57613451e6e0eb0cbb07035c226f7f62",
+    "validation.jsonl": "6995c73475ecf892cfc9187f5703352154d75f9687ba33ee1b501f4f2b570202",
+    "test.jsonl": "064bcfaa41683770a095bd4c1d118c127fee99df135196b4c39c75b30cbc17d9"
+  },
+  "gpu": "Tesla T4",
+  "max_sequence": 2048,
+  "lr": 0.0001,
+  "micro_batch": 1,
+  "gradient_accumulation": 8,
+  "target_steps": 50,
+  "optimizer": "AdamW8bit",
+  "fp16_autocast": true,
+  "adapter_dtype": "float32",
+  "budget_minutes": 120,
+  "seed": 42,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "packages": {
+    "unsloth": "2026.12.7",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.18.0",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0"
+  },
+  "token_lengths": {
+    "train": {
+      "count": 400,
+      "min": 360,
+      "max": 684
+    },
+    "validation": {
+      "count": 50,
+      "min": 367,
+      "max": 688
+    },
+    "test": {
+      "count": 50,
+      "min": 383,
+      "max": 660
+    }
+  },
+  "trainable_parameters": 24158208,
+  "gradient_checkpointing": true,
+  "completed_steps": 50,
+  "optimizer_seconds": 249.93096929000058
+}

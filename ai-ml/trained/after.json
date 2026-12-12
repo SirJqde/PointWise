@@ -1,0 +1,332 @@
+{
+  "metrics": {
+    "rank_sites": {
+      "stopped": {
+        "passed": 2,
+        "total": 2
+      },
+      "strictJson": {
+        "passed": 2,
+        "total": 2
+      },
+      "schema": {
+        "passed": 2,
+        "total": 2
+      },
+      "topRank": {
+        "passed": 2,
+        "total": 2
+      },
+      "candidateIds": {
+        "passed": 2,
+        "total": 2
+      },
+      "allAutomated": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "assess_query": {
+      "stopped": {
+        "passed": 2,
+        "total": 2
+      },
+      "strictJson": {
+        "passed": 2,
+        "total": 2
+      },
+      "schema": {
+        "passed": 2,
+        "total": 2
+      },
+      "clarification": {
+        "passed": 2,
+        "total": 2
+      },
+      "allAutomated": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "action_plan": {
+      "stopped": {
+        "passed": 2,
+        "total": 2
+      },
+      "strictJson": {
+        "passed": 2,
+        "total": 2
+      },
+      "schema": {
+        "passed": 2,
+        "total": 2
+      },
+      "stepStructure": {
+        "passed": 2,
+        "total": 2
+      },
+      "allAutomated": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "next_action": {
+      "stopped": {
+        "passed": 2,
+        "total": 2
+      },
+      "strictJson": {
+        "passed": 2,
+        "total": 2
+      },
+      "schema": {
+        "passed": 2,
+        "total": 2
+      },
+      "target": {
+        "passed": 2,
+        "total": 2
+      },
+      "action": {
+        "passed": 2,
+        "total": 2
+      },
+      "status": {
+        "passed": 2,
+        "total": 2
+      },
+      "allAutomated": {
+        "passed": 2,
+        "total": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "dredging/rank_sites/1",
+      "family": "dredging",
+      "task": "rank_sites",
+      "kind": "portal-relevance",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "topRank": true,
+        "candidateIds": true,
+        "allAutomated": true
+      },
+      "content": "{\"rankings\":[{\"id\":\"dredging-service\",\"relevanceScore\":1,\"reason\":\"Handles the requested service directly.\"},{\"id\":\"dredging-directory\",\"relevanceScore\":0.35,\"reason\":\"Refers users to the relevant service desk.\"},{\"id\":\"dredging-archive\",\"relevanceScore\":0.05,\"reason\":\"Publishes general notices without providing this service.\"}]}",
+      "expected": {
+        "rankings": [
+          {
+            "id": "dredging-service",
+            "relevanceScore": 1,
+            "reason": "Handles the requested service directly."
+          },
+          {
+            "id": "dredging-directory",
+            "relevanceScore": 0.35,
+            "reason": "Refers users to the relevant service desk."
+          },
+          {
+            "id": "dredging-archive",
+            "relevanceScore": 0.05,
+            "reason": "Publishes general notices without providing this service."
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive/assess_query/2",
+      "family": "archive",
+      "task": "assess_query",
+      "kind": "specified",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "clarification": true,
+        "allAutomated": true
+      },
+      "content": "{\"sufficient\":true,\"questions\":[],\"clarifiedContext\":{\"state\":\"Manipur\",\"serviceType\":\"state archive reading-room pass\"}}",
+      "expected": {
+        "sufficient": true,
+        "questions": [],
+        "clarifiedContext": {
+          "state": "Manipur",
+          "serviceType": "state archive reading-room pass"
+        }
+      }
+    },
+    {
+      "id": "public-art/action_plan/1",
+      "family": "public-art",
+      "task": "action_plan",
+      "kind": "start a request for",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "stepStructure": true,
+        "allAutomated": true
+      },
+      "content": "{\"title\":\"public art display permit guide\",\"summary\":\"Use the public art display permit service desk to start a request for public art display permit.\",\"steps\":[{\"stepNumber\":1,\"title\":\"Open New request\",\"description\":\"Open New request.\"},{\"stepNumber\":2,\"title\":\"Fill in Display venue manually on the portal\",\"description\":\"Fill in Display venue manually on the portal.\"},{\"stepNumber\":3,\"title\":\"Review the form and submit it yourself\",\"description\":\"Review the form and submit it yourself.\"},{\"stepNumber\":4,\"title\":\"Save the acknowledgement\",\"description\":\"Save the acknowledgement.\"}]}",
+      "expected": {
+        "title": "public art display permit guide",
+        "summary": "Use the public art display permit service desk to start a request for public art display permit.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Open New request",
+            "description": "Open New request."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Fill in Display venue manually on the portal",
+            "description": "Fill in Display venue manually on the portal."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Review the form and submit it yourself",
+            "description": "Review the form and submit it yourself."
+          },
+          {
+            "stepNumber": 4,
+            "title": "Save the acknowledgement",
+            "description": "Save the acknowledgement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive/rank_sites/2",
+      "family": "archive",
+      "task": "rank_sites",
+      "kind": "portal-relevance",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "topRank": true,
+        "candidateIds": true,
+        "allAutomated": true
+      },
+      "content": "{\"rankings\":[{\"id\":\"archive-directory\",\"relevanceScore\":0.35,\"reason\":\"Refers users to the relevant service desk.\"},{\"id\":\"archive-archive\",\"relevanceScore\":0.05,\"reason\":\"Publishes general notices without providing this service.\"}]}",
+      "expected": {
+        "rankings": [
+          {
+            "id": "archive-directory",
+            "relevanceScore": 0.35,
+            "reason": "Refers users to the relevant service desk."
+          },
+          {
+            "id": "archive-archive",
+            "relevanceScore": 0.05,
+            "reason": "Publishes general notices without providing this service."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dredging/assess_query/1",
+      "family": "dredging",
+      "task": "assess_query",
+      "kind": "state-in-context",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "clarification": true,
+        "allAutomated": true
+      },
+      "content": "{\"sufficient\":true,\"questions\":[],\"clarifiedContext\":{\"state\":\"Puducherry\",\"serviceType\":\"small harbour dredging request\"}}",
+      "expected": {
+        "sufficient": true,
+        "questions": [],
+        "clarifiedContext": {
+          "state": "Puducherry",
+          "serviceType": "small harbour dredging request"
+        }
+      }
+    },
+    {
+      "id": "public-art/next_action/2",
+      "family": "public-art",
+      "task": "next_action",
+      "kind": "recovery",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "target": true,
+        "action": true,
+        "status": true,
+        "allAutomated": true
+      },
+      "content": "{\"status\":\"recover\",\"targetId\":\"pw-5637\",\"actionType\":\"navigate_back\",\"instruction\":\"Click Back to public art display permit menu.\"}",
+      "expected": {
+        "status": "recover",
+        "targetId": "pw-5637",
+        "actionType": "navigate_back",
+        "instruction": "Click Back to public art display permit menu."
+      }
+    },
+    {
+      "id": "beekeeping/next_action/1",
+      "family": "beekeeping",
+      "task": "next_action",
+      "kind": "popup",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "target": true,
+        "action": true,
+        "status": true,
+        "allAutomated": true
+      },
+      "content": "{\"status\":\"guide\",\"targetId\":\"pw-1051\",\"actionType\":\"click\",\"instruction\":\"Click Dismiss scheduled maintenance notice.\"}",
+      "expected": {
+        "status": "guide",
+        "targetId": "pw-1051",
+        "actionType": "click",
+        "instruction": "Click Dismiss scheduled maintenance notice."
+      }
+    },
+    {
+      "id": "beekeeping/action_plan/2",
+      "family": "beekeeping",
+      "task": "action_plan",
+      "kind": "find the requirements for",
+      "checks": {
+        "stopped": true,
+        "strictJson": true,
+        "schema": true,
+        "stepStructure": true,
+        "allAutomated": true
+      },
+      "content": "{\"title\":\"beekeeping training registration guide\",\"summary\":\"Use the beekeeping training registration service desk to find the requirements for beekeeping training registration.\",\"steps\":[{\"stepNumber\":1,\"title\":\"Open Requirements\",\"description\":\"Open Requirements.\"},{\"stepNumber\":2,\"title\":\"Check the eligibility and documents for your request\",\"description\":\"Check the eligibility and documents for your request.\"},{\"stepNumber\":3,\"title\":\"Save the requirements for reference\",\"description\":\"Save the requirements for reference.\"}]}",
+      "expected": {
+        "title": "beekeeping training registration guide",
+        "summary": "Use the beekeeping training registration service desk to find the requirements for beekeeping training registration.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Open Requirements",
+            "description": "Open Requirements."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Check the eligibility and documents for your request",
+            "description": "Check the eligibility and documents for your request."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Save the requirements for reference",
+            "description": "Save the requirements for reference."
+          }
+        ]
+      }
+    }
+  ]
+}

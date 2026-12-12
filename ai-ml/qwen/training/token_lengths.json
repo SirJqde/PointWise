@@ -1,0 +1,20 @@
+{
+  "train": {
+    "rows": 400,
+    "max_sequence": 1055,
+    "max_prompt": 1021,
+    "max_assistant": 127
+  },
+  "validation": {
+    "rows": 50,
+    "max_sequence": 1027,
+    "max_prompt": 995,
+    "max_assistant": 126
+  },
+  "test": {
+    "rows": 50,
+    "max_sequence": 1012,
+    "max_prompt": 982,
+    "max_assistant": 128
+  }
+}

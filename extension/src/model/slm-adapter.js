@@ -12,6 +12,10 @@ import {
   buildRankSitesPrompt
 } from "./prompts.js";
 
+import { ensureOffscreenHost } from "./offscreen-host.js";
+import { localValidationContext, validateLocalOutput } from "./local-output.js";
+import { withInferenceDeadline } from "./lm-studio-config.js";
+
 export const OFFSCREEN_SLM_MESSAGE = "pw:slm:infer";
 
 export class LocalSlmAdapter {
@@ -20,6 +24,9 @@ export class LocalSlmAdapter {
     this.kind = "local";
     this.runner = deps.slmRunner || null;
     this.chromeApi = deps.chromeApi || globalThis.chrome;
+    this.allowChromeLanguageModel = deps.allowChromeLanguageModel === true;
+    this.signal = deps.signal;
+    this.onProviderStatus = deps.onProviderStatus;
     this.modelName = "local-slm";
     this.slmEndpoint = "";
   }
@@ -32,13 +39,13 @@ export class LocalSlmAdapter {
     }
   }
 
-  async runInference(task, prompt) {
+  async runPrimary(task, prompt) {
     if (typeof this.runner === "function") {
       const result = await this.runner({ task, system: SYSTEM_INSTRUCTION, prompt, modelName: this.modelName });
       return typeof result === "string" ? parseJsonText(result) : result;
     }
 
-    if (typeof globalThis.LanguageModel?.create === "function") {
+    if (this.allowChromeLanguageModel && typeof globalThis.LanguageModel?.create === "function") {
       const session = await globalThis.LanguageModel.create({
         initialPrompts: [{ role: "system", content: SYSTEM_INSTRUCTION }]
       });
@@ -57,49 +64,59 @@ export class LocalSlmAdapter {
         payload: { task, system: SYSTEM_INSTRUCTION, prompt, modelName: this.modelName, slmEndpoint: this.slmEndpoint }
       });
       if (response?.ok) {
-        return typeof response.data === "string" ? parseJsonText(response.data) : response.data;
+        return response.data;
       }
       if (response?.error) {
-        throw new Error(response.error);
+        const error = new Error("The browser model is unavailable. Check the installed local model or choose Auto or LM Studio in Settings.");
+        error.code = response.code || "PRIMARY_FAILURE";
+        throw error;
       }
     }
 
     const err = new Error(
-      "Local SLM engine is not attached yet. Attach your WebGPU/ONNX/WebLLM inference handler in src/offscreen/slm-host.js or switch to Gemini API in Settings."
+      "The browser model is unavailable. Check the installed local model or choose Auto or LM Studio in Settings."
     );
     err.code = "SLM_NOT_CONFIGURED";
     throw err;
   }
 
   async ensureOffscreenHost() {
-    if (!this.chromeApi?.offscreen) return;
-    const exists = await this.chromeApi.offscreen.hasDocument?.();
-    if (exists) return;
-    await this.chromeApi.offscreen.createDocument({
-      url: "src/offscreen/slm-host.html",
-      reasons: ["WORKERS"],
-      justification: "Run local PointWise SLM inference in an isolated offscreen context."
-    });
+    await ensureOffscreenHost(this.chromeApi);
+  }
+
+  async runInference(task, prompt, input) {
+    if (!input) return this.runPrimary(task, prompt);
+    this.onProviderStatus?.("primary-processing");
+    try {
+      const raw = await withInferenceDeadline(() => this.runPrimary(task, prompt), Date.now() + 60000, this.signal);
+      const result = validateLocalOutput(task, raw, localValidationContext(task, input), { primary: true });
+      console.info("PointWise inference", { task, provider: "qwen-webgpu", status: "accepted" });
+      this.onProviderStatus?.("primary-ready");
+      return result;
+    } catch (error) {
+      this.onProviderStatus?.("unavailable");
+      throw error;
+    }
   }
 
   async assessQuery(input) {
-    const raw = await this.runInference("assess_query", buildAssessQueryPrompt(input));
+    const raw = await this.runInference("assess_query", buildAssessQueryPrompt(input), input);
     return normalizeAssessment(raw);
   }
 
   async rankOfficialSites(input) {
-    const raw = await this.runInference("rank_sites", buildRankSitesPrompt(input));
+    const raw = await this.runInference("rank_sites", buildRankSitesPrompt(input), input);
     return Array.isArray(raw?.rankings) ? raw.rankings : [];
   }
 
   async createActionPlan(input) {
-    const raw = await this.runInference("action_plan", buildActionPlanPrompt(input));
+    const raw = await this.runInference("action_plan", buildActionPlanPrompt(input), input);
     return normalizeActionPlan(raw);
   }
 
   async decideNextAction(input) {
     const validIds = new Set((input?.filteredDom?.elements || []).map((e) => e.id));
-    const raw = await this.runInference("next_action", buildNextActionPrompt(input));
+    const raw = await this.runInference("next_action", buildNextActionPrompt(input), input);
     return normalizeDecision(raw, validIds);
   }
 

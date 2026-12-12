@@ -1,5 +1,8 @@
 {
   "manifest_version": 3,
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "name": "PointWise",
   "version": "0.1.0",
   "description": "Privacy-first guided navigation assistant for Indian government websites. Highlights steps without automating clicks or typing.",
@@ -13,6 +16,7 @@
     "offscreen"
   ],
   "host_permissions": [
+    "http://127.0.0.1/*",
     "https://*.gov.in/*",
     "https://*.nic.in/*",
     "https://*.org.in/*",

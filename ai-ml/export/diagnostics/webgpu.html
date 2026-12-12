@@ -1,0 +1,136 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PointWise WebGPU diagnostics</title>
+<h1>WebGPU diagnostics</h1>
+<p>Each button runs one stage. Stop at the first failure. This page has no model or inference runtime.</p>
+<div id="controls"></div>
+<pre id="output" aria-live="polite"></pre>
+<script>
+"use strict";
+const output = document.querySelector("#output");
+const options = new URLSearchParams(location.search);
+const automated = options.get("run") === "1";
+let adapter, device, storage, f16Device, pending = false, passed = 0;
+const report = async (event) => {
+  const row = { timestamp: new Date().toISOString(), ...event };
+  output.textContent += JSON.stringify(row) + "\n";
+  if (location.protocol === "http:") {
+    const response = await fetch("/event", {method: "POST", body: JSON.stringify(row)});
+    if (!response.ok) throw new Error("Could not persist stage marker");
+  }
+};
+
+async function compute(device, buffer, declaration, expression) {
+  const shader = device.createShaderModule({code: [
+    declaration,
+    "@group(0) @binding(0) var<storage, read_write> out: array<f32>;",
+    "@compute @workgroup_size(1) fn main() { out[0] = " + expression + "; }"
+  ].join("\n")});
+  const pipeline = await device.createComputePipelineAsync({layout: "auto", compute: {module: shader, entryPoint: "main"}});
+  const group = device.createBindGroup({layout: pipeline.getBindGroupLayout(0),
+    entries: [{binding: 0, resource: {buffer}}]});
+  const readback = device.createBuffer({size: 4, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ});
+  try {
+    const command = device.createCommandEncoder();
+    const pass = command.beginComputePass();
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0, group);
+    pass.dispatchWorkgroups(1);
+    pass.end();
+    command.copyBufferToBuffer(buffer, 0, readback, 0, 4);
+    device.queue.submit([command.finish()]);
+    await readback.mapAsync(GPUMapMode.READ);
+    const value = new Float32Array(readback.getMappedRange())[0];
+    readback.unmap();
+    if (value !== 5) throw new Error("Expected GPU result 5, received " + value);
+    return { value };
+  } finally { readback.destroy(); }
+}
+
+const stages = [
+  ["page-startup", () => ({ secureContext: isSecureContext })],
+  ["api", () => {
+    if (!navigator.gpu) throw new Error("navigator.gpu unavailable");
+    return { exposed: true };
+  }],
+  ["adapter", async () => {
+    adapter = await navigator.gpu.requestAdapter({powerPreference: "high-performance"});
+    if (!adapter) throw new Error("requestAdapter returned null");
+    return { acquired: true };
+  }],
+  ["adapter-info", () => ({
+    vendor: adapter.info?.vendor, architecture: adapter.info?.architecture,
+    device: adapter.info?.device, description: adapter.info?.description,
+    maxBufferSize: adapter.limits.maxBufferSize
+  })],
+  ["device-default", async () => {
+    device = await adapter.requestDevice();
+    device.lost.then(info => report({stage: "device-lost", status: info.reason, message: info.message}).catch(console.error));
+    return { acquired: true };
+  }],
+  ["shader-f16-detection", () => ({ adapter: adapter.features.has("shader-f16"), defaultDevice: device.features.has("shader-f16") })],
+  ["buffer-allocation", () => {
+    storage = device.createBuffer({size: 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC});
+    return { bytes: storage.size };
+  }],
+  ["compute-fp32", () => compute(device, storage, "", "2.0 + 3.0")]
+];
+let f16Adapter;
+stages.push(["adapter-for-f16", async () => {
+  if (!adapter.features.has("shader-f16")) return { skipped: "Feature not advertised" };
+  f16Adapter = await navigator.gpu.requestAdapter({powerPreference: "high-performance"});
+  if (!f16Adapter?.features.has("shader-f16")) throw new Error("Fresh adapter lacks shader-f16");
+  return { acquired: true };
+}]);
+stages.push(["device-with-shader-f16", async () => {
+  if (!f16Adapter) return { skipped: "Feature not advertised" };
+  f16Device = await f16Adapter.requestDevice({requiredFeatures: ["shader-f16"]});
+  const enabled = f16Device.features.has("shader-f16");
+  return { enabled };
+}]);
+stages.push(["compute-fp16", async () => {
+  if (!f16Device) return { skipped: "Feature not advertised" };
+  const buffer = f16Device.createBuffer({size: 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC});
+  try { return await compute(f16Device, buffer, "enable f16;", "f32(2.0h + 3.0h)"); }
+  finally { buffer.destroy(); }
+}]);
+
+const controls = document.querySelector("#controls");
+const buttons = stages.map(([name], index) => {
+  const button = document.createElement("button");
+  button.textContent = (index + 1) + ". " + name;
+  button.disabled = index !== 0 || automated;
+  button.onclick = async () => { await run(index); };
+  controls.append(button, " ");
+  return button;
+});
+async function run(index) {
+  if (pending || index !== passed) return false;
+  pending = true;
+  buttons[index].disabled = true;
+  const [stage, action] = stages[index];
+  await report({stage, status: "started"});
+  const begin = performance.now();
+  try {
+    const details = await action();
+    await report({stage, status: "passed", ms: Math.round(performance.now() - begin), ...details});
+    passed++;
+    if (!automated && buttons[passed]) buttons[passed].disabled = false;
+    return true;
+  } catch (error) {
+    await report({stage, status: "failed", message: error.message});
+    return false;
+  } finally { pending = false; }
+}
+if (automated) (async () => {
+  const through = options.get("through");
+  const stop = through ? stages.findIndex(([name]) => name === through) + 1 : stages.length;
+  if (stop === 0) throw new Error("Unknown diagnostic stage " + through);
+  for (let index = 0; index < stop; index++) {
+    if (!(await run(index))) break;
+  }
+  await report({stage: "complete", status: passed === stop ? "passed" : "failed"});
+})().catch(console.error);
+</script>
+</html>

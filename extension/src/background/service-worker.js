@@ -8,6 +8,7 @@ import {
 import { SessionManager } from "../core/session-manager.js";
 import { createStorage } from "../core/storage.js";
 import { createModelProvider } from "../model/model-registry.js";
+import { LOCAL_MODES, readLmStudioConfig, validateHostConfig } from "../model/lm-studio-config.js";
 
 const CONTENT_FILES = [
   "src/content/scrubber.js",
@@ -21,6 +22,7 @@ const CONTENT_FILES = [
 
 let sitesDbCache = null;
 const uiPorts = new Set();
+const snapshotDocuments = new WeakMap();
 
 async function loadSitesDb() {
   if (sitesDbCache) return sitesDbCache;
@@ -137,9 +139,9 @@ const tabController = {
               isRecovery: Boolean(scanOptions.isRecovery)
             }
           },
-          { frameId: frame.frameId }
+          frame.documentId ? { documentId: frame.documentId } : { frameId: frame.frameId }
         );
-        return res?.ok && res.snapshot ? { frameId: frame.frameId, snapshot: res.snapshot } : null;
+        return res?.ok && res.snapshot ? { ...frame, snapshot: res.snapshot } : null;
       })
     );
 
@@ -160,18 +162,21 @@ const tabController = {
       }
     }
 
-    return {
+    const snapshot = {
       ...top,
       elements: mergedElements.slice(0, 140)
     };
+    snapshotDocuments.set(snapshot, new Map(snapshots.map(({ frameId, documentId }) => [frameId, documentId])));
+    return snapshot;
   },
 
-  async highlightTarget(tabId, payload) {
+  async highlightTarget(tabId, payload, isCurrent = () => true, snapshot) {
     await ensureContentInjected(tabId);
     const { frameId, rawId } = parseScopedPwId(payload.targetId);
     const frames = (await chrome.webNavigation.getAllFrames({ tabId }).catch(() => null)) || [{ frameId: 0 }];
 
     for (const frame of frames) {
+      if (!isCurrent()) return;
       if (frame.frameId !== frameId) {
         await chrome.tabs
           .sendMessage(tabId, { type: CONTENT_ACTIONS.CLEAR_HIGHLIGHT }, { frameId: frame.frameId })
@@ -179,14 +184,19 @@ const tabController = {
       }
     }
 
-    await chrome.tabs.sendMessage(
+    if (!isCurrent()) return;
+    const documentId = snapshotDocuments.get(snapshot)?.get(frameId);
+    const response = await chrome.tabs.sendMessage(
       tabId,
       {
         type: CONTENT_ACTIONS.HIGHLIGHT_TARGET,
         payload: { ...payload, targetId: rawId }
       },
-      { frameId }
-    );
+      documentId ? { documentId } : { frameId }
+    ).catch(() => null);
+    if ((!response?.ok || !response.found) && isCurrent()) {
+      throw new Error("The target changed before PointWise could highlight it. Retry on the current page.");
+    }
   },
 
   async clearHighlight(tabId) {
@@ -202,7 +212,7 @@ const tabController = {
 const sessionManager = new SessionManager({
   storage: createStorage(chrome),
   sitesDb: { sites: [] },
-  getModelProvider: (settings) => createModelProvider(settings),
+  getModelProvider: (settings, deps) => createModelProvider(settings, deps),
   tabController,
   onStateChange: broadcastState
 });
@@ -239,25 +249,40 @@ async function handleUiAction(action, payload) {
     case UI_ACTIONS.CLOSE_EXTENSION:
       return sessionManager.closeExtension();
     case UI_ACTIONS.UPDATE_SETTINGS:
-      return sessionManager.updateSettings(payload || {});
+      if (!payload || !["groq", "gemini", "slm-local", ...LOCAL_MODES].includes(payload.provider)) {
+        throw new Error("Choose a PointWise inference provider in Settings.");
+      }
+      if (LOCAL_MODES.includes(payload.provider)) {
+        validateHostConfig(readLmStudioConfig(payload));
+      }
+      return sessionManager.updateSettings(payload);
     default:
       throw new Error(`Unknown UI action: ${action}`);
   }
 }
 
 chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
+chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" }).catch(() => {});
+
+function isPanelSender(sender) {
+  return sender?.id === chrome.runtime.id &&
+    sender.url?.split(/[?#]/, 1)[0] === chrome.runtime.getURL("src/ui/panel.html");
+}
 
 chrome.runtime.onConnect.addListener((port) => {
-  if (port.name !== UI_PORT_NAME) return;
+  if (port.name !== UI_PORT_NAME || !isPanelSender(port.sender)) return;
   uiPorts.add(port);
 
   port.onMessage.addListener(async (msg) => {
+    if (!msg || typeof msg.id !== "string") return;
+    let response;
     try {
       const data = await handleUiAction(msg.type, msg.payload);
-      port.postMessage({ id: msg.id, ok: true, data });
+      response = { id: msg.id, ok: true, data };
     } catch (err) {
-      port.postMessage({ id: msg.id, ok: false, error: err?.message || "Action failed" });
+      response = { id: msg.id, ok: false, error: err?.message || "Action failed" };
     }
+    try { port.postMessage(response); } catch { uiPorts.delete(port); }
   });
 
   port.onDisconnect.addListener(() => {
@@ -275,6 +300,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!type) return false;
 
   if (Object.values(UI_ACTIONS).includes(type)) {
+    if (!isPanelSender(sender)) return false;
     handleUiAction(type, message.payload)
       .then((data) => sendResponse({ ok: true, data }))
       .catch((err) => sendResponse({ ok: false, error: err?.message || "Action failed" }));
@@ -286,8 +312,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     ensureDbLoaded()
       .then(() =>
         sessionManager.handleUserInteraction({
-          tabId: sender.tab.id,
           ...message.payload,
+          tabId: sender.tab.id,
           pwId: scopedId
         })
       )
@@ -300,7 +326,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .then(() =>
         sessionManager.handlePageMutated({
           tabId: sender.tab.id,
-          url: message.payload?.url || sender.tab.url
+          url: sender.tab.url || sender.url
         })
       )
       .catch(() => {});
