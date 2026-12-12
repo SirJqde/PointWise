@@ -11,9 +11,12 @@ describe("filterTranscriptForPrivacy", () => {
       ok: true,
       transcript: "Where do I apply for a student bus pass in 2026?"
     });
+    expect(filterTranscriptForPrivacy("Apply for Form 16 download").ok).toBe(true);
+    expect(filterTranscriptForPrivacy("Form 16 2026 download").ok).toBe(true);
+    expect(filterTranscriptForPrivacy("Step 1 of 10").ok).toBe(true);
   });
 
-  it("discards 12-digit Aadhaar-like numbers with and without spaces", () => {
+  it("discards 12-digit Aadhaar-like numbers with spaces, hyphens, dots, or slashes", () => {
     const contiguous = filterTranscriptForPrivacy("My number is 123456789012");
     expect(contiguous.ok).toBe(false);
     if (!contiguous.ok) {
@@ -21,15 +24,20 @@ describe("filterTranscriptForPrivacy", () => {
       expect(contiguous.userMessage).toBe(strings.voice.privacyBlockedId);
     }
 
-    const spaced = filterTranscriptForPrivacy("Aadhaar is 1234 5678 9012 please check");
-    expect(spaced.ok).toBe(false);
-    if (!spaced.ok) expect(spaced.reason).toBe("sensitive_id");
+    expect(filterTranscriptForPrivacy("Aadhaar is 1234 5678 9012 please check").ok).toBe(false);
+    expect(filterTranscriptForPrivacy("Aadhaar 1234-5678-9012").ok).toBe(false);
+    expect(filterTranscriptForPrivacy("Aadhaar 1234.5678.9012").ok).toBe(false);
+    expect(filterTranscriptForPrivacy("Aadhaar 1234/5678/9012").ok).toBe(false);
   });
 
-  it("discards long digit strings (OTPs, phone numbers, reference numbers) and PAN", () => {
+  it("discards long digit strings, spaced OTPs, spoken digit words, and PAN", () => {
     expect(filterTranscriptForPrivacy("Enter OTP 482910").ok).toBe(false);
+    expect(filterTranscriptForPrivacy("Enter OTP 482 910").ok).toBe(false);
     expect(filterTranscriptForPrivacy("Phone 98765-43210").ok).toBe(false);
     expect(filterTranscriptForPrivacy("PAN ABCDE1234F").ok).toBe(false);
+    expect(
+      filterTranscriptForPrivacy("My number is one two three four five six seven eight nine zero one two").ok
+    ).toBe(false);
   });
 
   it("rejects empty transcripts cleanly", () => {

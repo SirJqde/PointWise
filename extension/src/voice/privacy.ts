@@ -7,8 +7,43 @@ export type TranscriptFilterResult =
   | { readonly ok: false; readonly reason: "empty" | "sensitive_id"; readonly userMessage: string };
 
 const CONTIGUOUS_LONG_DIGITS = /\d{6,}/;
-const GROUPED_ID_DIGITS = /(?:\d[\s-]*){8,}/;
+const GROUPED_ID_DIGITS = /(?:\d[\s./,-]*){8,}/;
+const GROUPED_OTP_DIGITS = /\b(?:\d{3}[\s./-]+\d{3}|\d{2}[\s./-]+\d{2}[\s./-]+\d{2}|(?:\d[\s./-]+){5}\d)\b/;
 const PAN_PATTERN = /\b[A-Z]{5}\d{4}[A-Z]\b/i;
+const SPOKEN_DIGIT_WORDS = new Set([
+  "zero",
+  "oh",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine"
+]);
+
+function hasSpokenDigitSequence(text: string): boolean {
+  const tokens = text
+    .toLowerCase()
+    .replace(/[.,/-]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  let run = 0;
+  for (const token of tokens) {
+    if (SPOKEN_DIGIT_WORDS.has(token)) {
+      run += 1;
+    } else if (/^\d{1,2}$/.test(token)) {
+      run += token.length;
+    } else {
+      run = 0;
+    }
+    if (run >= 6) return true;
+  }
+  return false;
+}
 
 function normalizeWhitespace(value: string): string {
   return value.replace(/\s+/g, " ").trim();
@@ -16,7 +51,8 @@ function normalizeWhitespace(value: string): string {
 
 /**
  * Discards transcripts that look like ID numbers (e.g. 12-digit Aadhaar,
- * grouped long digit strings, or PAN) before they reach any model or UI state.
+ * grouped long digit strings, spaced OTPs, spoken digit sequences, or PAN)
+ * before they reach any model or UI state.
  */
 export function filterTranscriptForPrivacy(
   rawTranscript: string,
@@ -31,7 +67,9 @@ export function filterTranscriptForPrivacy(
   if (
     CONTIGUOUS_LONG_DIGITS.test(cleaned) ||
     GROUPED_ID_DIGITS.test(cleaned) ||
-    PAN_PATTERN.test(cleaned)
+    GROUPED_OTP_DIGITS.test(cleaned) ||
+    PAN_PATTERN.test(cleaned) ||
+    hasSpokenDigitSequence(cleaned)
   ) {
     return {
       ok: false,

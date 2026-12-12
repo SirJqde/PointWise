@@ -121,4 +121,48 @@ describe("VoiceAssistController state machine", () => {
     expect(snap.suggestion).toBeNull();
     expect(snap.errorMessage).toMatch(/unknown element_id/i);
   });
+
+  it("routes clean transcripts to handleTranscript while blocking sensitive IDs beforehand", async () => {
+    const handled: string[] = [];
+    const modelSpy = vi.fn();
+    const controller = new VoiceAssistController({
+      stt: createFakeStt({
+        listenOnce: async () => ({ transcript: "Apply for a student bus pass" })
+      }),
+      tts: createFakeTts(),
+      model: { id: "spy", suggest: modelSpy },
+      getElements: () => [],
+      checkMicAccess: async () => ({ ok: true }),
+      handleTranscript: async (text) => {
+        handled.push(text);
+        return "handled";
+      }
+    });
+
+    const okSnap = await controller.startListening();
+    expect(okSnap.state).toBe("idle");
+    expect(handled).toEqual(["Apply for a student bus pass"]);
+    expect(modelSpy).not.toHaveBeenCalled();
+
+    const blockedSnap = await controller.submitTypedFallback("OTP 482 910");
+    expect(blockedSnap.state).toBe("error");
+    expect(handled).toHaveLength(1);
+  });
+
+  it("speaks step-by-step guidance via speakGuidance", async () => {
+    const tts = createFakeTts();
+    const states: string[] = [];
+    const controller = new VoiceAssistController({
+      stt: createFakeStt(),
+      tts,
+      model: new StubVoiceModelProvider(),
+      getElements: () => [],
+      onChange: (snap) => states.push(snap.state)
+    });
+
+    const snap = await controller.speakGuidance("Step 1 of 2. Click Apply for BMTC Bus Pass.");
+    expect(states).toEqual(["speaking", "idle"]);
+    expect(snap.state).toBe("idle");
+    expect(tts.speak).toHaveBeenCalledWith("Step 1 of 2. Click Apply for BMTC Bus Pass.", { lang: "en-IN" });
+  });
 });

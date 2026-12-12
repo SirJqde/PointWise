@@ -368,7 +368,16 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
   let snapshot = null;
   let pending = false;
   let renderedStage = "";
-  const voicePanel = mountVoicePanel({ doc, win, getSnapshot: () => snapshot });
+  const voicePanel = mountVoicePanel({
+    doc,
+    win,
+    getSnapshot: () => snapshot,
+    onSubmitQuery: (text) => command(() => bridge.submitQuery(text)),
+    onAnswerClarification: (text) => command(() => bridge.answerClarification(text)),
+    onConfirmPlan: () => command(() => bridge.confirmPlan()),
+    onAdvanceStep: () => command(() => bridge.advanceStep()),
+    onReturnToTask: () => command(() => bridge.returnToTask())
+  });
 
   function showError(message) {
     const text = message || "";
@@ -418,7 +427,7 @@ export function initPanel({ doc = globalThis.document, win = globalThis.window, 
     byId("pw-tabs").classList.toggle("hidden", !state.enabled);
     byId("pw-mode-panel").classList.toggle("hidden", !state.enabled);
     byId("pw-footer").classList.toggle("hidden", !state.enabled);
-    voicePanel.syncEnabled(state.enabled);
+    voicePanel.syncSnapshot(state);
 
     apiKeyStatus.textContent = state.settingsMeta?.hasApiKey ? "(saved)" : "(not set)";
 

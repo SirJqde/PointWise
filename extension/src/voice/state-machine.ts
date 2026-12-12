@@ -22,6 +22,7 @@ export interface VoiceControllerDeps {
   readonly model: ModelProvider;
   readonly getElements: () => ReadonlyArray<UntrustedDomCandidate | VoicePageElement>;
   readonly checkMicAccess?: () => Promise<MicPermissionCheckResult>;
+  readonly handleTranscript?: (transcript: string) => Promise<"handled" | "continue">;
   readonly onAcceptedTranscript?: (transcript: string, output: VoiceModelOutput) => void;
   readonly onChange?: (snapshot: VoiceControllerSnapshot) => void;
 }
@@ -33,6 +34,7 @@ export class VoiceAssistController {
   private readonly model: ModelProvider;
   private readonly getElements: () => ReadonlyArray<UntrustedDomCandidate | VoicePageElement>;
   private readonly checkMicAccess: () => Promise<MicPermissionCheckResult>;
+  private readonly handleTranscript?: (transcript: string) => Promise<"handled" | "continue">;
   private readonly onAcceptedTranscript: (transcript: string, output: VoiceModelOutput) => void;
   private readonly onChange: (snapshot: VoiceControllerSnapshot) => void;
 
@@ -46,6 +48,7 @@ export class VoiceAssistController {
     this.model = deps.model;
     this.getElements = deps.getElements;
     this.checkMicAccess = deps.checkMicAccess ?? (() => ensureMicAccessOrReportWorkaround());
+    this.handleTranscript = deps.handleTranscript;
     this.onAcceptedTranscript = deps.onAcceptedTranscript ?? (() => {});
     this.onChange = deps.onChange ?? (() => {});
 
@@ -142,6 +145,21 @@ export class VoiceAssistController {
     return this.processTranscript(rawText, runSeq);
   }
 
+  public async speakGuidance(text: string): Promise<VoiceControllerSnapshot> {
+    const clean = String(text ?? "").trim();
+    if (!clean || !this.tts.isSupported()) {
+      return this.snapshot;
+    }
+    if (this.snapshot.state === "listening" || this.snapshot.state === "processing") {
+      return this.snapshot;
+    }
+    const runSeq = ++this.activeRunSeq;
+    this.setSnapshot({ state: "speaking", errorMessage: null });
+    await this.tts.speak(clean, { lang: this.config.lang });
+    if (runSeq !== this.activeRunSeq) return this.snapshot;
+    return this.setSnapshot({ state: "idle" });
+  }
+
   public stopSpeaking(): VoiceControllerSnapshot {
     this.activeRunSeq += 1;
     this.tts.stop();
@@ -177,6 +195,23 @@ export class VoiceAssistController {
       state: "processing",
       errorMessage: null
     });
+
+    if (this.handleTranscript) {
+      try {
+        const outcome = await this.handleTranscript(filtered.transcript);
+        if (runSeq !== this.activeRunSeq) return this.snapshot;
+        if (outcome === "handled") {
+          return this.setSnapshot({ state: "idle", errorMessage: null });
+        }
+      } catch (err) {
+        if (runSeq !== this.activeRunSeq) return this.snapshot;
+        return this.setSnapshot({
+          state: "error",
+          suggestion: null,
+          errorMessage: err instanceof Error ? err.message : "Could not process voice request."
+        });
+      }
+    }
 
     const sanitizedElements = sanitizePageElements(this.getElements());
     const sentIds = new Set(sanitizedElements.map((el) => el.element_id));

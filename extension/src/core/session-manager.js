@@ -10,6 +10,19 @@ function getOrigin(url) {
   }
 }
 
+function sanitizeUiPageElements(elements, limit = 25) {
+  const out = [];
+  for (const el of elements || []) {
+    const id = typeof el?.id === "string" ? el.id.trim() : "";
+    const label = typeof el?.label === "string" ? el.label.trim().slice(0, 100) : "";
+    if (!id || !label) continue;
+    const role = typeof el?.role === "string" ? el.role : typeof el?.tag === "string" ? el.tag : "";
+    out.push({ id, label, ...(role ? { role } : {}) });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 function createInitialSession(overrides = {}) {
   return {
     enabled: true,
@@ -24,6 +37,7 @@ function createInitialSession(overrides = {}) {
     plan: null,
     currentStepIndex: 0,
     currentGuide: null,
+    pageElements: [],
     recovery: null,
     previousStatusBeforeAway: null,
     targetTabId: null,
@@ -343,6 +357,7 @@ export class SessionManager {
       const dom = await this.tabController.scanDom(this.session.targetTabId).catch(() => null);
       if (dom) {
         pageSummary = { url: dom.url, title: dom.title, headings: dom.headings };
+        this.session.pageElements = sanitizeUiPageElements(dom.elements);
       }
     }
     const plan = await model.createActionPlan({
@@ -375,6 +390,7 @@ export class SessionManager {
     }
     this.session.plan = null;
     this.session.currentGuide = null;
+    this.session.pageElements = [];
     this.session.status =
       this.session.mode === UI_MODES.SEARCH_SITE && this.session.candidateSites.length > 0
         ? SESSION_STATES.SELECTING_SITE
@@ -463,9 +479,12 @@ export class SessionManager {
         await this.tabController.clearHighlight(this.session.targetTabId).catch(() => { });
         this.session.status = SESSION_STATES.COMPLETED;
         this.session.currentGuide = null;
+        this.session.pageElements = [];
         this.session.recovery = null;
         return this.persistAndNotify();
       }
+
+      this.session.pageElements = sanitizeUiPageElements(filteredDom.elements);
 
       if (!isRecovery && Number.isInteger(decision.stepIndex)) {
         const maxIdx = Math.max(0, (this.session.plan?.steps?.length || 1) - 1);

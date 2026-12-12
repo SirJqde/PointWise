@@ -9,6 +9,11 @@ import { StubVoiceModelProvider } from "./stub-model.js";
 import { BrowserTTSProvider } from "./tts-browser.js";
 function collectSafeUiElements(snap) {
     const candidates = [];
+    for (const el of snap?.pageElements ?? []) {
+        if (el?.id && el?.label) {
+            candidates.push({ id: el.id, label: el.label, role: el.role || "control" });
+        }
+    }
     if (snap?.currentGuide?.targetId && snap.currentGuide.targetLabel) {
         candidates.push({
             id: snap.currentGuide.targetId,
@@ -22,6 +27,72 @@ function collectSafeUiElements(snap) {
         }
     }
     return candidates;
+}
+function buildSpokenGuidanceForSnapshot(snap) {
+    if (!snap?.enabled || snap.busy)
+        return null;
+    switch (snap.status) {
+        case "clarifying": {
+            const prompt = snap.clarifyingQuestions?.[0]?.prompt?.trim();
+            if (!prompt)
+                return null;
+            return { key: `clarifying:${prompt}`, text: prompt };
+        }
+        case "selecting_site": {
+            const count = snap.candidateSites?.length ?? 0;
+            if (!count)
+                return { key: "selecting_site:0", text: "No matching official websites were found." };
+            const firstName = snap.candidateSites?.[0]?.name || "the top portal";
+            return {
+                key: `selecting_site:${count}:${firstName}`,
+                text: `Found ${count} official ${count === 1 ? "website" : "websites"}. Select ${firstName} or choose another from the list.`
+            };
+        }
+        case "confirming_plan": {
+            const title = snap.plan?.title || "your plan";
+            const steps = snap.plan?.steps?.length ?? 0;
+            return {
+                key: `confirming_plan:${title}:${steps}`,
+                text: `Plan ready for ${title} with ${steps} ${steps === 1 ? "step" : "steps"}. Review and click Confirm and start, or say confirm.`
+            };
+        }
+        case "guiding": {
+            const instruction = snap.currentGuide?.instruction?.trim();
+            if (!instruction)
+                return null;
+            const total = snap.plan?.steps?.length ?? 0;
+            const stepNum = Math.min((snap.currentStepIndex ?? 0) + 1, Math.max(total, 1));
+            const prefix = total ? `Step ${stepNum} of ${total}. ` : "";
+            const sensitivity = snap.currentGuide?.sensitivity;
+            const privacySuffix = sensitivity && sensitivity !== "normal"
+                ? ` Complete this ${sensitivity} step yourself on the website.`
+                : "";
+            return {
+                key: `guiding:${stepNum}:${instruction}:${sensitivity ?? "normal"}`,
+                text: `${prefix}${instruction}${privacySuffix}`
+            };
+        }
+        case "off_track_on_site": {
+            const reason = snap.recovery?.offTrackReason || "You moved off the planned path.";
+            const instruction = snap.currentGuide?.instruction || "";
+            return {
+                key: `off_track:${reason}:${instruction}`,
+                text: `${reason} ${instruction}`.trim()
+            };
+        }
+        case "away_from_site":
+            return {
+                key: "away_from_site",
+                text: "Task paused. Click Return to Official Page to continue."
+            };
+        case "completed":
+            return {
+                key: `completed:${snap.plan?.title || ""}`,
+                text: "Task complete."
+            };
+        default:
+            return null;
+    }
 }
 export function mountVoicePanel(options) {
     const { doc, win, getSnapshot } = options;
@@ -95,6 +166,8 @@ export function mountVoicePanel(options) {
         evalRestartBtn.textContent = strings.eval.restartButton;
     let panelEnabled = true;
     let evalOpen = false;
+    let spokenGuidanceEnabled = false;
+    let lastSpokenKey = "";
     const evalRunner = new VoiceEvalRunner(model, undefined, config.lang);
     const renderEval = () => {
         if (!evalPanel || !evalProgress || !evalPrompt || !evalResults)
@@ -179,6 +252,41 @@ export function mountVoicePanel(options) {
         tts,
         model,
         getElements: () => (evalOpen ? [...VOICE_EVAL_ELEMENTS] : collectSafeUiElements(getSnapshot())),
+        handleTranscript: async (transcript) => {
+            if (evalOpen)
+                return "continue";
+            spokenGuidanceEnabled = true;
+            lastSpokenKey = "";
+            const uiSnap = getSnapshot();
+            const status = uiSnap?.status || "idle";
+            if ((status === "idle" || status === "completed" || status === "error") && options.onSubmitQuery) {
+                await options.onSubmitQuery(transcript);
+                return "handled";
+            }
+            if (status === "clarifying" && options.onAnswerClarification) {
+                await options.onAnswerClarification(transcript);
+                return "handled";
+            }
+            if (status === "confirming_plan" &&
+                options.onConfirmPlan &&
+                /^(confirm|start|yes|proceed|go ahead|begin)\b/i.test(transcript)) {
+                await options.onConfirmPlan();
+                return "handled";
+            }
+            if (status === "away_from_site" &&
+                options.onReturnToTask &&
+                /^(return|back|resume|go back)\b/i.test(transcript)) {
+                await options.onReturnToTask();
+                return "handled";
+            }
+            if ((status === "guiding" || status === "off_track_on_site") &&
+                options.onAdvanceStep &&
+                /^(next step|skip step|continue)\b/i.test(transcript)) {
+                await options.onAdvanceStep();
+                return "handled";
+            }
+            return "continue";
+        },
         onAcceptedTranscript: (transcript, output) => {
             if (!evalOpen || !evalRunner.getCurrentCase())
                 return;
@@ -215,7 +323,6 @@ export function mountVoicePanel(options) {
         }
     });
     pttBtn?.addEventListener("click", (event) => {
-        // Support keyboard activation (Enter/Space produces detail === 0).
         if (event.detail !== 0 || pttBtn.disabled)
             return;
         if (controller.getSnapshot().state === "listening") {
@@ -226,6 +333,7 @@ export function mountVoicePanel(options) {
         }
     });
     stopAudioBtn?.addEventListener("click", () => {
+        spokenGuidanceEnabled = false;
         controller.stopSpeaking();
     });
     micTabBtn?.addEventListener("click", () => {
@@ -244,6 +352,9 @@ export function mountVoicePanel(options) {
     });
     evalToggleBtn?.addEventListener("click", () => {
         evalOpen = !evalOpen;
+        if (!evalOpen) {
+            evalRunner.restart();
+        }
         renderEval();
     });
     evalForm?.addEventListener("submit", async (event) => {
@@ -271,15 +382,28 @@ export function mountVoicePanel(options) {
     });
     renderVoice(controller.getSnapshot());
     renderEval();
+    const syncSnapshot = (snap) => {
+        const enabled = Boolean(snap?.enabled);
+        panelEnabled = enabled;
+        if (!enabled) {
+            spokenGuidanceEnabled = false;
+            lastSpokenKey = "";
+            controller.reset();
+            return;
+        }
+        renderVoice(controller.getSnapshot());
+        if (!spokenGuidanceEnabled || evalOpen)
+            return;
+        const spoken = buildSpokenGuidanceForSnapshot(snap);
+        if (spoken && spoken.key !== lastSpokenKey) {
+            lastSpokenKey = spoken.key;
+            void controller.speakGuidance(spoken.text);
+        }
+    };
     return {
+        syncSnapshot,
         syncEnabled(enabled) {
-            panelEnabled = enabled;
-            if (!enabled) {
-                controller.reset();
-            }
-            else {
-                renderVoice(controller.getSnapshot());
-            }
+            syncSnapshot({ ...(getSnapshot() ?? {}), enabled });
         },
         getController() {
             return controller;

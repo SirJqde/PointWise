@@ -10,6 +10,7 @@ export class VoiceAssistController {
     model;
     getElements;
     checkMicAccess;
+    handleTranscript;
     onAcceptedTranscript;
     onChange;
     snapshot;
@@ -21,6 +22,7 @@ export class VoiceAssistController {
         this.model = deps.model;
         this.getElements = deps.getElements;
         this.checkMicAccess = deps.checkMicAccess ?? (() => ensureMicAccessOrReportWorkaround());
+        this.handleTranscript = deps.handleTranscript;
         this.onAcceptedTranscript = deps.onAcceptedTranscript ?? (() => { });
         this.onChange = deps.onChange ?? (() => { });
         const micSupported = this.stt.isSupported();
@@ -109,6 +111,21 @@ export class VoiceAssistController {
         const runSeq = ++this.activeRunSeq;
         return this.processTranscript(rawText, runSeq);
     }
+    async speakGuidance(text) {
+        const clean = String(text ?? "").trim();
+        if (!clean || !this.tts.isSupported()) {
+            return this.snapshot;
+        }
+        if (this.snapshot.state === "listening" || this.snapshot.state === "processing") {
+            return this.snapshot;
+        }
+        const runSeq = ++this.activeRunSeq;
+        this.setSnapshot({ state: "speaking", errorMessage: null });
+        await this.tts.speak(clean, { lang: this.config.lang });
+        if (runSeq !== this.activeRunSeq)
+            return this.snapshot;
+        return this.setSnapshot({ state: "idle" });
+    }
     stopSpeaking() {
         this.activeRunSeq += 1;
         this.tts.stop();
@@ -141,6 +158,25 @@ export class VoiceAssistController {
             state: "processing",
             errorMessage: null
         });
+        if (this.handleTranscript) {
+            try {
+                const outcome = await this.handleTranscript(filtered.transcript);
+                if (runSeq !== this.activeRunSeq)
+                    return this.snapshot;
+                if (outcome === "handled") {
+                    return this.setSnapshot({ state: "idle", errorMessage: null });
+                }
+            }
+            catch (err) {
+                if (runSeq !== this.activeRunSeq)
+                    return this.snapshot;
+                return this.setSnapshot({
+                    state: "error",
+                    suggestion: null,
+                    errorMessage: err instanceof Error ? err.message : "Could not process voice request."
+                });
+            }
+        }
         const sanitizedElements = sanitizePageElements(this.getElements());
         const sentIds = new Set(sanitizedElements.map((el) => el.element_id));
         let rawOutput;
