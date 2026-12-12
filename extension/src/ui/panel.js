@@ -51,7 +51,7 @@ const PROVIDER_LABELS = {
   "primary-ready": "Primary model ready.",
   "lm-studio-processing": "Waiting for LM Studio…",
   "lm-studio-ready": "LM Studio connected.",
-  switching: "Using LM Studio for this request…",
+  switching: "Using the browser SLM for this request…",
   unavailable: "Local inference unavailable. Ready to retry."
 };
 

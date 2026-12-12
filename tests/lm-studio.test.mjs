@@ -80,18 +80,21 @@ test("LM Studio-only ignores Primary, discovers Gemma, preserves multilingual ou
   assert.match(body.messages[1].content, /Open the pass page/);
 });
 
-test("Auto uses healthy Primary first and preserves session data when it falls back", async () => {
-  const runner = async () => assess;
-  const healthy = await setup(() => assert.fail("LM Studio must not be called"), {
-    settings: { provider: "auto" }, deps: { slmRunner: runner }
+test("Auto tries Gemma first and preserves session data on SLM fallback", async () => {
+  const healthy = await setup(() => completion(assess), {
+    settings: { provider: "auto" }, deps: { slmRunner: async () => assert.fail("The SLM must not run after valid Gemma output") }
   });
   assert.equal((await healthy.provider.assessQuery({ query: "renew student bus pass" })).sufficient, true);
-  assert.equal(healthy.calls.length, 0);
-  const missing = await setup(() => completion(decision), {
-    settings: { provider: "auto" }, deps: { slmRunner: async () => { throw new Error("WebGPU unavailable"); } }
+  assert.equal(healthy.calls.filter(({ body }) => body).length, 1);
+  const missing = await setup(() => assert.fail("Server is unavailable"), {
+    settings: { provider: "auto", lmStudioMaxRetries: 0 },
+    fetchOverride: () => Promise.reject(new TypeError("connection refused")),
+    deps: { slmRunner: async ({ prompt }) => {
+      assert.match(prompt, /Bengaluru|Open the pass page/);
+      return decision;
+    } }
   });
   assert.equal((await missing.provider.decideNextAction(input)).targetId, insideFrame);
-  assert.match(missing.calls.at(-1).body.messages[1].content, /Bengaluru|Open the pass page/);
 });
 
 test("Invalid outputs get one correction with safe feedback and never reach navigation", async () => {
@@ -103,18 +106,18 @@ test("Invalid outputs get one correction with safe feedback and never reach navi
   assert.doesNotMatch(posts[1].body.messages[1].content, /pw-999/);
 });
 
-test("Auto preserves valid primary uncertainty and falls back on invalid primary targets", async () => {
-  const uncertain = await setup(() => assert.fail("Valid uncertainty belongs to the existing Stage 2 policy"), {
-    settings: { provider: "auto" }, deps: { slmRunner: async () => uncertainty }
+test("Auto preserves valid Gemma uncertainty and falls back after invalid Gemma output", async () => {
+  const uncertain = await setup(() => completion(uncertainty), {
+    settings: { provider: "auto" }, deps: { slmRunner: async () => assert.fail("Uncertainty belongs to Stage 2") }
   });
   assert.equal((await uncertain.provider.decideNextAction(input)).status, "uncertain");
-  assert.equal(uncertain.calls.length, 0);
+  assert.equal(uncertain.calls.filter(({ body }) => body).length, 1);
 
-  const invalid = await setup(() => completion(decision), {
-    settings: { provider: "auto" }, deps: { slmRunner: async () => ({ ...decision, targetId: "pw-999" }) }
+  const invalid = await setup(() => completion({ ...decision, targetId: "pw-999" }), {
+    settings: { provider: "auto" }, deps: { slmRunner: async () => decision }
   });
   assert.equal((await invalid.provider.decideNextAction(input)).targetId, insideFrame);
-  assert.equal(invalid.calls.filter(({ body }) => body).length, 1);
+  assert.equal(invalid.calls.filter(({ body }) => body).length, 2);
 });
 
 test("Malformed JSON can be corrected, fenced JSON normalized, and uncertainty retained", async () => {

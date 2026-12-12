@@ -17,7 +17,7 @@ const newPass = process.argv.includes("--new-pass");
 const objective = newPass ? "Apply for a new BMTC student bus pass in Bengaluru" : "Renew my BMTC student bus pass in Bengaluru";
 const primary = mode === "slm-local";
 const build = process.argv.find(arg => arg.startsWith("--build="))?.slice("--build=".length);
-const providerText = primary || (mode === "auto" && build && !disableWebGpu) ? "browser model" : "LM Studio";
+const providerText = primary ? "browser model" : "LM Studio";
 if (!chrome || !["lm-studio", "auto", "slm-local"].includes(mode)) {
   throw new Error("Usage: node tests/manual/lm-studio-mv3.mjs <Chrome executable> [lm-studio|auto]");
 }

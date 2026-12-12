@@ -38,7 +38,12 @@ export class LmStudioAdapter extends LocalSlmAdapter {
   }
 
   async init(settings) {
-    this.config = readLmStudioConfig(settings);
+    try {
+      this.config = readLmStudioConfig(settings);
+    } catch (error) {
+      if (!this.primary) throw error;
+      this.configError = error;
+    }
     if (this.primary) {
       this.primary.allowChromeLanguageModel = false;
       await this.primary.init({ ...settings, modelName: settings.primaryModelName || settings.modelName || "local-slm" });
@@ -48,32 +53,42 @@ export class LmStudioAdapter extends LocalSlmAdapter {
 
   async runInference(task, prompt, input) {
     const context = localValidationContext(task, input);
-    const deadline = Date.now() + this.config.timeoutMs + (this.primary ? PRIMARY_LIMIT_MS : 0);
-    if (this.signal?.aborted) throw new LocalInferenceError("CANCELLED", "Local inference was cancelled.");
-    const primaryBusy = this.primary && activePrimary.has(this.primaryKey);
-    const primaryCooling = this.primary && (primaryCooldowns.get(this.primaryKey) || 0) > Date.now();
-    if (this.primary && !primaryBusy && !primaryCooling) {
-      this.onProviderStatus?.("primary-processing");
-      try {
-        const result = await withInferenceDeadline(() => {
-          activePrimary.add(this.primaryKey);
-          return this.primary.runPrimary(task, prompt).finally(() => activePrimary.delete(this.primaryKey));
-        }, Math.min(deadline, Date.now() + PRIMARY_LIMIT_MS), this.signal);
-        const value = validateLocalOutput(task, result, context, { primary: true });
-        console.info("PointWise inference", { task, provider: "qwen-webgpu", status: "accepted" });
-        this.onProviderStatus?.("primary-ready");
-        return value;
-      } catch (error) {
-        if (error.code === "CANCELLED") throw error;
-        console.info("PointWise inference", { task, provider: "qwen-webgpu", fallback: error.code || "PRIMARY_FAILURE" });
-        if (error.code !== "INVALID_OUTPUT") {
-          primaryCooldowns.set(this.primaryKey, Date.now() + this.config.cooldownMs);
-        }
+    let gemmaError;
+    this.onProviderStatus?.("lm-studio-processing");
+    try {
+      return await this.runGemma(task, prompt, context);
+    } catch (error) {
+      if (!this.primary || error.code === "CANCELLED" || this.signal?.aborted ||
+          activePrimary.has(this.primaryKey) || (primaryCooldowns.get(this.primaryKey) || 0) > Date.now()) {
+        if (!this.signal?.aborted) this.onProviderStatus?.("unavailable");
+        throw error;
       }
-    } else if (this.primary) {
-      console.info("PointWise inference", { task, provider: "qwen-webgpu", fallback: primaryBusy ? "PRIMARY_BUSY" : "PRIMARY_COOLDOWN" });
+      gemmaError = error;
+      console.info("PointWise inference", { task, provider: "lm-studio-gemma", fallback: error.code || "LM_STUDIO_FAILURE" });
     }
-    this.onProviderStatus?.(this.primary ? "switching" : "lm-studio-processing");
+
+    this.onProviderStatus?.("switching");
+    try {
+      const result = await withInferenceDeadline(() => {
+        activePrimary.add(this.primaryKey);
+        return this.primary.runPrimary(task, prompt).finally(() => activePrimary.delete(this.primaryKey));
+      }, Date.now() + PRIMARY_LIMIT_MS, this.signal);
+      const value = validateLocalOutput(task, result, context, { primary: true });
+      console.info("PointWise inference", { task, provider: "qwen-webgpu", status: "accepted" });
+      this.onProviderStatus?.("primary-ready");
+      return value;
+    } catch (error) {
+      if (error.code !== "CANCELLED") {
+        if (error.code !== "INVALID_OUTPUT") primaryCooldowns.set(this.primaryKey, Date.now() + (this.config?.cooldownMs ?? 15000));
+        this.onProviderStatus?.("unavailable");
+      }
+      throw error.code === "CANCELLED" ? error : gemmaError;
+    }
+  }
+
+  async runGemma(task, prompt, context) {
+    if (this.configError) throw this.configError;
+    const deadline = Date.now() + this.config.timeoutMs;
     const requestId = globalThis.crypto.randomUUID();
     workerInstanceId ??= globalThis.crypto.randomUUID();
     const request = { requestId, workerInstanceId, task, prompt: redactLmPrompt(prompt), context, deadline, config: this.config };
@@ -101,7 +116,6 @@ export class LmStudioAdapter extends LocalSlmAdapter {
       return result;
     } catch (error) {
       if (error.code === "TIMEOUT") cancel();
-      if (error.code !== "CANCELLED") this.onProviderStatus?.("unavailable");
       throw error;
     } finally {
       this.signal?.removeEventListener("abort", cancel);

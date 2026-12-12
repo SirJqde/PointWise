@@ -22,8 +22,8 @@
 1. Open `chrome://extensions` in a current Chrome release. Turn on **Developer mode**, choose **Load unpacked**, and select the repository’s `extension` folder. If PointWise is already loaded, click **Reload** and refresh the page you want to guide.
 2. Open the PointWise side panel and choose **Settings**.
    - **LM Studio (Gemma 4 E4B)** works with the extension source alone. Enter `http://127.0.0.1:1234/v1` and the exact model identifier. You can leave the identifier blank if exactly one eligible Gemma 4 E4B is available. Enter an API token only if your server requires one.
-   - **Auto (Primary → LM Studio)** tries the registered browser SLM first and falls back to the configured Gemma when the browser provider cannot return valid guidance. A missing, timed-out, or failing browser runtime can enter a cooldown before another Primary attempt. This is the default for new installations.
-   - **Primary (browser SLM)** uses the existing browser model registration. The production source checkout contains the registration point. It requires your installed browser model handler and assets. Existing explicitly saved Groq or Gemini settings remain selectable.
+   - **Auto (Gemma → browser SLM)** tries Gemma in LM Studio first. If LM Studio fails or its response remains invalid after correction, Auto tries the registered browser SLM. Valid uncertainty follows the existing Stage 2 flow. Auto is the default for new installations.
+   - **Browser SLM only (Qwen)** uses the existing browser model registration and requires the staged Qwen model assets. Existing explicitly saved Groq or Gemini settings remain selectable.
 3. Open an official portal and select **Current Website**. For a portal that offers student bus pass renewal, submit “Renew my BMTC student bus pass in Bengaluru,” review the plan, then choose **Confirm & start**. PointWise highlights the next control. You perform the interaction yourself.
 4. If the server stops or the request is interrupted, start LM Studio, check the loaded model and **Retry**. For an incorrect identifier or token, update Settings first. The offscreen document owns the HTTP request and can finish while the panel is closed. If Chrome restarts the background worker, reopen the panel to recover the saved task and retry interrupted guidance. [Chrome offscreen API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
 
@@ -44,7 +44,7 @@ Settings are stored in Chrome extension storage. The API token is scoped to trus
 
 Health and generation timeouts, transient retry count, and cooldown can be changed under **LM Studio options**. The extension clamps the context budget to the loaded model’s reported context when LM Studio exposes native metadata. If the input exceeds the budget, increase the model context and set the corresponding value in Settings. The adapter keeps the snapshot produced by the existing prompt builder.
 
-Select **Primary** and save to turn off the LM Studio fallback. For a code rollback, revert the integration files below or load the previously working extension directory in Chrome. There are no new dependencies or migrations to the model, training data, or navigation contracts.
+Select **Browser SLM only (Qwen)** and save to use Qwen independently. For a code rollback, revert the integration files below or load the previously working extension directory in Chrome.
 
 ## Verification commands
 
